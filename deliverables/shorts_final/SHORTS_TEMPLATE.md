@@ -25,7 +25,11 @@ Total ≈ 13.5–16s. Background audio auto-ducks under the voiceover.
 2. Four timestamps: run-up start, slow-mo start, impact, hook frame. Plus the impact point on screen (for the shockwave).
 3. Four voiceover lines: setup / build-up (ends on impact) / roast / verdict.
 4. A **regret rating (1–10) and tier word** for how bad the fail was.
-5. Which reactions to use in the *before* and *impact* slots (swap them so Shorts don't feel identical).
+5. Which reaction goes in each slot (swap them so Shorts don't feel identical):
+   - **before:** watch this · can't watch
+   - **impact:** flinch · can't watch · double take
+   - **after:** facepalm · laughing · double take
+   - **verdict** (with the regret meter): slow clap · shrug + thumbs down
 
 Square / horizontal clips are shown in full over a blurred, zoomed copy of themselves (`fit: blur`); vertical clips fill the frame.
 
@@ -44,6 +48,9 @@ Square / horizontal clips are shown in full over a blurred, zoomed copy of thems
 | `instant_regrets_short_knicks.mp4` (14.8s) · **9/10 CATASTROPHIC** | Fan falls off the sign outside the arena | "This guy really loves his team." / "Commitment is not grip strength." / "He said he'd fall for this team. Literally." / "Ten out of ten. No notes." |
 | `instant_regrets_short_skatepark.mp4` (17.4s) · **7/10 YIKES** | Skatepark wipeout · reactions: watch-this → **can't watch** | "Confidence: one hundred. Skill: still loading." / "And the board… has left the chat." / "Concrete. Undefeated since forever." / "Ten for the slide. Zero for the trick." |
 | `instant_regrets_short_seltzer.mp4` (14.5s) · **5/10 SOAKED** | Seltzer can sprays friend's face · reactions: **can't watch** → flinch | "She's done this a hundred times." / "Make that a hundred and one." / "Her friend did not sign up for a shower." / "Hydration level: maximum." |
+| `instant_regrets_short_teeth.mp4` (15.8s) · **4/10 OUCH** | Opening a bottle with her teeth · watch this → **double take** → **laughing** → **shrug + thumbs down** | "Bottle opener? She brought her own." / "Her teeth did not sign up for this." / "Somewhere, a dentist just felt a disturbance." / "Zero stars. Would not recommend." |
+| `instant_regrets_short_dog.mp4` (16.3s) · **3/10 SPLASH** | Dog launches off the boat after her · can't watch → **double take** → **laughing** → slow clap | "Perfect dive. Nothing could go wrong." / "Except the dog had other plans." / "Nobody told him he was invited." / "Ten out of ten. For the dog." |
+| `instant_regrets_short_ladder.mp4` (13.4s) · **8/10 BRUTAL** | Ladder kicks out, doorbell cam · watch this → flinch → facepalm → **shrug + thumbs down** | "One ladder. Zero spotters." / "And the ladder chose violence." / "The doorbell camera saw everything." / "He walked it off. Respect." |
 | `../shorts_v3/instant_regrets_short_v5.mp4` (14.4s) · **8/10 BRUTAL** | Creek jump (AI demo) | Kevin lines |
 
 ## Voiceover QA (required)
