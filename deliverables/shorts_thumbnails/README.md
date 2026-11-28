@@ -20,3 +20,6 @@ clean Paper Bag cutouts. 5 designs × 5 Shorts.
 | Knicks | royal blue | he fell for his team. | 9/10 catastrophic |
 | Banner | red | the banner won. | 6/10 painful |
 | Creek | mud brown | he didn't make it. | 8/10 brutal |
+| Teeth | violet | her teeth lost. | 4/10 ouch |
+| Dog | teal | the dog had plans. | 3/10 splash |
+| Ladder | amber | the ladder won. | 8/10 brutal |
