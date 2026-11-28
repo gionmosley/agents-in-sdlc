@@ -23,3 +23,8 @@ clean Paper Bag cutouts. 5 designs × 5 Shorts.
 | Teeth | violet | her teeth lost. | 4/10 ouch |
 | Dog | teal | the dog had plans. | 3/10 splash |
 | Ladder | amber | the ladder won. | 8/10 brutal |
+| ATV | red | no landing gear. | 9/10 pileup |
+| Piggyback | pink | the knees quit. | 7/10 yikes |
+| Climbing wall | green | gravity said no. | 6/10 oof |
+| Bridge prank | indigo | karma was watching. | 8/10 karma |
+| Doorbell drink | cyan | the drink didn't make it. | 7/10 spilled |
