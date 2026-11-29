@@ -51,3 +51,14 @@ A dark-studio "business coach" reel parody, using the same kids-and-furniture cl
 - **Transitions:** blind-slat wipes into and out of the B-roll, hard 100/115% punch-ins on keywords, a whip into the crash, and a slow-mo impact with a bonk and a sub-bass hit.
 - **Outro:** slow clap, the regret meter at 6/10 "FURNITURE WINS", and the logo.
 - **Left out on purpose:** no REC/viewfinder overlay, no word-by-word captions, and no black-and-white flash (per channel preferences).
+
+## instant_regrets_short_hybrid_DRAFT.mp4 (rough draft, 18.6s)
+A hybrid "studio + app UI" reel style. It uses the same clip, voiceover and timings as the coach draft.
+
+- **Dark teal podcast studio:** Paper Bag sits behind a podcast mic, with cyan/magenta bokeh and a magenta and cyan rim light.
+- **Glow words:** big blurred cyan words with chromatic aberration sit behind his head: CHAIR, KIDS, GRAVITY, FAILING, UNDEFEATED, REGRETS.
+- **Hook:** three phone mockups of past Shorts (ATV, Piggyback, Teeth) pop up with a 3D tilt. Each shows its real regret score, not made-up view counts.
+- **Pivot line:** "your living room is failing" gets a teal-monochrome contrast shift and a punch-in, with a tape-stop on the beat. There is no white flash and no black and white.
+- **App scene:** a clean off-white grid with a phone preview playing the clip and module cards (EXHIBIT A, EXHIBIT B, a locked EXHIBIT C). A cursor clicks the Next button to swap the cards. The camera then zooms through the phone into the full-screen crash.
+- **Back to the studio:** a whip into the studio for "Nobody got hurt. The furniture is undefeated.", then the slow-clap outro with the regret meter and the logo.
+- **Text:** short phrase lines that fade in word by word, only on the pivot, verdict and CTA lines.
