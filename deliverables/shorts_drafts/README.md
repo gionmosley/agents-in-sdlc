@@ -32,3 +32,22 @@ A kinetic editorial reel: huge type behind the subject, set to a beat. No voiceo
   - synthesized 140 BPM trap beat: 808s, claps and hat rolls; the intro bar is muffled, and the beat stops for one beat before the crash;
   - clip audio through the speed ramps;
   - slide whistle, bonk and whooshes.
+
+## instant_regrets_short_coach_DRAFT.mp4 (rough draft, 18.6s)
+A dark-studio "business coach" reel parody, using the same kids-and-furniture clip as the stools draft.
+
+- **Paper Bag as the speaker:** cut out on a moody dark set, with out-of-focus wall art, a plant silhouette and a warm backlight. The light falls off down his body, with a warm rim light on the edges.
+- **Voiceover:** Desmond, transcript-verified. Every line is about the furniture, not the kids.
+  - "If your chair has to meet your kids to learn about gravity, your living room is failing."
+  - "Exhibit A. The armchair."
+  - "Exhibit B. The bar stools."
+  - "Nobody got hurt. The furniture is undefeated."
+  - "Follow for more instant regrets."
+- **Keyword pops:** lime and white (Inter Black/Bold), with a red accent tab on "is failing" and the EXHIBIT labels. "UNDEFEATED" is cut in behind his head.
+- **UI elements:**
+  - glowing gold halo tracked around the bag;
+  - frosted warning cards ("chair stability?", "landing plan?");
+  - an OS-style dialog, "Run into the stools?" with Cancel / Run, where the cursor clicks Run right before the crash.
+- **Transitions:** blind-slat wipes into and out of the B-roll, hard 100/115% punch-ins on keywords, a whip into the crash, and a slow-mo impact with a bonk and a sub-bass hit.
+- **Outro:** slow clap, the regret meter at 6/10 "FURNITURE WINS", and the logo.
+- **Left out on purpose:** no REC/viewfinder overlay, no word-by-word captions, and no black-and-white flash (per channel preferences).
