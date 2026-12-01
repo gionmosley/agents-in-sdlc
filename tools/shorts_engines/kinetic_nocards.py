@@ -135,8 +135,9 @@ def type_layer(t):
         gap = 18
         blk = Image.new("RGBA", (W_, im1.height + gap + im2.height), (0, 0, 0, 0))
         blk.alpha_composite(im1, (0, 0)); blk.alpha_composite(im2, ((W_ - im2.width) // 2, im1.height + gap))
-        if blk.height > 760:
-            blk = blk.resize((int(blk.width * 760 / blk.height), 760), Image.LANCZOS)
+        lim = 760 if a < S4 else 400      # outro score stays above his head
+        if blk.height > lim:
+            blk = blk.resize((int(blk.width * lim / blk.height), lim), Image.LANCZOS)
         blk = blk.resize((int(blk.width * s), int(blk.height * s)), Image.BICUBIC).rotate(rot, Image.BICUBIC, expand=True)
         if lt < 0.08:
             blk.putalpha(blk.split()[3].point(lambda v: int(v * lt / 0.08)))
