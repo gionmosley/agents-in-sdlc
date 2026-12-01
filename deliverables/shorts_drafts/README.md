@@ -75,3 +75,8 @@ A podcast "3 things" style, after the reference instagram.com/reel/Ddewmw8PGtf. 
 - **3 THE LANDING:** facepalm then shrug, with "He is not getting up. Honestly, same."
 - **Verdict:** a "ROPE 1 : 0 KEVIN" card, "TEN FOR THE JUMP / ZERO FOR THE LANDING", and the scorecard at 8/10.
 - **Ending:** slow clap, the regret meter, and a profile banner sliding up while a cursor clicks Follow, which turns to Following.
+
+## instant_regrets_short_stools_nocards.mp4 (12.1s)
+The stools kinetic-type draft redone on request without the floating Paper Bag face cards. The clip plays clean under the
+huge type, and Paper Bag appears only in the closing slow-clap reaction with the regret meter (6/10 FURNITURE WINS).
+Engine: `tools/shorts_engines/kinetic_nocards.py`.
