@@ -81,6 +81,7 @@ Render with `python3 short_engine.py cfg.json`.
 - **Type:** huge condensed cream type (Anton), two short lines per beat (INSTANT / REGRETS, THE CHAIR / SAID NO., ROUND / TWO, FULL / SPEED, STOOLS / UNDEFEATED). Each line slams in on a bar change and drifts with a slight tracked roll.
 - **Behind the subject:** only on slow, clearly-separated shots, using a clean person matte (rembg `u2net_human_seg`, small blobs dropped, holes filled, 3-frame median). The type sits high enough that only the head tucks behind the bottom line, so every word stays readable.
 - **Fast or busy shots:** the type goes in clear space above the subject, never cut through. If the matte is not clean, do not use the behind effect.
+- **Square or landscape clips:** show the whole frame on a blurred, darkened copy of itself, with the type in the clear band above (see `kinetic_r3.py`). Cropping to 9:16 loses the action.
 - **No reaction boxes during the clip:** the fail plays clean, with no floating Paper Bag cards.
 - **Motion:** speed ramps (slow build, realtime run, slow-mo on the crash), camera-roll and whip-pan transitions on the beat, snap zooms on cuts and an impact punch.
 - **Grade:** desaturated film look (lifted blacks, cool shadows, warm highlights), with the plate darkened behind the type.
