@@ -183,6 +183,26 @@ def step_label(base, t, label, chip, t0, chip_t, dark=False):
         put(base, pill, 990 - pill.width / 2, 145, sc, a)
 
 
+def comment_cta(base, t, t0, regret_t):
+    """sign-draft CTA: COMMENT THE WORD / Regret + comment box typing 'regret' + send click"""
+    sc, a = pop(t, t0 + 0.05); put(base, timg("COMMENT THE WORD", "caps"), 540, 300, sc, a)
+    sc, a = pop(t, regret_t - 0.05, 0.4); put(base, timg("Regret", "big"), 540, 450, sc, a)
+    if t < t0 + 0.1: return
+    q = overshoot(min(1, (t - t0 - 0.1) / 0.4)); w_, h_ = 860, 140
+    c = Image.new("RGBA", (w_, h_), (255, 255, 255, 255)); d = ImageDraw.Draw(c)
+    d.ellipse([28, 30, 108, 110], fill=(196, 160, 112, 255))
+    n = int(np.clip((t - (regret_t - 0.1)) / 0.07, 0, 6)); typed = "regret"[:n]; f = font("semi", 50)
+    d.text((140, h_ / 2), typed if n else "Add a comment...", font=f, fill=(INK if n else (160, 160, 168)) + (255,), anchor="lm")
+    if int(t * 2.5) % 2 == 0 or 0 < n < 6:
+        x = 140 + (f.getlength(typed) if n else 0) + 4; d.line([(x, 45), (x, 95)], fill=INK + (255,), width=4)
+    sent = regret_t + 0.75
+    d.ellipse([w_ - 118, 26, w_ - 30, 114], fill=(RED if n == 6 else (210, 210, 214)) + (255,))
+    d.polygon([(w_ - 92, 50), (w_ - 52, 70), (w_ - 92, 90), (w_ - 84, 70)], fill=(255, 255, 255, 255))
+    card(base, c, 540 - w_ / 2, 610 + 60 * (1 - q), r=70, a=min(1, (t - t0) * 4), border=False)
+    if sent - 0.5 < t < sent + 0.6:
+        p = ease_out(min(1, (t - (sent - 0.5)) / 0.45)); cursor(base, 860 + (540 + w_ / 2 - 74 - 860) * p, 1000 + (680 - 1000) * p, t - sent if t >= sent else None)
+
+
 def follow_card(base, t, t0, click_t):
     if t < t0: return
     q = overshoot(min(1, (t - t0) / 0.4)); w_, h_ = 860, 170
@@ -358,6 +378,8 @@ class Tut:
                     p = ease_out(min(1, (t - (tc - 0.55)) / 0.5)); cursor(base, 880 + (kx - 880) * p, 1250 + (ky - 1250) * p, t - tc if t >= tc else None)
         if s.get("follow"):
             follow_card(base, t, s["t0"] + 0.1, s["follow"])
+        if s.get("comment"):
+            comment_cta(base, t, s["t0"], s["comment"])
         im = base.convert("RGB")
         if "meter" in s:
             rating, tier, m0, slam = s["meter"]
@@ -445,6 +467,9 @@ class Tut:
             if "toggle" in s: fxb.add(sfx.tick(), s["toggle"][2], 0.5); fxb.add(tap(), s["toggle"][2], 0.6); pops.append(s["toggle"][1])
             if "toggle_full" in s: fxb.add(sfx.tick(), s["toggle_full"][2], 0.5); pops.append(s["toggle_full"][1])
             if s.get("follow"): fxb.add(sfx.tick(), s["follow"], 0.7); fxb.add(tap(), s["follow"], 0.6)
+            if s.get("comment"):
+                for i in range(6): fxb.add(tap(), s["comment"] - 0.1 + i * 0.07, 0.45)
+                fxb.add(sfx.tick(), s["comment"] + 0.75, 0.6); pops.append(s["comment"] - 0.05)
             if "meter" in s:
                 r, _, m0, slam = s["meter"]
                 for k in range(1, r + 1): fxb.add(sfx.tick(), m0 + (slam - m0) * k / r, 0.3)

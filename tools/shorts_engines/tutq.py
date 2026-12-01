@@ -1,0 +1,61 @@
+"""Step-by-Step Tutorial style (approved style 2) for the rope-swing and beach-wave clips."""
+import sys, json
+import kit as K
+import tutkit as T
+
+WD = {int(k): v for k, v in json.load(open(f"{K.SC}/sdraft/vo_words_q.json")).items() if k.isdigit()}
+VO = lambda k: f"{K.HERE}/vo/q/q{k}_tight.wav"
+S6 = f"{K.HERE}/vo/s/s6_tight.wav"; S6W = [0, 0.66]
+
+
+def at(k, i, t0): return t0 + WD[k][i][1]
+
+
+def cta(t0, t1, s6, rating, tier):
+    return dict(kind="talk", t0=t0, t1=t1, react=("react_04_slow_clap.mp4", 1.0), react_audio=1.1, comment=s6 + S6W[1],
+                meter=(rating, tier, t0 + 0.4, t0 + 2.58))
+
+
+def rope():
+    v = {9: 0.25, 10: 3.2, 11: 7.2, 12: 10.1, 13: 15.4}; s6 = 19.15; a = lambda k, i: at(k, i, v[k])
+    return dict(name="rope", clip=K.Clip(f"{K.SC}/uploads/clipQ1.mp4"), card_cy=0.5, total=21.95, impact=11.88, impact_xy=(540, 1150), music_back=15.0,
+                ramp=[(3.1, 7.1, 0.5, 1.0), (7.1, 10.0, 1.0, 1.4), (10.0, 11.15, 1.4, 1.7), (11.15, 12.6, 1.7, 2.1), (12.6, 14.1, 2.1, 3.6)],
+                vo=[(VO(k), t) for k, t in v.items()] + [(S6, s6)],
+                hook=dict(t1=3.1, react=("react_09_popcorn_wait_for_it.mp4", 0.3, None, "m_popcorn"), fan_clip=(0.6, 2.2),
+                          lines=[(205, [("Want to land a", "sans", a(9, 0))]), (320, [("rope swing?", "serif", a(9, 4))]), (430, [("HERE'S HOW NOT TO.", "caps", a(9, 6))])]),
+                segs=[dict(kind="card", t0=3.1, t1=7.1, react=("react_01_watch_this.mp4", 0.6), label=("Step 1", 3.15), chip=("GRAB THE ROPE", a(10, 2))),
+                      dict(kind="card", t0=7.1, t1=10.0, react=("react_07_double_take.mp4", 0.6), label=("Step 2", 7.15), chip=("LET GO EARLY", a(11, 2))),
+                      dict(kind="card", t0=10.0, t1=14.0, react=("react_05_cant_watch.mp4", 0.4), label=("Step 3", 10.05), chip=("THE DIRT", a(12, 2)),
+                           expand=(10.9, 11.15), toggle_full=("Dirt landing", 11.2, 11.5)),
+                      dict(kind="full", t0=14.0, t1=15.0, react=("react_11_mind_blown.mp4", 0.8), react_audio=0.8),
+                      dict(kind="talk", t0=15.0, t1=19.0, react=("react_10_judge_scorecard.mp4", 1.2, 7),
+                           lines=[(205, [("Regret level", "sans", a(13, 0))]), (320, [("seven.", "serif", a(13, 2))]), (430, [("THE POND STAYED DRY", "caps", a(13, 3))])]),
+                      cta(19.0, 21.95, s6, 7, "DRY LANDING")],
+                punch=[a(9, 4), a(10, 2), a(11, 4), a(12, 3), a(13, 2), s6 + S6W[1]])
+
+
+def beach():
+    v = {14: 0.25, 15: 3.3, 16: 6.5, 17: 9.8, 18: 14.6}; s6 = 18.05; a = lambda k, i: at(k, i, v[k])
+    return dict(name="beach", clip=K.Clip(f"{K.SC}/uploads/clipQ5.mp4"), card_cy=0.5, total=20.85, impact=11.64, impact_xy=(400, 980), music_back=13.3,
+                ramp=[(3.2, 6.4, 1.0, 3.6), (6.4, 9.7, 3.6, 5.3), (9.7, 10.55, 5.3, 5.6), (10.55, 11.8, 5.6, 6.0), (11.8, 13.4, 6.0, 8.4)],
+                vo=[(VO(k), t) for k, t in v.items()] + [(S6, s6)],
+                hook=dict(t1=3.2, react=("react_01_watch_this.mp4", 0.5, None, "m_watch"), fan_clip=(5.0, 7.0),
+                          lines=[(205, [("How to ruin a", "sans", a(14, 0))]), (320, [("perfect beach day", "serif", a(14, 4))]), (430, [("STEP BY STEP", "caps", a(14, 7))])]),
+                segs=[dict(kind="card", t0=3.2, t1=6.4, react=("react_09_popcorn_wait_for_it.mp4", 0.8), label=("Step 1", 3.25), chip=("LIE DOWN", a(15, 6)),
+                           click=(a(15, 6), 270, 530, 320, 130)),
+                      dict(kind="card", t0=6.4, t1=9.7, react=("react_07_double_take.mp4", 0.6), label=("Step 2", 6.45), chip=("IGNORE THE OCEAN", a(16, 2))),
+                      dict(kind="card", t0=9.7, t1=13.3, react=("react_05_cant_watch.mp4", 0.4), label=("Step 3", 9.75), chip=("THE OCEAN", a(17, 4)),
+                           expand=(10.3, 10.55), toggle_full=("Nap mode", 10.6, 10.9)),
+                      dict(kind="full", t0=13.3, t1=14.3, react=("react_11_mind_blown.mp4", 0.8), react_audio=0.8),
+                      dict(kind="talk", t0=14.3, t1=17.9, react=("react_10_judge_scorecard.mp4", 1.8, 8),
+                           lines=[(205, [("Regret level", "sans", a(18, 0))]), (320, [("eight.", "serif", a(18, 2))]), (430, [("THE WAVE WINS", "caps", a(18, 3))])]),
+                      cta(17.9, 20.85, s6, 8, "WAVE WINS")],
+                punch=[a(14, 4), a(15, 6), a(16, 2), a(17, 4), a(18, 2), s6 + S6W[1]])
+
+
+if __name__ == "__main__":
+    s = T.Tut({"rope": rope, "beach": beach}[sys.argv[1]]())
+    if sys.argv[2] == "--preview":
+        s.preview([float(x) for x in sys.argv[4:]], sys.argv[3])
+    else:
+        s.render(sys.argv[2]); print("done", sys.argv[2])
