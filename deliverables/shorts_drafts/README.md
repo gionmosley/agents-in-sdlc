@@ -79,4 +79,5 @@ A podcast "3 things" style, after the reference instagram.com/reel/Ddewmw8PGtf. 
 ## instant_regrets_short_stools_nocards.mp4 (12.1s)
 The stools kinetic-type draft redone on request without the floating Paper Bag face cards. The clip plays clean under the
 huge type, and Paper Bag appears only in the closing slow-clap reaction with the regret meter (6/10 FURNITURE WINS).
+Only the first two titles sit behind the big kid (clean human matte); the fast shots keep the type in clear space above the toddler so no words are cut.
 Engine: `tools/shorts_engines/kinetic_nocards.py`.

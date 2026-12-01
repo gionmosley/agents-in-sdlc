@@ -46,7 +46,7 @@ def read_all(path, vf, w, h):
 
 
 CL = read_all(CLIP, "fps=25", 720, 1270)
-CM = np.load(f"{SC}/sdraft/clipJ_masks.npy")
+CM = np.load(f"{SC}/sdraft/clipJ_masks_hs.npy")   # clean human mattes, only for the behind-type section
 
 
 def grade(a):
@@ -65,10 +65,13 @@ def clip_frame(ct):
     """graded clip frame + kid matte at 1080x1920 (cover)"""
     i = int(np.clip(round(ct * 25), 0, len(CL) - 1))
     f = Image.fromarray(grade(CL[i])).resize((1088, 1920), Image.BICUBIC).crop((4, 0, 1084, 1920))
+    if i >= len(CM):
+        return f, Image.new("L", (SW, SH), 0)
     lo, hi = max(0, i - 1), min(len(CM), i + 2)
     m = np.median(CM[lo:hi].astype(np.float32), 0)
-    m = np.clip((m - 90) / 90, 0, 1) * 255
-    m = Image.fromarray(m.astype(np.uint8)).resize((1088, 1920), Image.BILINEAR).crop((4, 0, 1084, 1920)).filter(ImageFilter.GaussianBlur(1.5))
+    m = np.clip((m - 110) / 60, 0, 1) * 255
+    m = Image.fromarray(m.astype(np.uint8)).resize((1088, 1920), Image.BICUBIC).crop((4, 0, 1084, 1920))
+    m = m.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(2.2))
     return f, m
 
 
@@ -114,8 +117,8 @@ def word_img(s, width):
 
 
 # (start, end, line1, line2, centre y)
-TYPE = [(S1, S1B, "INSTANT", "REGRETS", 740), (S1B, S2, "THE CHAIR", "SAID NO.", 720),
-        (S2, S3, "ROUND", "TWO", 900), (S3, IMP, "FULL", "SPEED", 860), (IMP, S4, "STOOLS", "UNDEFEATED", 800),
+TYPE = [(S1, S1B, "INSTANT", "REGRETS", 400), (S1B, S2, "THE CHAIR", "SAID NO.", 420),
+        (S2, S3, "ROUND", "TWO", 560), (S3, IMP, "FULL", "SPEED", 540), (IMP, S4, "STOOLS", "UNDEFEATED", 470),
         (S4, TOTAL, "FURNITURE", "2 — 0", 370)]
 
 
@@ -127,7 +130,7 @@ def type_layer(t):
         lt = t - a; q = ease_out(min(1, lt / 0.22))
         s = 1.28 - 0.28 * q + 0.025 * lt                       # slam in, then slow camera-push drift
         rot = -2.2 + 1.6 * lt                                     # tracked roll
-        W_ = 880 if a < S4 else 940
+        W_ = 820 if a < S4 else 940
         im1 = word_img(l1, W_); im2 = word_img(l2, W_ if len(l2) > 5 else int(W_ * 0.6)) if a < S4 else word_img(l2, 400)
         gap = 18
         blk = Image.new("RGBA", (W_, im1.height + gap + im2.height), (0, 0, 0, 0))
@@ -196,10 +199,12 @@ def scene(t):
     if t < S4:
         f, m = clip_frame(clip_t(t))
         base = Image.eval(f, lambda v: int(v * 0.8)).convert("RGBA")
-        lay = type_layer(t); card_layer(t, lay)
-        base.alpha_composite(lay)
-        fg = f.convert("RGBA"); fg.putalpha(m)
-        base.alpha_composite(fg)
+        lay = type_layer(t)
+        if t < S2:      # slow, clean shots: the big kid tucks in front of the type
+            base.alpha_composite(lay)
+            fg = f.convert("RGBA"); fg.putalpha(m); base.alpha_composite(fg)
+        else:           # fast shots: type sits in clean space above the toddler, nothing cut through it
+            base.alpha_composite(lay)
         return base.convert("RGB")
     if t >= LOOP:   # seamless loop: roll back into frame 1
         f, m = clip_frame(0.0)
