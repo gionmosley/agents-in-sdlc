@@ -17,20 +17,22 @@ def cta(t0, t1, s6, rating, tier):
 
 
 def rope():
-    v = {9: 0.25, 10: 3.2, 11: 7.2, 12: 10.1, 13: 15.4}; s6 = 19.15; a = lambda k, i: at(k, i, v[k])
-    return dict(name="rope", clip=K.Clip(f"{K.SC}/uploads/clipQ1.mp4"), card_cy=0.5, total=21.95, impact=11.88, impact_xy=(540, 1150), music_back=15.0,
-                ramp=[(3.1, 7.1, 0.5, 1.0), (7.1, 10.0, 1.0, 1.4), (10.0, 11.15, 1.4, 1.7), (11.15, 12.6, 1.7, 2.1), (12.6, 14.1, 2.1, 3.6)],
-                vo=[(VO(k), t) for k, t in v.items()] + [(S6, s6)],
-                hook=dict(t1=3.1, react=("react_09_popcorn_wait_for_it.mp4", 0.3, None, "m_popcorn"), fan_clip=(0.6, 2.2),
+    WF = json.load(open(f"{K.SC}/sdraft/vo_words_rope_fix.json"))
+    WR = {9: WF["q9"], 10: WF["q10"], 11: WF["q11"], 12: WF["q12"], 13: WF["q13"]}
+    v = {9: 0.25, 10: 3.6, 11: 7.2, 12: 10.6, 13: 15.9}; s6 = 19.75; a = lambda k, i: v[k] + WR[k][i][1]
+    return dict(name="rope", clip=K.Clip(f"{K.SC}/uploads/clipQ1.mp4"), card_cy=0.5, total=22.75, impact=12.38, impact_xy=(540, 1150), music_back=15.5,
+                ramp=[(3.55, 7.1, 0.5, 1.0), (7.1, 10.5, 1.0, 1.4), (10.5, 11.65, 1.4, 1.7), (11.65, 13.1, 1.7, 2.1), (13.1, 14.6, 2.1, 3.6)],
+                vo=[(f"{K.HERE}/vo/q/q{k}_fix.wav", t) for k, t in v.items()] + [(f"{K.HERE}/vo/s/s6_fix.wav", s6)],
+                hook=dict(t1=3.55, react=("react_09_popcorn_wait_for_it.mp4", 0.3, None, "m_popcorn"), fan_clip=(0.6, 2.2),
                           lines=[(205, [("Want to land a", "sans", a(9, 0))]), (320, [("rope swing?", "serif", a(9, 4))]), (430, [("HERE'S HOW NOT TO.", "caps", a(9, 6))])]),
-                segs=[dict(kind="card", t0=3.1, t1=7.1, react=("react_01_watch_this.mp4", 0.6), label=("Step 1", 3.15), chip=("GRAB THE ROPE", a(10, 2))),
-                      dict(kind="card", t0=7.1, t1=10.0, react=("react_07_double_take.mp4", 0.6), label=("Step 2", 7.15), chip=("LET GO EARLY", a(11, 2))),
-                      dict(kind="card", t0=10.0, t1=14.0, react=("react_05_cant_watch.mp4", 0.4), label=("Step 3", 10.05), chip=("THE DIRT", a(12, 2)),
-                           expand=(10.9, 11.15), toggle_full=("Dirt landing", 11.2, 11.5)),
-                      dict(kind="full", t0=14.0, t1=15.0, react=("react_11_mind_blown.mp4", 0.8), react_audio=0.8),
-                      dict(kind="talk", t0=15.0, t1=19.0, react=("react_10_judge_scorecard.mp4", 1.2, 7),
+                segs=[dict(kind="card", t0=3.55, t1=7.1, react=("react_01_watch_this.mp4", 0.6), label=("Step 1", 3.6), chip=("GRAB THE ROPE", a(10, 2))),
+                      dict(kind="card", t0=7.1, t1=10.5, react=("react_07_double_take.mp4", 0.6), label=("Step 2", 7.15), chip=("LET GO EARLY", a(11, 2))),
+                      dict(kind="card", t0=10.5, t1=14.5, react=("react_05_cant_watch.mp4", 0.4), label=("Step 3", 10.55), chip=("THE DIRT", a(12, 2)),
+                           expand=(11.4, 11.65), toggle_full=("Dirt landing", 11.7, 12.0)),
+                      dict(kind="full", t0=14.5, t1=15.5, react=("react_11_mind_blown.mp4", 0.8), react_audio=0.8),
+                      dict(kind="talk", t0=15.5, t1=19.6, react=("react_10_judge_scorecard.mp4", 1.2, 7),
                            lines=[(205, [("Regret level", "sans", a(13, 0))]), (320, [("seven.", "serif", a(13, 2))]), (430, [("THE POND STAYED DRY", "caps", a(13, 3))])]),
-                      cta(19.0, 21.95, s6, 7, "DRY LANDING")],
+                      cta(19.6, 22.75, s6, 7, "DRY LANDING")],
                 punch=[a(9, 4), a(10, 2), a(11, 4), a(12, 3), a(13, 2), s6 + S6W[1]])
 
 

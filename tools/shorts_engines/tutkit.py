@@ -468,8 +468,8 @@ class Tut:
             if "toggle_full" in s: fxb.add(sfx.tick(), s["toggle_full"][2], 0.5); pops.append(s["toggle_full"][1])
             if s.get("follow"): fxb.add(sfx.tick(), s["follow"], 0.7); fxb.add(tap(), s["follow"], 0.6)
             if s.get("comment"):
-                for i in range(6): fxb.add(tap(), s["comment"] - 0.1 + i * 0.07, 0.45)
-                fxb.add(sfx.tick(), s["comment"] + 0.75, 0.6); pops.append(s["comment"] - 0.05)
+                for i in range(6): fxb.add(tap(), s["comment"] - 0.1 + i * 0.07, 0.12)
+                fxb.add(sfx.tick(), s["comment"] + 0.75, 0.6); pass
             if "meter" in s:
                 r, _, m0, slam = s["meter"]
                 for k in range(1, r + 1): fxb.add(sfx.tick(), m0 + (slam - m0) * k / r, 0.3)
