@@ -62,3 +62,16 @@ A hybrid "studio + app UI" reel style. It uses the same clip, voiceover and timi
 - **App scene:** a clean off-white grid with a phone preview playing the clip and module cards (EXHIBIT A, EXHIBIT B, a locked EXHIBIT C). A cursor clicks the Next button to swap the cards. The camera then zooms through the phone into the full-screen crash.
 - **Back to the studio:** a whip into the studio for "Nobody got hurt. The furniture is undefeated.", then the slow-clap outro with the regret meter and the logo.
 - **Text:** short phrase lines that fade in word by word, only on the pivot, verdict and CTA lines.
+
+## instant_regrets_bookstore_podcast_DRAFT.mp4 (rough draft, 21.9s)
+A podcast "3 things" style, after the reference instagram.com/reel/Ddewmw8PGtf. It uses the bookstore "Kevin" clip.
+
+**Credits:** 10 vidIQ credits for the analysis. No Higgsfield credits.
+
+- **Hook:** Paper Bag behind a podcast mic at a desk, with a warm window behind him. A dark "???" card above his head becomes three (1)(2)(3) badges with yellow dashed rings.
+- **1 THE RUN-UP:** film-cut footage with dashed icon boxes (LEGS, SPEED, EGO).
+- **Stats chart:** an isometric 3D pillars chart, "Kevin's stats before the rope". CONFIDENCE is the tallest pillar and LANDING is barely there.
+- **2 THE JUMP:** the fail with a slow-mo impact and word-by-word captions with yellow power words.
+- **3 THE LANDING:** facepalm then shrug, with "He is not getting up. Honestly, same."
+- **Verdict:** a "ROPE 1 : 0 KEVIN" card, "TEN FOR THE JUMP / ZERO FOR THE LANDING", and the scorecard at 8/10.
+- **Ending:** slow clap, the regret meter, and a profile banner sliding up while a cursor clicks Follow, which turns to Following.
