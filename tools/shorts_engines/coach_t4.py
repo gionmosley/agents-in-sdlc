@@ -27,10 +27,10 @@ def w(k, i):
 
 
 A2, B, C, C2, D, E = 2.05, 4.0, 6.7, 9.3, 13.6, 17.0
-IMPACT = 10.6 + 0.05 / (0.4 / 0.9)
+IMPACT = 11.2   # the casing lands in his collar (graphic beat)
 TOTAL = 20.1
 SLATS = [B, D]
-RAMP = [(B, C, 0.0, 2.0), (C, C2, 0.6, 2.0), (C2, 10.6, 2.0, 2.1), (10.6, 11.5, 2.1, 2.5), (11.5, D + 0.4, 3.1, 7.2)]
+RAMP = [(B, C, 0.0, 2.0), (C, C2, 0.6, 1.7), (C2, 9.6, 1.7, 1.99), (9.6, 11.6, 1.99, 2.08), (11.6, 12.2, 2.08, 3.1), (12.2, D + 0.4, 3.1, 6.8)]
 # talking-head segments: (start, end, reaction file, src start, mask file)
 HEADS = [(0.0, A2, "react_01_watch_this.mp4", 0.5, "hook_masks", 0), (A2, B + 0.4, "react_03_facepalm.mp4", 0.9, "facepalm_masks", 0),
          (D - 0.4, E, "react_11_mind_blown.mp4", 0.8, "m_mind", 0.8), (E, TOTAL, "react_04_slow_clap.mp4", 1.0, "clap_masks", 0)]
@@ -332,6 +332,62 @@ def talking(t):
     return base.convert("RGB")
 
 
+# ---- hot brass emphasis: slow-mo punch-in, ring on the real casing streak, then a drawn casing riding
+# a dotted arc from the ejection port into the back of his collar ----
+CAS0, CAS1 = 9.75, IMPACT          # graphic casing flight
+CAS_ZOOM = (9.6, 11.95)             # punch-in window
+
+
+def cpt(x, y):
+    """clip pixel (720x1280) -> broll frame pixel (1080x1920)"""
+    return x * 1088 / 720 - 4, (y * 1282 / 1280 - 6) * 1088 / 720
+
+
+def arc_pt(p):
+    (x0, y0), (x2, y2), (x1, y1) = cpt(372, 418), cpt(172, 452), cpt(300, 290)
+    return ((1 - p) ** 2 * x0 + 2 * (1 - p) * p * x1 + p * p * x2, (1 - p) ** 2 * y0 + 2 * (1 - p) * p * y1 + p * p * y2)
+
+
+def casing_sprite(ang):
+    c = Image.new("RGBA", (130, 130), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
+    d.rounded_rectangle([28, 48, 102, 82], 8, fill=(222, 172, 60, 255), outline=(255, 255, 255, 255), width=4)
+    d.rectangle([92, 48, 102, 82], fill=(160, 112, 30, 255)); d.line([(36, 56), (88, 56)], fill=(255, 236, 160, 255), width=4)
+    return c.rotate(ang, Image.BICUBIC)
+
+
+def hot_brass(base, t):
+    if not (CAS_ZOOM[0] <= t < CAS_ZOOM[1] + 0.3):
+        return
+    ov = Image.new("RGBA", (SW, SH), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    # lime ring on the real casing streak as it leaves the port
+    if t < CAS0 + 0.25:
+        cx, cy = cpt(372, 418); r = 34 + 8 * math.sin(t * 20)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=LIME + (255,), width=6)
+    p = min(1, max(0, (t - CAS0) / (CAS1 - CAS0)))
+    if CAS0 <= t:
+        n = 26
+        for i in range(n):                       # dotted path drawn ahead of the casing
+            q = i / (n - 1)
+            if q > min(1, p + 0.35): break
+            x, y = arc_pt(q); a = 255 if q <= p else 110
+            d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=LIME + (a,))
+        if p < 1:
+            x, y = arc_pt(p)
+            glow = Image.new("RGBA", (SW, SH), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([x - 40, y - 40, x + 40, y + 40], fill=(255, 170, 60, 150))
+            base.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18)))
+            sp = casing_sprite(-720 * p); ov.alpha_composite(sp, (int(x - 65), int(y - 65)))
+    if t >= CAS1:                                 # landing: red pulse on the collar + tag
+        x, y = arc_pt(1); q = min(1, (t - CAS1) / 0.35)
+        for k in range(2):
+            r = 30 + 90 * ((q + k * 0.5) % 1); a = int(255 * (1 - ((q + k * 0.5) % 1)))
+            d.ellipse([x - r, y - r, x + r, y + r], outline=RED + (a,), width=8)
+    base.alpha_composite(ov)
+    if t >= CAS1 - 0.05:
+        sc, al = popk(t, CAS1 - 0.05, 0.18)
+        tag = timg("HOT BRASS", 60, "Black", LIME, True)
+        zx, _ = cpt(300, 400); _, y = arc_pt(1); put(base, tag, zx, y - 215, sc, al)
+
+
 def bscene(t):
     base = broll(t).convert("RGBA")
     draw_groups(base, t, behind=False)
@@ -339,6 +395,7 @@ def bscene(t):
         glass_card(base, t, w(3, 2) + 0.35, 1330, "warn", "collar gap?")
         glass_card(base, t, w(3, 2) + 0.85, 1480, "x", "crew neck?")
     dialog(base, t)
+    hot_brass(base, t)
     return base.convert("RGB")
 
 
@@ -371,6 +428,14 @@ def frame(t):
     im = slat_wipe(t, in_slat) if in_slat else scene(t)
     s = zoom_level(t) + 0.02 * ((t % 3) / 3)
     cy = 820 if not (B <= t < D) else 1000
+    if CAS_ZOOM[0] <= t < CAS_ZOOM[1]:
+        q = ease_out(min(1, (t - CAS_ZOOM[0]) / 0.35)) * (1 - ease_in(max(0, (t - (CAS_ZOOM[1] - 0.3)) / 0.3)))
+        zx, zy = cpt(300, 400)
+        im = scene(t) if not next((c for c in SLATS if c - 0.05 <= t < c + 0.35), None) else im
+        im = zoom(im, 1 + 0.75 * q, 540 + (zx - 540) * q, 1000 + (zy - 1000) * q)
+        if 0 <= t - IMPACT < 0.45:
+            d = t - IMPACT; sh = int(14 * (1 - d / 0.45) * math.sin(d * 70)); im = zoom(im, 1 + 0.08 * (1 - d / 0.45), dx=sh, dy=-sh)
+        return grain(im, t)
     if 0 <= t - IMPACT < 0.45:
         d = t - IMPACT; s += 0.18 * (1 - ease_out(d / 0.45))
         sh = int(14 * (1 - d / 0.45) * math.sin(d * 70)); im = zoom(im, s, 540, cy, dx=sh, dy=-sh)
