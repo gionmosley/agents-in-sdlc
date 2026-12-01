@@ -55,8 +55,27 @@ def beach():
                 punch=[a(14, 4), a(15, 6), a(16, 2), a(17, 4), a(18, 2), s6 + S6W[1]])
 
 
+def mattress():
+    WF = json.load(open(f"{K.SC}/sdraft/vo_words_r.json")); WR = {k: WF[str(k)] for k in (9, 10, 11, 12, 13)}
+    v = {9: 0.25, 10: 3.45, 11: 7.6, 12: 12.1, 13: 16.9}; s6 = 20.55; a = lambda k, i: v[k] + WR[k][i][1]
+    return dict(name="mattress", clip=K.Clip(f"{K.SC}/uploads/clipR1.mp4"), card_cy=0.32, total=23.4, impact=14.4, impact_xy=(560, 900), music_back=16.6,
+                ramp=[(3.35, 7.5, 0.0, 2.0), (7.5, 12.0, 1.9, 3.4), (12.0, 13.35, 3.4, 3.75), (13.35, 14.4, 3.75, 4.25), (14.4, 15.6, 4.25, 5.6)],
+                vo=[(f"{K.HERE}/vo/r/r{k}_fix.wav", t) for k, t in v.items()] + [(f"{K.HERE}/vo/s/s6_fix.wav", s6)],
+                hook=dict(t1=3.35, react=("react_09_popcorn_wait_for_it.mp4", 0.3, None, "m_popcorn"), fan_clip=(0.4, 2.4),
+                          lines=[(165, [("Moving a mattress", "sans", a(9, 0))]), (262, [("alone?", "serif", a(9, 3))]), (338, [("HERE'S HOW NOT TO.", "caps", a(9, 4))])]),
+                segs=[dict(kind="card", t0=3.35, t1=7.5, react=("react_01_watch_this.mp4", 0.6), label=("Step 1", 3.4), chip=("LIFT LIKE A SAIL", a(10, 2))),
+                      dict(kind="card", t0=7.5, t1=12.0, react=("react_07_double_take.mp4", 0.6), label=("Step 2", 7.55), chip=("SPIN AROUND", a(11, 2))),
+                      dict(kind="card", t0=12.0, t1=15.6, react=("react_05_cant_watch.mp4", 0.4), label=("Step 3", 12.05), chip=("LET IT LEAD", a(12, 2)),
+                           expand=(13.1, 13.35), toggle_full=("Mattress mode", 13.4, 13.7)),
+                      dict(kind="full", t0=15.6, t1=16.6, react=("react_11_mind_blown.mp4", 0.8), react_audio=0.8),
+                      dict(kind="talk", t0=16.6, t1=20.4, react=("react_10_judge_scorecard.mp4", 1.2, 6),
+                           lines=[(205, [("Regret level", "sans", a(13, 0))]), (320, [("six.", "serif", a(13, 2))]), (430, [("THE MATTRESS WINS", "caps", a(13, 3))])]),
+                      cta(20.4, 23.4, s6, 6, "MATTRESS WINS")],
+                punch=[a(9, 2), a(10, 2), a(11, 2), a(12, 4), a(13, 2), s6 + S6W[1]])
+
+
 if __name__ == "__main__":
-    s = T.Tut({"rope": rope, "beach": beach}[sys.argv[1]]())
+    s = T.Tut({"rope": rope, "beach": beach, "mattress": mattress}[sys.argv[1]]())
     if sys.argv[2] == "--preview":
         s.preview([float(x) for x in sys.argv[4:]], sys.argv[3])
     else:
