@@ -1,4 +1,4 @@
-# Shorts engines (the three approved styles)
+# Shorts engines (the four approved styles)
 
 These are the render scripts behind the three approved Instant Regrets styles (see `deliverables/STYLE_GUIDE.md`). They were copied
 here from the working session so they survive.
@@ -8,6 +8,7 @@ here from the working session so they survive.
 | Fail Breakdown | `short_engine.py` (+ `cfg_knicks.json` example) | `fx.py`, `sfx.py`, `short_v3.py`, `short_v4.py`, `regret_meter.py`, `captions.py` |
 | Step-by-Step Tutorial | `tut_short.py` (original sign draft), `tutkit.py` (config-driven) | `kit.py`, `fx.py`, `sfx.py`, `short_v3.py`, `short_v4.py`, `regret_meter.py` |
 | Dark Studio Coach | `coach_short.py` | `kit.py`, `fx.py`, `sfx.py`, `short_v3.py`, `short_v4.py`, `regret_meter.py` |
+| Kinetic Type | `kinetic_nocards.py` | `fx.py`, `sfx.py`, `short_v3.py`, `short_v4.py`, `regret_meter.py`, fonts (Anton) |
 
 ## Requirements
 - Python 3 with `numpy`, `Pillow`, `scipy` and `ffmpeg` on the PATH.

@@ -1,12 +1,12 @@
 # Instant Regrets: approved Short styles
 
-**From now on, every Instant Regrets Short or Reel uses one of these three styles, and only these.**
-Every other style tried so far (kinetic type, studio + app UI, night-desk rings, grey studio, dark stage,
+**From now on, every Instant Regrets Short or Reel uses one of these four styles, and only these.**
+Every other style tried so far (studio + app UI, night-desk rings, grey studio, dark stage,
 editorial orange, minimal UI, creator points, podcast) is retired. Those files stay in the repo for reference only.
 
 Pick the style that fits the clip, as described below. Every Short in every style keeps the brand basics:
-- the Paper Bag guy as the host, in real reaction video only (no stills);
-- the Desmond voiceover;
+- the Paper Bag guy as the host, in real reaction video only (no stills). In Style 4 he appears only in the closing reaction;
+- the Desmond voiceover (Styles 1–3; Style 4 runs on music and type, with no voiceover);
 - the sleek regret meter;
 - jokes aimed at objects, never at kids;
 - no emojis, no REC/viewfinder overlay, no black-and-white flash at the start.
@@ -74,8 +74,26 @@ Render with `python3 short_engine.py cfg.json`.
 
 ---
 
+## Style 4: "Kinetic Type"
+**Reference:** `shorts_drafts/instant_regrets_short_stools_nocards.mp4` · **Engine:** `tools/shorts_engines/kinetic_nocards.py`
+
+**The beats:**
+- **Type:** huge condensed cream type (Anton), two short lines per beat (INSTANT / REGRETS, THE CHAIR / SAID NO., ROUND / TWO, FULL / SPEED, STOOLS / UNDEFEATED). Each line slams in on a bar change and drifts with a slight tracked roll.
+- **Behind the subject:** only on slow, clearly-separated shots, using a clean person matte (rembg `u2net_human_seg`, small blobs dropped, holes filled, 3-frame median). The type sits high enough that only the head tucks behind the bottom line, so every word stays readable.
+- **Fast or busy shots:** the type goes in clear space above the subject, never cut through. If the matte is not clean, do not use the behind effect.
+- **No reaction boxes during the clip:** the fail plays clean, with no floating Paper Bag cards.
+- **Motion:** speed ramps (slow build, realtime run, slow-mo on the crash), camera-roll and whip-pan transitions on the beat, snap zooms on cuts and an impact punch.
+- **Grade:** desaturated film look (lifted blacks, cool shadows, warm highlights), with the plate darkened behind the type.
+- **Ending:** Paper Bag cut out on a dark set, slow-clapping under a score line ("FURNITURE 2 – 0"). The regret meter slams on the last clap, with the logo, then a camera roll back into frame 1 so it loops.
+- **Audio:** a synthesized 140 BPM trap beat (808s, claps, hat rolls; a muffled intro bar and one beat of silence before the crash), clip audio through the ramps, slide whistle, bonk and whooshes. No voiceover.
+
+**Best for:** short, punchy fails (about 8–12s of clip) with clear beats, where big type carries the joke better than narration.
+
+---
+
 ## Production notes (all styles)
 - **Reactions:** from `reaction_library/` (11 clips). The cutout styles (2 and 3) need a person matte per reaction, regenerated with rembg (u2net_human_seg OR u2net, max of both).
 - **Voiceover:** Seed Audio "Desmond" preset (about 0.3 credits per line), or the verified lines in `reaction_library/voiceover/`. Every line is checked with faster-whisper before and after the mix.
 - **Judge scorecard:** the `react_10_judge_scorecard` reaction can carry the score on its blank page (`kit.put_score`).
+- **Matte check (Style 4, and any behind-the-subject type):** review a contact sheet of the matte over the frames before rendering. Words must never be split by a body.
 - **Delivery:** 1080×1920, 30 fps, H.264 CRF 20–21, AAC 192k, about 15–24 s.
