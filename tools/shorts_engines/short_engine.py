@@ -188,7 +188,7 @@ class Short:
     def audio(self, path):
         c = self.c; SR = sfx.SR
         fxb = sfx.Mix(self.TOTAL); vob = sfx.Mix(self.TOTAL)
-        fa = pcm(c["clip"])
+        fa = pcm(c["clip"]) * c.get("clip_gain", 1.0)   # turn down clips whose own audio has chatter
         seg = lambda a, b: fa[int(a * SR): int(b * SR)]
         fxb.add(seg(c["peak"], c["peak"] + self.A1), 0, 1.0); fxb.add(sfx.boom(1.0)[: int(0.6 * SR)], 0, 0.8); fxb.add(sfx.kick(), 0, 0.7)
         fxb.add(rewind_tape(self.B1 - self.A1), self.A1, 0.5); fxb.add(sfx.whoosh(0.3), self.B1 - 0.15, 0.5)
