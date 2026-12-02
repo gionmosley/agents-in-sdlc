@@ -16,3 +16,19 @@ There is no text in any image except LOSER on the bag.
 | `paper_bag_08_bike_wipeout_lawn_9x16.jpg` | Flat on the lawn next to a toppled bike, top-down | 9:16 | Fail-themed covers |
 | `paper_bag_09_night_table_parkour_9x16.jpg` | Mid-leap over patio tables at night | 9:16 | Cover for the "Three tables" Short |
 | `paper_bag_10_white_studio_thumbs_down_1x1.jpg` | Clean white studio, double thumbs-down | 1:1 | Easy cut-out, sticker, profile art |
+
+## Set 2 (images 11–20)
+Ten more Paper Bag scenes, generated in Higgsfield with Nano Banana 2 using the same Paper Bag reference image.
+
+| # | Scene | Aspect |
+|---|---|---|
+| 11 | Lifeguard chair at a pool, holding up a scorecard "7" | 9:16 |
+| 12 | Mid-air on a trampoline in a neon trampoline park | 9:16 |
+| 13 | Office break room, thumbs up while the microwave popcorn smokes | 1:1 |
+| 14 | Gym bench, arms crossed, judging someone off-camera | 9:16 |
+| 15 | Sled crash, head and one arm sticking out of a snowbank | 16:9 |
+| 16 | Kitchen, fire extinguisher in hand, smoking toaster | 9:16 |
+| 17 | Bowling alley, ball stuck on his fingers mid-throw | 9:16 |
+| 18 | Rooftop at golden hour, referee whistle and yellow card | 9:16 |
+| 19 | Supermarket, cart knocks over a soup-can pyramid | 16:9 |
+| 20 | Facepalm close-up on a bright yellow background (thumbnail) | 1:1 |
