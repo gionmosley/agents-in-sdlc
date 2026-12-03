@@ -28,3 +28,13 @@ clean Paper Bag cutouts. 5 designs × 5 Shorts.
 | Climbing wall | green | gravity said no. | 6/10 oof |
 | Bridge prank | indigo | karma was watching. | 8/10 karma |
 | Doorbell drink | cyan | the drink didn't make it. | 7/10 spilled |
+| Carolina Reaper | red | the pepper won. | 8/10 spicy |
+| Lake belly flop | sky blue | the water won. | 5/10 belly flop |
+| Quad wheelie | purple | too much wheelie. | 7/10 sparks |
+| Queue rope | gold | the rope won. | 7/10 tangled |
+| Firework | orange | it went off. | 8/10 kaboom |
+| Patio parkour | green | the table won. | 6/10 wobbly |
+| Scooter drop-in | blue | the ramp won. | 5/10 faceplant |
+
+The last seven have two covers each, `_1` (duotone split) and `_3` (floating card), numbered "instant regret no. 14–20".
+Scripts: `tools/shorts_covers_v4/`.
