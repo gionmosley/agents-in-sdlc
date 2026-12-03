@@ -32,3 +32,19 @@ Ten more Paper Bag scenes, generated in Higgsfield with Nano Banana 2 using the 
 | 18 | Rooftop at golden hour, referee whistle and yellow card | 9:16 |
 | 19 | Supermarket, cart knocks over a soup-can pyramid | 16:9 |
 | 20 | Facepalm close-up on a bright yellow background (thumbnail) | 1:1 |
+
+## Set 3 (images 21–30)
+Ten more Paper Bag scenes, generated in Higgsfield with Nano Banana 2 using the same Paper Bag reference image.
+
+| # | Scene | Aspect |
+|---|---|---|
+| 21 | Standing in a kiddie pool after a failed cannonball | 9:16 |
+| 22 | Alone in a comedy club spotlight, slow-clapping | 9:16 |
+| 23 | Mid-fall on a holiday ice rink | 16:9 |
+| 24 | Night, phone glow through the eye holes, popcorn in his lap | 9:16 |
+| 25 | Ladder tipping, hanging on to the gutter | 9:16 |
+| 26 | Shrug on a bright red background (thumbnail) | 1:1 |
+| 27 | Dropped birthday cake, one candle still lit | 9:16 |
+| 28 | Stuck in a revolving door | 16:9 |
+| 29 | Wobbling on a paddleboard, about to go in | 9:16 |
+| 30 | Talent-show judge pressing a red buzzer | 9:16 |
