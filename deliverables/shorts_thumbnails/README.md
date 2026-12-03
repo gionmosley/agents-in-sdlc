@@ -38,3 +38,7 @@ clean Paper Bag cutouts. 5 designs × 5 Shorts.
 
 The last seven have three covers each: `_1` (duotone split), `_2` (big number) and `_3` (floating card), numbered "instant regret no. 14–20", with no logo at the bottom.
 Scripts: `tools/shorts_covers_v4/`.
+
+**Big-number covers (`_2`) use a different shock gesture each**, cut from the reaction library, instead of the same facepalm:
+Carolina Reaper sobbing (fists to eyes), lake belly flop recoiling flinch, quad wheelie hands on head, queue rope hands over eyes,
+firework explosion hands, patio parkour pointing at the viewer, scooter drop-in peeking through fingers.

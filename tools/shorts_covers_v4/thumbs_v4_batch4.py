@@ -30,8 +30,31 @@ def grab(name, t, size=None, fit="cover"):
     return V.cover(im, size, c) if size else im
 V.grab = grab
 T4.logo = lambda *a, **k: None   # no logo on these covers (requested)
+# big-number covers: a different shock gesture per Short (cut from the reaction library), not the same facepalm every time
+POSE = {"carolina_reaper": ("sob", 0.78, 1040), "lake_belly_flop": ("recoil", 0.74, 1000), "quad_wheelie": ("headgrab", 0.74, 1010),
+        "queue_rope": ("cantwatch", 0.74, 1020), "firework": ("explode", 0.82, 990), "patio_parkour": ("point", 0.6, 880),
+        "scooter_drop_in": ("peek", 0.74, 1020)}
+
+
+def d_number_pose(n, s):
+    import numpy as np
+    from PIL import Image
+    W, H = T4.W, T4.H
+    acc = s["acc"]; c = Image.new("RGBA", (W, H), acc + (255,))
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    g = np.clip(1 - np.sqrt(((x - W / 2) / W) ** 2 + ((y - H * 0.55) / H) ** 2) * 1.2, 0, 1)[..., None]
+    a = np.asarray(c, np.float32); a[..., :3] = a[..., :3] * (0.82 + 0.25 * g); c = Image.fromarray(a.clip(0, 255).astype(np.uint8))
+    dk = tuple(int(v * 0.72) for v in acc)
+    T4.text(c, str(s["r"]), (W / 2 + 10, 820), T4.F("x", 1150), dk + (255,), "mm")
+    pose, scale, top = POSE[n]
+    T4.place_pose(c, pose, scale, W / 2, top)
+    T4.text(c, "regret level", (W / 2, 150), T4.F("b", 34), (255, 255, 255, 220), "mm", track=8)
+    T4.text(c, s["tier"] + ".", (W / 2, 250), T4.wrap_fit(s["tier"] + ".", "x", 960, 140), (255, 255, 255, 255), "mm")
+    T4.save(c, f"{n}_2")
+
+
 only = sys.argv[1:]
 for n, s in NEW.items():
     if only and n not in only: continue
-    for d in (T4.d_split, T4.d_number, T4.d_card):
+    for d in (T4.d_split, d_number_pose, T4.d_card):
         d(n, s)
