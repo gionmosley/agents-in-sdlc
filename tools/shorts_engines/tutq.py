@@ -93,8 +93,27 @@ def minibike():
                 punch=[a(29, 3), a(30, 4), a(31, 2), a(32, 4), a(40, 2), s6 + S6W[1]])
 
 
+def firework():
+    WF = json.load(open(f"{K.SC}/sdraft/vo_words_r.json")); WR = {k: WF[str(k)] for k in (49, 50, 51, 52, 53)}
+    v = {49: 0.25, 50: 3.6, 51: 7.1, 52: 10.3, 53: 15.6}; s6 = 18.75; a = lambda k, i: v[k] + WR[k][i][1]
+    return dict(name="firework", clip=K.Clip(f"{K.SC}/uploads/clipU5.mp4"), card_cy=0.45, total=21.6, impact=13.76, impact_xy=(540, 900), music_back=15.4,
+                ramp=[(3.5, 7.0, 0.3, 2.6), (7.0, 10.2, 2.6, 4.0), (10.2, 11.9, 5.0, 6.2), (11.9, 12.65, 6.2, 6.6), (12.65, 13.9, 6.6, 7.05), (13.9, 14.4, 7.05, 7.6)],
+                vo=[(f"{K.HERE}/vo/r/r{k}_fix.wav", t) for k, t in v.items()] + [(f"{K.HERE}/vo/s/s6_fix.wav", s6)],
+                hook=dict(t1=3.5, react=("react_09_popcorn_wait_for_it.mp4", 0.3, None, "m_popcorn"), fan_clip=(6.4, 7.4),
+                          lines=[(165, [("Got a firework", "sans", a(49, 0))]), (262, [("and a backyard?", "serif", a(49, 3))]), (338, [("HERE'S HOW NOT TO DO IT.", "caps", a(49, 6))])]),
+                segs=[dict(kind="card", t0=3.5, t1=7.0, react=("react_01_watch_this.mp4", 0.6), label=("Step 1", 3.55), chip=("LIGHT THE FUSE", a(50, 2))),
+                      dict(kind="card", t0=7.0, t1=10.2, react=("react_07_double_take.mp4", 0.6), label=("Step 2", 7.05), chip=("RUN", a(51, 2))),
+                      dict(kind="card", t0=10.2, t1=14.4, react=("react_05_cant_watch.mp4", 0.4), label=("Step 3", 10.25), chip=("GO BACK TO CHECK", a(52, 2)),
+                           expand=(12.4, 12.65), toggle_full=("Safe distance", 12.7, 13.0)),
+                      dict(kind="full", t0=14.4, t1=15.4, react=("react_11_mind_blown.mp4", 0.8), react_audio=0.8),
+                      dict(kind="talk", t0=15.4, t1=18.6, react=("react_10_judge_scorecard.mp4", 1.2, 8),
+                           lines=[(205, [("Regret level", "sans", a(53, 0))]), (320, [("eight.", "serif", a(53, 2))]), (430, [("THE FIREWORK WINS", "caps", a(53, 3))])]),
+                      cta(18.6, 21.6, s6, 8, "FIREWORK WINS")],
+                punch=[a(49, 2), a(50, 2), a(51, 2), a(52, 2), a(53, 2), s6 + S6W[1]])
+
+
 if __name__ == "__main__":
-    s = T.Tut({"rope": rope, "beach": beach, "mattress": mattress, "minibike": minibike}[sys.argv[1]]())
+    s = T.Tut({"rope": rope, "beach": beach, "mattress": mattress, "minibike": minibike, "firework": firework}[sys.argv[1]]())
     if sys.argv[2] == "--preview":
         s.preview([float(x) for x in sys.argv[4:]], sys.argv[3])
     else:
