@@ -70,6 +70,10 @@ Render with `python3 short_engine.py cfg.json`.
 - **Transitions:** blind-slat wipes into the B-roll (Exhibit A / Exhibit B), hard 100/115% punch-ins, a whip into the crash, slow-mo impact with bonk and sub-bass.
 - **Ending:** slow clap, the regret meter, and the logo.
 
+**Square clips:** the B-roll shows the whole square on a blurred copy of itself, with the EXHIBIT labels in the band above (see `coach_u1.py`).
+
+**Clip audio:** mute it when the clip has swearing or someone else's voiceover; the VO, beat and SFX carry the Short.
+
 **Best for:** multi-part fails or "case study" roasts ("If your chair has to meet your kids… your living room is failing"), and longer scripts.
 
 ---
