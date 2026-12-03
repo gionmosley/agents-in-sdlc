@@ -1,0 +1,118 @@
+<title>Instant Regrets Upload Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a kraft-paper production sheet — sticky jump bar, one card per video (cover left, platform tabs right), every field one tap to copy. */
+:root {
+  --bg: #f3f1ec;        /* paper */
+  --panel: #ffffff;
+  --ink: #141416;
+  --muted: #6b675f;
+  --line: #e2ddd3;
+  --kraft: #b88a57;     /* the bag */
+  --lime: #c4f82a;      /* brand pop */
+  --lime-ink: #1d2600;
+  --yt: #e5122b; --tt: #0f9fb0; --ig: #c13584;
+  --ok: #1f8a4c;
+  --display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161513; --panel: #201f1c; --ink: #f1eee7; --muted: #a39d92; --line: #34312c; --kraft: #d0a571;
+  --lime: #c4f82a; --lime-ink: #1d2600; --yt: #ff4d5e; --tt: #3cc6d6; --ig: #e46bb0; --ok: #4cc47f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161513; --panel: #201f1c; --ink: #f1eee7; --muted: #a39d92; --line: #34312c; --kraft: #d0a571;
+  --lime: #c4f82a; --lime-ink: #1d2600; --yt: #ff4d5e; --tt: #3cc6d6; --ig: #e46bb0; --ok: #4cc47f; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+
+header.top { padding-block: 36px 18px; display: grid; gap: 10px; }
+.eyebrow { font: 600 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 800 clamp(30px, 6vw, 46px)/1.05 var(--display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+h1 .bag { color: var(--kraft); }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+
+.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+        display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; scrollbar-width: thin; }
+.chip { flex: 0 0 auto; text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+        border-radius: 999px; padding: 6px 12px; font: 500 13px var(--body); white-space: nowrap; }
+.chip:hover, .chip:focus-visible { border-color: var(--kraft); outline: none; }
+
+.video { margin-top: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; scroll-margin-top: 70px; }
+.vhead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.no { font: 500 13px var(--mono); color: var(--kraft); }
+.vhead h2 { font: 800 22px/1.2 var(--display); margin: 0; letter-spacing: -.01em; }
+.style { margin-left: auto; font: 600 11px var(--body); letter-spacing: .1em; text-transform: uppercase; background: var(--lime); color: var(--lime-ink);
+         padding: 4px 9px; border-radius: 6px; }
+.vbody { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; padding: 20px; }
+.side { display: grid; gap: 8px; align-content: start; }
+.cover { width: 180px; height: 320px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.file { margin: 0; font: 400 11px/1.4 var(--mono); color: var(--muted); word-break: break-all; }
+.main { min-width: 0; display: grid; gap: 14px; align-content: start; }
+
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { font: 600 13px var(--body); border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+.tab[data-p="yt"].on { background: var(--yt); border-color: var(--yt); color: #fff; }
+.tab[data-p="tt"].on { background: var(--tt); border-color: var(--tt); color: #fff; }
+.tab[data-p="ig"].on { background: var(--ig); border-color: var(--ig); color: #fff; }
+.tab:focus-visible, .copy:focus-visible { outline: 2px solid var(--kraft); outline-offset: 2px; }
+.panel { display: grid; gap: 12px; }
+.panel[hidden] { display: none; }
+
+.field { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.fhead { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.flabel { font: 600 12px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.count { margin-left: auto; font: 400 11px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.count.over { color: var(--yt); font-weight: 500; }
+.copy { font: 600 12px var(--body); background: var(--ink); color: var(--bg); border: 0; border-radius: 7px; padding: 6px 12px; cursor: pointer; min-width: 64px; }
+.copy.done { background: var(--ok); color: #fff; }
+.ftext { margin: 0; padding: 12px 14px; white-space: pre-wrap; word-break: break-word; font: 400 14.5px/1.55 var(--body); color: var(--ink); max-height: 340px; overflow: auto; }
+.ftext.mono { font: 400 13px/1.6 var(--mono); }
+.note { margin: 0; padding: 0 14px 10px; font-size: 12px; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .vbody { grid-template-columns: minmax(0, 1fr); }
+  .side { grid-template-columns: 96px minmax(0, 1fr); align-items: center; }
+  .cover { width: 96px; height: 171px; }
+  .style { margin-left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) { .copy { transition: background .15s; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Instant Regrets · {{COUNT}} Shorts</span>
+    <h1>Upload kit <span class="bag">for every platform</span></h1>
+    <p class="lede">Each Short has its YouTube, TikTok and Instagram copy ready to paste. Tap Copy on a field; character counts show the platform limit.</p>
+  </header>
+  <nav class="jump" aria-label="Jump to a Short">{{CHIPS}}</nav>
+  {{CARDS}}
+</div>
+
+<script>
+document.querySelectorAll('.video').forEach(function (v) {
+  v.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      v.querySelectorAll('.tab').forEach(function (x) { var on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      v.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.dataset.p !== t.dataset.p; });
+    });
+  });
+});
+document.querySelectorAll('.count[data-lim]').forEach(function (c) {
+  var n = parseInt(c.textContent, 10), lim = parseInt(c.dataset.lim, 10); if (n > lim) c.classList.add('over');
+});
+function selectText(el) { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var pre = b.closest('.field').querySelector('.ftext'), text = pre.textContent;
+    var done = function () { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1400); };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () { selectText(pre); b.textContent = 'Selected'; });
+    } catch (e) { selectText(pre); b.textContent = 'Selected'; }
+  });
+});
+</script>

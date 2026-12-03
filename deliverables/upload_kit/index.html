@@ -1,0 +1,724 @@
+<title>Instant Regrets Upload Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a kraft-paper production sheet — sticky jump bar, one card per video (cover left, platform tabs right), every field one tap to copy. */
+:root {
+  --bg: #f3f1ec;        /* paper */
+  --panel: #ffffff;
+  --ink: #141416;
+  --muted: #6b675f;
+  --line: #e2ddd3;
+  --kraft: #b88a57;     /* the bag */
+  --lime: #c4f82a;      /* brand pop */
+  --lime-ink: #1d2600;
+  --yt: #e5122b; --tt: #0f9fb0; --ig: #c13584;
+  --ok: #1f8a4c;
+  --display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161513; --panel: #201f1c; --ink: #f1eee7; --muted: #a39d92; --line: #34312c; --kraft: #d0a571;
+  --lime: #c4f82a; --lime-ink: #1d2600; --yt: #ff4d5e; --tt: #3cc6d6; --ig: #e46bb0; --ok: #4cc47f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161513; --panel: #201f1c; --ink: #f1eee7; --muted: #a39d92; --line: #34312c; --kraft: #d0a571;
+  --lime: #c4f82a; --lime-ink: #1d2600; --yt: #ff4d5e; --tt: #3cc6d6; --ig: #e46bb0; --ok: #4cc47f; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+
+header.top { padding-block: 36px 18px; display: grid; gap: 10px; }
+.eyebrow { font: 600 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 800 clamp(30px, 6vw, 46px)/1.05 var(--display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+h1 .bag { color: var(--kraft); }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+
+.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+        display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; scrollbar-width: thin; }
+.chip { flex: 0 0 auto; text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+        border-radius: 999px; padding: 6px 12px; font: 500 13px var(--body); white-space: nowrap; }
+.chip:hover, .chip:focus-visible { border-color: var(--kraft); outline: none; }
+
+.video { margin-top: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; scroll-margin-top: 70px; }
+.vhead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.no { font: 500 13px var(--mono); color: var(--kraft); }
+.vhead h2 { font: 800 22px/1.2 var(--display); margin: 0; letter-spacing: -.01em; }
+.style { margin-left: auto; font: 600 11px var(--body); letter-spacing: .1em; text-transform: uppercase; background: var(--lime); color: var(--lime-ink);
+         padding: 4px 9px; border-radius: 6px; }
+.vbody { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; padding: 20px; }
+.side { display: grid; gap: 8px; align-content: start; }
+.cover { width: 180px; height: 320px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.file { margin: 0; font: 400 11px/1.4 var(--mono); color: var(--muted); word-break: break-all; }
+.main { min-width: 0; display: grid; gap: 14px; align-content: start; }
+
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { font: 600 13px var(--body); border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+.tab[data-p="yt"].on { background: var(--yt); border-color: var(--yt); color: #fff; }
+.tab[data-p="tt"].on { background: var(--tt); border-color: var(--tt); color: #fff; }
+.tab[data-p="ig"].on { background: var(--ig); border-color: var(--ig); color: #fff; }
+.tab:focus-visible, .copy:focus-visible { outline: 2px solid var(--kraft); outline-offset: 2px; }
+.panel { display: grid; gap: 12px; }
+.panel[hidden] { display: none; }
+
+.field { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.fhead { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.flabel { font: 600 12px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.count { margin-left: auto; font: 400 11px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.count.over { color: var(--yt); font-weight: 500; }
+.copy { font: 600 12px var(--body); background: var(--ink); color: var(--bg); border: 0; border-radius: 7px; padding: 6px 12px; cursor: pointer; min-width: 64px; }
+.copy.done { background: var(--ok); color: #fff; }
+.ftext { margin: 0; padding: 12px 14px; white-space: pre-wrap; word-break: break-word; font: 400 14.5px/1.55 var(--body); color: var(--ink); max-height: 340px; overflow: auto; }
+.ftext.mono { font: 400 13px/1.6 var(--mono); }
+.note { margin: 0; padding: 0 14px 10px; font-size: 12px; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .vbody { grid-template-columns: minmax(0, 1fr); }
+  .side { grid-template-columns: 96px minmax(0, 1fr); align-items: center; }
+  .cover { width: 96px; height: 171px; }
+  .style { margin-left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) { .copy { transition: background .15s; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Instant Regrets · 19 Shorts</span>
+    <h1>Upload kit <span class="bag">for every platform</span></h1>
+    <p class="lede">Each Short has its YouTube, TikTok and Instagram copy ready to paste. Tap Copy on a field; character counts show the platform limit.</p>
+  </header>
+  <nav class="jump" aria-label="Jump to a Short"><a class="chip" href="#bookstore">Bookstore rope hurdle</a><a class="chip" href="#banner">Game-day banner</a><a class="chip" href="#carolina-reaper">Carolina Reaper</a><a class="chip" href="#ceiling-lamp">Ceiling lamp trust exercise</a><a class="chip" href="#dog">The dog had plans</a><a class="chip" href="#hallway-cartwheel">Hallway cartwheel</a><a class="chip" href="#knicks">Knicks fan sign fall</a><a class="chip" href="#ladder">The ladder chose violence</a><a class="chip" href="#lake-belly-flop">Lake belly flop</a><a class="chip" href="#maxi-skirt">Maxi skirt flip</a><a class="chip" href="#mirror">Mirror undefeated</a><a class="chip" href="#piggyback">Piggyback pool deck</a><a class="chip" href="#quad-wheelie">Quad wheelie</a><a class="chip" href="#queue-rope">Queue rope</a><a class="chip" href="#rings">Gym rings</a><a class="chip" href="#scooter-drop-in">Scooter drop-in</a><a class="chip" href="#seltzer">Seltzer shower</a><a class="chip" href="#skateboard">Hold the board</a><a class="chip" href="#skatepark">Skatepark slide</a></nav>
+  
+<section class="video" id="bookstore">
+  <div class="vhead">
+    <span class="no">#01</span>
+    <h2>Bookstore rope hurdle</h2>
+    <span class="style">Grey studio</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/bookstore.jpg" alt="Cover for Bookstore rope hurdle" width="180" height="320" loading="lazy"><p class="file">instant_regrets_bookstore_grey_studio.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">36/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">He Said He Could Clear the Rope Easy</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">38/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">Kevin Tried to Hurdle a Bookstore Rope</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">34/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">10 for the Jump, 0 for the Landing</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">418/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">Kevin said he could clear that rope easy. Kevin trusts his legs. His legs did not trust Kevin.
+
+One velvet rope, one hurdle attempt, one very public landing in the middle of a bookstore. Ten for the jump. Zero for the landing.
+
+Regret level: 8/10.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#fails #jumpfail #funnyfails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">160/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">bookstore fail, rope jump fail, hurdle fail, jump fail, public fail, funny fails, fail video, try not to laugh, instant regrets, paper bag, regret level, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">77/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Kevin, if you&#x27;re reading this: stretch first. Rate the landing 1 to 10 below.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">146/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">&quot;I can clear that rope easy.&quot; His legs did not get the memo. 10 for the jump, 0 for the landing.
+
+#fail #jumpfail #funnyfails #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">55/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the landing 1 to 10. Kevin is not allowed to vote.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">227/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Meet Kevin. Kevin trusts his legs. His legs did not trust Kevin.
+
+Ten for the jump. Zero for the landing. Regret level 8/10.
+
+Tag the friend who says &quot;I can clear that easy.&quot;
+
+#fails #jumpfail #funnyfails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">55/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the landing 1 to 10. Kevin is not allowed to vote.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="banner">
+  <div class="vhead">
+    <span class="no">#02</span>
+    <h2>Game-day banner</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/banner.jpg" alt="Cover for Game-day banner" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_banner.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">36/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">The Banner Won the Big Game Entrance</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">50/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">Football Team vs. Run-Through Banner (Banner Wins)</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">38/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">Best Play of the Season Was the Banner</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">410/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">Big game. Big entrance. What could go wrong? Everything. The run-through banner refused to rip, and the whole entrance went with it.
+
+The banner went undefeated today. Honestly, best play of the season.
+
+Regret level: 6/10, painful.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#footballfail #gameday #sportsfails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">192/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">run through banner fail, football banner fail, game day fail, football entrance, youth football, sports fails, funny sports moments, banner fail, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">65/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Who was in charge of the tape? Rate the banner&#x27;s defense 1 to 10.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">134/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Big game. Big entrance. The banner had other plans. Best play of the season.
+
+#footballfail #gameday #sportsfails #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">60/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the banner&#x27;s defense 1 to 10. It did not miss a tackle.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">213/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Big game. Big entrance. Everything could go wrong, and everything did.
+
+The banner went undefeated today. Regret level 6/10.
+
+Tag your team&#x27;s banner guy.
+
+#footballfail #gameday #sportsfails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">60/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the banner&#x27;s defense 1 to 10. It did not miss a tackle.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="carolina-reaper">
+  <div class="vhead">
+    <span class="no">#03</span>
+    <h2>Carolina Reaper</h2>
+    <span class="style">Dark Studio Coach</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/carolina-reaper.jpg" alt="Cover for Carolina Reaper" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_carolina_reaper.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">53/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">They Ate a Carolina Reaper and Instantly Regretted It</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">45/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">Carolina Reaper Challenge: Water Did NOT Help</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">40/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">If Your Snack Has a Warning Label, Don&#x27;t</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">483/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">If your snack comes with a warning label, your afternoon is failing. Two friends took on the Carolina Reaper, one of the hottest peppers on Earth, and the pepper won.
+
+Exhibit A: the Carolina Reaper. Exhibit B: the water bottle. Water did not help. The pepper is undefeated.
+
+Regret level: 8/10, spicy.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#carolinareaper #spicychallenge #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">212/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">carolina reaper, carolina reaper challenge, hot pepper challenge, spicy food challenge, spicy challenge fail, hottest pepper, pepper challenge reaction, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">83/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">What actually helps after a Reaper: milk, bread or pure denial? Water already lost.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">148/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">If your snack comes with a warning label, your afternoon is failing. Water did not help.
+
+#carolinareaper #spicychallenge #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">47/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Milk, bread or pure denial? Water already lost.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">274/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">If your snack comes with a warning label, your afternoon is failing.
+
+Exhibit A: the Carolina Reaper. Exhibit B: the water bottle. The pepper is undefeated. Regret level 8/10.
+
+Tag the friend who&#x27;d still try it.
+
+#carolinareaper #spicychallenge #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">47/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Milk, bread or pure denial? Water already lost.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="ceiling-lamp">
+  <div class="vhead">
+    <span class="no">#04</span>
+    <h2>Ceiling lamp trust exercise</h2>
+    <span class="style">Dark Studio Coach</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/ceiling-lamp.jpg" alt="Cover for Ceiling lamp trust exercise" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_ceiling_lamp.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">45/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">Blindfolded Trust Exercise vs. a Ceiling Lamp</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">31/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">This Ceiling Lamp Is Undefeated</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">38/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">Trust Exercise Goes Wrong in One Swing</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">420/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">If your trust exercise involves a ceiling lamp, your friendship is failing. Two friends, two blindfolds, one swinging lamp.
+
+Exhibit A: the blindfolds. Exhibit B: the lamp. Everyone survived. The lamp is undefeated.
+
+Regret level: 7/10.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#trustexercise #blindfoldchallenge #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">163/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">trust exercise fail, blindfold challenge, ceiling lamp fail, trust fall fail, friends fail, home fails, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">39/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Who swung the lamp? Wrong answers only.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">162/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">If your trust exercise involves a ceiling lamp, your friendship is failing. The lamp is undefeated.
+
+#trustexercise #blindfoldchallenge #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">39/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Who swung the lamp? Wrong answers only.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">272/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">If your trust exercise involves a ceiling lamp, your friendship is failing.
+
+Exhibit A: the blindfolds. Exhibit B: the lamp. Everyone survived. Regret level 7/10.
+
+Tag the friend you&#x27;d never blindfold with.
+
+#trustexercise #blindfoldchallenge #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">39/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Who swung the lamp? Wrong answers only.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="dog">
+  <div class="vhead">
+    <span class="no">#05</span>
+    <h2>The dog had plans</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/dog.jpg" alt="Cover for The dog had plans" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_dog.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">39/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">Perfect Dive... Until the Dog Joined In</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">34/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">Nobody Told the Dog He Was Invited</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">37/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">The Dog Had Other Plans for This Dive</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">342/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">Perfect dive. Nothing could go wrong. Except the dog had other plans, and nobody told him he wasn&#x27;t invited.
+
+Ten out of ten. For the dog.
+
+Regret level: 3/10, splash.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#dogsofyoutube #funnydogs #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">160/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">dog jumps in water, dog follows owner, funny dog video, dog fail, boat dive, lake dive, funny dogs, animal fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">62/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Score the dog&#x27;s dive 1 to 10. He&#x27;s clearly the real star here.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">122/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Perfect dive. Then the dog had other plans. 10 out of 10 for the dog.
+
+#dogsoftiktok #funnydogs #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">29/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Score the dog&#x27;s dive 1 to 10.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">228/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Perfect dive. Nothing could go wrong.
+
+Except the dog had other plans. Nobody told him he was invited. Ten out of ten. For the dog.
+
+Tag someone whose dog would do this.
+
+#dogsofinstagram #funnydogs #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">29/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Score the dog&#x27;s dive 1 to 10.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="hallway-cartwheel">
+  <div class="vhead">
+    <span class="no">#06</span>
+    <h2>Hallway cartwheel</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/hallway-cartwheel.jpg" alt="Cover for Hallway cartwheel" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_hallway_cartwheel.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">49/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">Empty Hallway, Perfect Cartwheel... Then the Wall</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">26/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">The Wall Was Not Consulted</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">38/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">Hallway Cartwheel Goes Wrong Instantly</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">327/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">Empty hallway. Perfect place for a cartwheel. The wall was not consulted.
+
+The hallway has one rule: walls don&#x27;t move.
+
+Regret level: 6/10, the wall wins.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#cartwheel #schoolfails #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">151/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">cartwheel fail, hallway fail, school hallway, gymnastics fail, wall fail, funny fails, fail video, try not to laugh, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">56/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the wall&#x27;s defense 1 to 10. It didn&#x27;t move an inch.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">113/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Empty hallway. Perfect cartwheel. The wall was not consulted.
+
+#cartwheel #schoolfails #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">32/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the wall&#x27;s defense 1 to 10.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">209/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Empty hallway. Perfect place for a cartwheel.
+
+The wall was not consulted. Walls don&#x27;t move. Regret level 6/10.
+
+Tag the friend who cartwheels everywhere.
+
+#cartwheel #schoolfails #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">32/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the wall&#x27;s defense 1 to 10.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="knicks">
+  <div class="vhead">
+    <span class="no">#07</span>
+    <h2>Knicks fan sign fall</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/knicks.jpg" alt="Cover for Knicks fan sign fall" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_knicks.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">43/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">He Said He&#x27;d Fall for This Team. Literally.</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">36/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">Knicks Fan Climbs the Sign and Falls</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">31/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">Commitment Is Not Grip Strength</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">383/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">This guy really loves his team. He climbed the sign outside the arena to prove it. Commitment is not grip strength.
+
+He said he&#x27;d fall for this team. Literally. Ten out of ten. No notes.
+
+Regret level: 9/10, catastrophic.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#knicks #nba #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">162/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">knicks fan, knicks fan falls, nba fans, fan climbs sign, sign fall, sports fan fail, celebration fail, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">53/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Real fan or real regret? Rate the commitment 1 to 10.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">111/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">This guy really loves his team. He said he&#x27;d fall for them. Literally.
+
+#knicks #nba #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">53/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Real fan or real regret? Rate the commitment 1 to 10.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">210/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">This guy really loves his team. Commitment is not grip strength.
+
+He said he&#x27;d fall for this team. Literally. Regret level 9/10.
+
+Tag the most committed fan you know.
+
+#knicks #nba #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">53/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Real fan or real regret? Rate the commitment 1 to 10.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="ladder">
+  <div class="vhead">
+    <span class="no">#08</span>
+    <h2>The ladder chose violence</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/ladder.jpg" alt="Cover for The ladder chose violence" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_ladder.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">40/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">The Ladder Chose Violence (Doorbell Cam)</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">25/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">One Ladder, Zero Spotters</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">38/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">Doorbell Camera Caught the Ladder Fail</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">324/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">One ladder. Zero spotters. And the ladder chose violence. The doorbell camera saw everything.
+
+He walked it off. Respect.
+
+Regret level: 8/10, brutal.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#ladderfail #doorbellcam #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">171/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">ladder fail, doorbell camera, ring camera fail, diy fail, home improvement fail, ladder slip, caught on camera, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">55/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">PSA: get a spotter. Rate the ladder&#x27;s attitude 1 to 10.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">139/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">One ladder. Zero spotters. The ladder chose violence. The doorbell cam saw everything.
+
+#ladderfail #doorbellcam #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">55/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">PSA: get a spotter. Rate the ladder&#x27;s attitude 1 to 10.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">243/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">One ladder. Zero spotters. And the ladder chose violence.
+
+The doorbell camera saw everything. He walked it off. Respect. Regret level 8/10.
+
+Tag your DIY friend who never uses a spotter.
+
+#ladderfail #doorbellcam #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">55/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">PSA: get a spotter. Rate the ladder&#x27;s attitude 1 to 10.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="lake-belly-flop">
+  <div class="vhead">
+    <span class="no">#09</span>
+    <h2>Lake belly flop</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/lake-belly-flop.jpg" alt="Cover for Lake belly flop" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_lake_belly_flop.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">39/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">Diving Board, Full Sprint... Belly Flop</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">25/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">10 for Effort, 0 for Form</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">30/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">The Board Had a Different Plan</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">318/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">Diving board. Full sprint. What could go wrong? The board had a different plan.
+
+Ten for effort. Zero for form.
+
+Regret level: 5/10, the water wins.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#bellyflop #lakelife #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">152/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">belly flop, diving board fail, lake dive fail, dock diving board, summer fails, water fails, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">48/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Score the form 1 to 10. Effort already got a 10.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">106/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Diving board. Full sprint. Ten for effort. Zero for form.
+
+#bellyflop #lakelife #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">48/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Score the form 1 to 10. Effort already got a 10.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">210/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Diving board. Full sprint. What could go wrong?
+
+The board had a different plan. Ten for effort. Zero for form. Regret level 5/10.
+
+Tag your summer lake crew.
+
+#bellyflop #lakelife #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">48/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Score the form 1 to 10. Effort already got a 10.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="maxi-skirt">
+  <div class="vhead">
+    <span class="no">#10</span>
+    <h2>Maxi skirt flip</h2>
+    <span class="style">Dark Studio Coach</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/maxi-skirt.jpg" alt="Cover for Maxi skirt flip" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_maxi_skirt.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">42/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">If Your Skirt Has to Approve Every Move...</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">32/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">She Tried a Flip in a Maxi Skirt</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">23/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">The Skirt Is Undefeated</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">407/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">If your skirt has to approve every move, your outfit is failing. One living room, one maxi skirt, one very ambitious flip.
+
+Exhibit A: the maxi skirt. Exhibit B: the floor. Nobody got hurt. The skirt is undefeated.
+
+Regret level: 6/10.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#fashionfail #flipfail #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">146/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">maxi skirt fail, flip fail, dance fail, outfit fail, living room fail, cartwheel fail, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">70/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Skirt 1, flip 0. What&#x27;s the worst outfit you&#x27;ve ever tried to move in?</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">140/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">If your skirt has to approve every move, your outfit is failing. The skirt is undefeated.
+
+#fashionfail #flipfail #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">54/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Skirt 1, flip 0. Worst outfit you&#x27;ve tried to move in?</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">249/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">If your skirt has to approve every move, your outfit is failing.
+
+Exhibit A: the maxi skirt. Exhibit B: the floor. Nobody got hurt. Regret level 6/10.
+
+Tag the friend who&#x27;d try this in heels too.
+
+#fashionfail #flipfail #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">54/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Skirt 1, flip 0. Worst outfit you&#x27;ve tried to move in?</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="mirror">
+  <div class="vhead">
+    <span class="no">#11</span>
+    <h2>Mirror undefeated</h2>
+    <span class="style">Kinetic Type</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/mirror.jpg" alt="Cover for Mirror undefeated" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_mirror.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">41/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">One More Spin... and the Mirror Came Down</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">40/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">Living Room Dance vs. Full-Length Mirror</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">24/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">The Mirror Is Undefeated</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">345/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">Instant regrets. One more spin. Wrong way. Instant replay. A living-room dance session meets a full-length mirror, and the mirror wins.
+
+Mirror 1, dancer 0.
+
+Regret level: 7/10.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#dancefail #mirror #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">136/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">dance fail, mirror fail, living room fail, spin fail, home fails, jump fail, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">64/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Mirror 1, dancer 0. Would you have stopped after the first spin?</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">92/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">One more spin. Wrong way. Mirror 1, dancer 0.
+
+#dancefail #mirror #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">44/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Would you have stopped after the first spin?</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">185/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Instant regrets. One more spin. Wrong way.
+
+The mirror is undefeated. Regret level 7/10.
+
+Tag the friend who dances in the living room.
+
+#dancefail #mirror #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">44/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Would you have stopped after the first spin?</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="piggyback">
+  <div class="vhead">
+    <span class="no">#12</span>
+    <h2>Piggyback pool deck</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/piggyback.jpg" alt="Cover for Piggyback pool deck" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_piggyback.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">53/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">Teamwork Makes the Dream Work... Until the Knees Quit</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">36/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">Two Men, One Terrible Piggyback Idea</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">42/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">Piggyback Ride Goes Wrong on the Pool Deck</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">343/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">Teamwork makes the dream work. Until the knees file a complaint.
+
+Two men. One terrible idea. One pool deck. Zero stars. Do not try this at home.
+
+Regret level: 7/10, yikes.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#piggyback #poolfail #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">147/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">piggyback fail, piggyback ride, pool deck fail, pool fail, teamwork fail, friends fail, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">64/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Who&#x27;s to blame here: the rider or the knees? Wrong answers only.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">113/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Teamwork makes the dream work. Until the knees file a complaint.
+
+#piggyback #poolfail #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">51/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rider or knees: who&#x27;s to blame? Wrong answers only.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">193/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Teamwork makes the dream work. Until the knees file a complaint.
+
+Two men. One terrible idea. Regret level 7/10.
+
+Tag your piggyback partner.
+
+#piggyback #poolfail #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">51/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rider or knees: who&#x27;s to blame? Wrong answers only.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="quad-wheelie">
+  <div class="vhead">
+    <span class="no">#13</span>
+    <h2>Quad wheelie</h2>
+    <span class="style">Kinetic Type</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/quad-wheelie.jpg" alt="Cover for Quad wheelie" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_quad_wheelie.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">39/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">Wheelie Season Went One Wheelie Too Far</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">33/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">Night Quad Wheelie Ends in Sparks</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">25/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">The Asphalt Is Undefeated</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">351/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">Wheelie season. Too far. Instant replay. A late-night quad wheelie goes past the balance point and the asphalt takes over, sparks and all.
+
+Road 1, quad 0.
+
+Regret level: 7/10, sparks.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#quadwheelie #atv #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">147/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">quad wheelie, atv wheelie fail, quad fail, wheelie fail, night ride, atv crash, sparks, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">85/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Where&#x27;s the balance point: how far would you have pulled it? Rate the regret 1 to 10.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">98/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Wheelie season. One wheelie too far. Road 1, quad 0.
+
+#quadwheelie #atv #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">50/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">How far would you have pulled it? Rate it 1 to 10.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">180/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Wheelie season. Too far. Instant replay.
+
+The asphalt is undefeated. Regret level 7/10.
+
+Tag the friend who always says &quot;one more.&quot;
+
+#quadwheelie #atv #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">50/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">How far would you have pulled it? Rate it 1 to 10.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="queue-rope">
+  <div class="vhead">
+    <span class="no">#14</span>
+    <h2>Queue rope</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/queue-rope.jpg" alt="Cover for Queue rope" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_queue_rope.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">40/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">He Saw the Line Rope and Thought: Hurdle</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">18/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">The Rope Disagreed</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">42/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">He Took the Whole Queue Rope Down With Him</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">311/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">He saw the line rope and thought: hurdle. The rope disagreed. And he took the whole rope down with him.
+
+Regret level: 7/10, the rope wins.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#hurdlefail #storefail #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">157/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">queue rope fail, line rope fail, stanchion fail, hurdle fail, store fail, jump fail, public fail, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">56/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">The rope has a perfect record. Rate the attempt 1 to 10.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">112/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">He saw the line rope and thought: hurdle. The rope disagreed.
+
+#hurdlefail #storefail #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">56/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">The rope has a perfect record. Rate the attempt 1 to 10.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">212/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">He saw the line rope and thought: hurdle.
+
+The rope disagreed. And he took the whole rope down with him. Regret level 7/10.
+
+Tag the friend who&#x27;d jump it too.
+
+#hurdlefail #storefail #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">56/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">The rope has a perfect record. Rate the attempt 1 to 10.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="rings">
+  <div class="vhead">
+    <span class="no">#15</span>
+    <h2>Gym rings</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/rings.jpg" alt="Cover for Gym rings" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_rings.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">29/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">He Let Go One Swing Too Early</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">41/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">Ring Routine: Perfect Landing, Wrong Side</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">37/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">Big Swing, Bigger Plans, Gravity Wins</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">295/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">Ring routine. Big swing. Bigger plans. He let go one swing early.
+
+Perfect landing. Wrong side.
+
+Regret level: 7/10, gravity wins.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#gymfail #rings #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">166/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">gymnastics rings fail, rings fail, gym fail, calisthenics fail, dismount fail, gravity wins, workout fail, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">56/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the dismount 1 to 10. Gravity already gave it a 10.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">97/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Big swing. Bigger plans. Perfect landing. Wrong side.
+
+#gymfail #rings #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">48/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the dismount 1 to 10. Gravity gave it a 10.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">182/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Ring routine. Big swing. Bigger plans.
+
+He let go one swing early. Perfect landing, wrong side. Regret level 7/10.
+
+Tag your gym buddy.
+
+#gymfail #rings #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">48/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the dismount 1 to 10. Gravity gave it a 10.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="scooter-drop-in">
+  <div class="vhead">
+    <span class="no">#16</span>
+    <h2>Scooter drop-in</h2>
+    <span class="style">Kinetic Type</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/scooter-drop-in.jpg" alt="Cover for Scooter drop-in" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_scooter_drop_in.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">31/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">Drop In. Full Send. Helmet MVP.</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">23/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">The Ramp Won This Round</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">28/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">First Drop-In Goes Full Send</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">330/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">Drop in. Full send. Instant replay. The ramp won this round, and the helmet and pads did their job.
+
+Ramp 1, rider 0. Helmet MVP.
+
+Regret level: 5/10, faceplant.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#scooter #skatepark #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">163/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">scooter drop in, scooter fail, skatepark fail, drop in fail, bowl drop in, helmet saves, wear a helmet, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">68/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Helmet and pads did their job. Wear yours. Rate the drop-in 1 to 10.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">79/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Drop in. Full send. Helmet MVP.
+
+#scooter #skatepark #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">42/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Helmet and pads did their job. Wear yours.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">185/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Drop in. Full send. Instant replay.
+
+The ramp won this round. Helmet MVP. Regret level 5/10.
+
+Tag someone who always wears the helmet.
+
+#scooter #skatepark #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">42/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Helmet and pads did their job. Wear yours.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="seltzer">
+  <div class="vhead">
+    <span class="no">#17</span>
+    <h2>Seltzer shower</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/seltzer.jpg" alt="Cover for Seltzer shower" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_seltzer.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">47/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">She&#x27;s Done This a Hundred Times. Make That 101.</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">39/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">Her Friend Did Not Sign Up for a Shower</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">41/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">Seltzer Can Explodes in Her Friend&#x27;s Face</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">327/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">She&#x27;s done this a hundred times. Make that a hundred and one. Her friend did not sign up for a shower.
+
+Hydration level: maximum.
+
+Regret level: 5/10, soaked.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#seltzer #drinkfail #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">142/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">seltzer fail, can spray, shaken can prank, drink spray fail, soaked, friends fail, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">55/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Hydration level: maximum. Rate the splash zone 1 to 10.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">109/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">She&#x27;s done this a hundred times. Make that a hundred and one.
+
+#seltzer #drinkfail #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">29/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the splash zone 1 to 10.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">216/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">She&#x27;s done this a hundred times. Make that a hundred and one.
+
+Her friend did not sign up for a shower. Regret level 5/10.
+
+Tag the friend who always shakes the can.
+
+#seltzer #drinkfail #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">29/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Rate the splash zone 1 to 10.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="skateboard">
+  <div class="vhead">
+    <span class="no">#18</span>
+    <h2>Hold the board</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/skateboard.jpg" alt="Cover for Hold the board" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_skateboard.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">31/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">&quot;Hold the Board, I&#x27;ve Got This&quot;</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">27/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">The Board Did Not Have This</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">21/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">Board 1, Confidence 0</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">305/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">She said: hold the board, I&#x27;ve got this. The board did not have this.
+
+Board 1, confidence 0.
+
+Regret level: 6/10, the board wins.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#skateboarding #skatefail #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">159/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">skateboard fail, skateboarding fail, skate fail, first time skateboarding, board fail, street fail, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">48/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Board 1, confidence 0. Rate the attempt 1 to 10.</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">115/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">&quot;Hold the board, I&#x27;ve got this.&quot; The board did not have this.
+
+#skateboarding #skatefail #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">39/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Board 1, confidence 0. Rate it 1 to 10.</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">195/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">&quot;Hold the board, I&#x27;ve got this.&quot;
+
+The board did not have this. Board 1, confidence 0. Regret level 6/10.
+
+Tag the friend who&#x27;s &quot;got this.&quot;
+
+#skateboarding #skatefail #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">39/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Board 1, confidence 0. Rate it 1 to 10.</pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="video" id="skatepark">
+  <div class="vhead">
+    <span class="no">#19</span>
+    <h2>Skatepark slide</h2>
+    <span class="style">Fail Breakdown</span>
+  </div>
+  <div class="vbody">
+    <div class="side"><img class="cover" src="covers/skatepark.jpg" alt="Cover for Skatepark slide" width="180" height="320" loading="lazy"><p class="file">instant_regrets_short_skatepark.mp4</p></div>
+    <div class="main">
+      <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true" data-p="yt">YouTube</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="tt">TikTok</button><button class="tab" type="button" role="tab" aria-selected="false" data-p="ig">Instagram</button></div>
+      <div class="panel" data-p="yt"><div class="field"><div class="fhead"><span class="flabel">Title option 1 (recommended)</span><span class="count" data-lim="100">38/100</span><button class="copy" type="button" aria-label="Copy Title option 1 (recommended)">Copy</button></div><pre class="ftext">Confidence: 100. Skill: Still Loading.</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 2</span><span class="count" data-lim="100">27/100</span><button class="copy" type="button" aria-label="Copy Title option 2">Copy</button></div><pre class="ftext">The Board Has Left the Chat</pre></div><div class="field"><div class="fhead"><span class="flabel">Title option 3</span><span class="count" data-lim="100">34/100</span><button class="copy" type="button" aria-label="Copy Title option 3">Copy</button></div><pre class="ftext">Concrete: Undefeated Since Forever</pre></div><div class="field"><div class="fhead"><span class="flabel">Description</span><span class="count" data-lim="5000">354/5000</span><button class="copy" type="button" aria-label="Copy Description">Copy</button></div><pre class="ftext">Confidence: one hundred. Skill: still loading. And the board has left the chat.
+
+Concrete. Undefeated since forever. Ten for the slide. Zero for the trick.
+
+Regret level: 7/10, yikes.
+
+Instant Regrets rates the internet&#x27;s best fails so you don&#x27;t have to live them. Subscribe for more instant regrets.
+
+#skatepark #skatefail #fails #instantregrets #shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Tags (paste into the Tags box)</span><span class="count" data-lim="500">149/500</span><button class="copy" type="button" aria-label="Copy Tags (paste into the Tags box)">Copy</button></div><pre class="ftext mono">skatepark fail, skateboard fail, skate fail, skateboarding wipeout, trick fail, concrete, funny fails, fail video, instant regrets, paper bag, shorts</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">73/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Ten for the slide, zero for the trick. What should he have tried instead?</pre></div></div>
+      <div class="panel" data-p="tt" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">117/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Confidence: 100. Skill: still loading. The board has left the chat.
+
+#skatepark #skatefail #fail #instantregrets #fyp</pre></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">50/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Ten for the slide, zero for the trick. Your score?</pre></div></div>
+      <div class="panel" data-p="ig" hidden><div class="field"><div class="fhead"><span class="flabel">Caption + hashtags</span><span class="count" data-lim="2200">206/2200</span><button class="copy" type="button" aria-label="Copy Caption + hashtags">Copy</button></div><pre class="ftext">Confidence: one hundred. Skill: still loading.
+
+The board has left the chat. Concrete, undefeated since forever. Regret level 7/10.
+
+Tag your skate crew.
+
+#skatepark #skatefail #fails #instantregrets #reels</pre><p class="note">Instagram allows up to 5 hashtags per post.</p></div><div class="field"><div class="fhead"><span class="flabel">Pinned comment</span><span class="count" data-lim="500">50/500</span><button class="copy" type="button" aria-label="Copy Pinned comment">Copy</button></div><pre class="ftext">Ten for the slide, zero for the trick. Your score?</pre></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+document.querySelectorAll('.video').forEach(function (v) {
+  v.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      v.querySelectorAll('.tab').forEach(function (x) { var on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      v.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.dataset.p !== t.dataset.p; });
+    });
+  });
+});
+document.querySelectorAll('.count[data-lim]').forEach(function (c) {
+  var n = parseInt(c.textContent, 10), lim = parseInt(c.dataset.lim, 10); if (n > lim) c.classList.add('over');
+});
+function selectText(el) { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var pre = b.closest('.field').querySelector('.ftext'), text = pre.textContent;
+    var done = function () { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1400); };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () { selectText(pre); b.textContent = 'Selected'; });
+    } catch (e) { selectText(pre); b.textContent = 'Selected'; }
+  });
+});
+</script>
