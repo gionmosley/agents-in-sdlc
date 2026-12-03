@@ -29,6 +29,7 @@ def grab(name, t, size=None, fit="cover"):
     im = _grab(name, t)
     return V.cover(im, size, c) if size else im
 V.grab = grab
+T4.logo = lambda *a, **k: None   # no logo on these covers (requested)
 only = sys.argv[1:]
 for n, s in NEW.items():
     if only and n not in only: continue
