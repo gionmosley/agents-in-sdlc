@@ -38,7 +38,9 @@ def clean(inp, out, text):
         if regs and i - regs[-1][1] <= 18: regs[-1][1] = i
         else: regs.append([i, i])
     regs = [r for r in regs if r[1] - r[0] >= 6]
-    exp = {norm(w) for w in text.split()} | {"one", "two", "three", "1", "2", "3", "six", "seven", "6", "7", "10", "ten"}
+    nums = "zero one two three four five six seven eight nine ten".split()
+    exp = {norm(w) for w in text.split()}
+    exp |= {str(nums.index(w)) for w in exp if w in nums} | {nums[int(w)] for w in exp if w.isdigit() and int(w) <= 10}   # only the script's own numbers
     def ok(r):
         s0, e0 = max(0, (r[0] - 6) * hop), min(len(a), (r[1] + 10) * hop)
         ws = words_of(np.concatenate([np.zeros(SR // 5), a[s0:e0], np.zeros(SR // 5)]))
