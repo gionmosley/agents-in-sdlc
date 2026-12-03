@@ -36,5 +36,5 @@ clean Paper Bag cutouts. 5 designs × 5 Shorts.
 | Patio parkour | green | the table won. | 6/10 wobbly |
 | Scooter drop-in | blue | the ramp won. | 5/10 faceplant |
 
-The last seven have two covers each, `_1` (duotone split) and `_3` (floating card), numbered "instant regret no. 14–20".
+The last seven have three covers each: `_1` (duotone split), `_2` (big number) and `_3` (floating card), numbered "instant regret no. 14–20".
 Scripts: `tools/shorts_covers_v4/`.

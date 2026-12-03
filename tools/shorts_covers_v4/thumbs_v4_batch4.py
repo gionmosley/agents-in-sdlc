@@ -1,4 +1,4 @@
-"""v4 covers (the Instant Regrets standard) for the 7 newest Shorts: designs 1 (duotone split) and 3 (floating card)."""
+"""v4 covers (the Instant Regrets standard) for the 7 newest Shorts: designs 1 (duotone split), 2 (big number) and 3 (floating card)."""
 import os, sys
 import thumbs_v2 as V
 import thumbs_v4 as T4
@@ -32,5 +32,5 @@ V.grab = grab
 only = sys.argv[1:]
 for n, s in NEW.items():
     if only and n not in only: continue
-    for d in (T4.d_split, T4.d_card):
+    for d in (T4.d_split, T4.d_number, T4.d_card):
         d(n, s)
