@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Political Lens Upload Kit</title>
+<meta name="claude:search" content="A YouTube upload kit for a political analysis video about NDAA Section 219 and U.S.–Israel defense integration. It shows three thumbnails, a search-result preview, title options, description, tags, pinned comment, community post and captions, each with a one-click Copy button. Dark broadcast-style page in red-orange brand colours, like a creator's publishing checklist.">
+<link rel="artifact-thumbnail" href="og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a broadcast producer's rundown sheet — confident, fast to scan, nothing extra
+   IDEA: the publish screen of a newsroom — the thing you copy from, field by field
+   PICTURE: the winning thumbnail, large, framed as it will sit in YouTube search
+   COLOUR and TYPE: Political Lens black, white, red→orange gradient; Montserrat + Inter
+   LAYOUT: preview band up top, then one field per block, each with its own Copy */
+:root{color-scheme:dark;--bg:#070707;--panel:#121212;--line:#262626;--ink:#f3f3f3;--mute:#a3a3a3;--g1:#FF3A33;--g2:#FF8A4A;--ok:#4ade80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.btn,.yt-t{font-family:Montserrat,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.38em;font-size:15px;white-space:nowrap}
+.brand b{margin-left:.4em;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.hero{padding:clamp(28px,4vw,56px) 0;background:radial-gradient(ellipse 70% 90% at 75% 30%,rgba(255,58,51,.16),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:800}
+.lead{color:var(--mute);margin:0 0 22px;max-width:52ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+.facts b{color:#fff}
+.yt{background:#0f0f0f;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.yt img{width:100%;display:block;border-radius:10px;aspect-ratio:16/9;object-fit:cover}
+.yt-row{display:flex;gap:12px;margin-top:12px}
+.av{flex:none;width:38px;height:38px;border-radius:50%;background:#000;border:1px solid #333;display:grid;place-items:center;font:800 13px Montserrat;color:var(--g2)}
+.yt-t{font-weight:700;font-size:17px;line-height:1.3;margin:0}
+.yt-m{color:var(--mute);font-size:13px;margin:4px 0 0}
+.dur{position:relative}.dur span{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.85);font:600 12px Inter;padding:2px 5px;border-radius:4px}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,7,7,.92);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{color:#fff;background:var(--panel)}
+section{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.card+.card{margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.btn{flex:none;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(90deg,var(--g1),var(--g2))}
+.btn.ghost{background:transparent;border:1px solid #3a3a3a;color:var(--ink)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn.done{background:var(--ok);color:#06210f}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:15px/1.6 Inter,system-ui,sans-serif;color:#e8e8e8}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.titles{display:grid;gap:10px}
+.titles .card{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.titles .t{flex:1;font:700 17px/1.35 Montserrat,sans-serif}
+.titles .n{flex:none;font-size:13px;color:var(--mute);width:5.5em}
+.best{border-color:var(--g1);background:linear-gradient(180deg,rgba(255,58,51,.10),var(--panel))}
+.tag{display:inline-block;font:700 12px Montserrat;color:#fff;background:linear-gradient(90deg,var(--g1),var(--g2));border-radius:6px;padding:3px 8px;margin-bottom:6px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.thumbs figure{margin:0}
+.thumbs img{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
+.thumbs figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.thumbs figcaption b{color:#fff;display:block;font-family:Montserrat;font-size:15px}
+.thumbs a{color:var(--g2);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-size:14px;border:1px solid #333;border-radius:99px;padding:5px 12px;cursor:pointer}
+.chips span:hover{border-color:var(--g2)}
+.count{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td:first-child{font-weight:600;white-space:nowrap}
+.warn{border-left:4px solid var(--g1);background:rgba(255,58,51,.08);padding:14px 16px;border-radius:0 10px 10px 0;margin-top:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.shorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shorts .card b{font-family:Montserrat;display:block;margin-bottom:4px}
+.time{font:700 13px Montserrat;color:var(--g2)}
+footer{padding:32px 0 56px;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#fff;color:#000;font:700 14px Montserrat;padding:12px 18px;border-radius:10px;transition:.2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:1fr}.thumbs,.shorts{grid-template-columns:1fr}}
+@media(max-width:600px){.titles .n{display:none}.row{flex-direction:column}.btn{width:100%}td:first-child{white-space:normal}.titles .card{flex-wrap:wrap}}
+</style></head><body>
+
+<header><div class="wrap"><span class="brand">POLITICAL<b>LENS</b></span><span class="pill">Upload kit · 4K · 5:07 · Dec 2026</span></div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Everything to publish the Section 219 video, ready to copy</h1>
+    <p class="lead">Press Copy on any block below and paste it straight into YouTube Studio. Fields run in the order Studio asks for them.</p>
+    <ul class="facts">
+      <li><b>File:</b> NDAA_US_Israel_Defense_Integration_PoliticalLens_4K.mp4</li>
+      <li><b>Category:</b> News &amp; Politics</li>
+      <li><b>Captions:</b> English .srt included</li>
+    </ul>
+  </div>
+  <div class="yt" aria-label="Preview of how the video appears in YouTube search">
+    <div class="dur"><img id="pv-img" src="thumb_a.jpg" alt="Thumbnail: Netanyahu close-up, half blurred, with the word blocked."><span>5:07</span></div>
+    <div class="yt-row"><div class="av">PL</div><div><p class="yt-t" id="pv-t">Congress Almost Wired Israel Into the Pentagon. Who Stopped It?</p><p class="yt-m">POLITICAL LENS · Preview · click a title or thumbnail below to try it here</p></div></div>
+  </div>
+</div></div>
+
+<nav><div class="wrap">
+  <a href="#titles">Title</a><a href="#thumbnails">Thumbnails</a><a href="#description">Description</a><a href="#tags">Tags</a><a href="#pinned">Pinned comment</a><a href="#community">Community post</a><a href="#captions">Captions</a><a href="#settings">Studio settings</a><a href="#shorts">Shorts</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="titles">
+  <h2>Title</h2>
+  <p class="sub">Use the first title. The others are for Test &amp; Compare, or to re-title if click-through is under about 4% after 48 hours. Every title says “expected”, never claims the cut is final.</p>
+  <div class="titles" id="titleList"></div>
+</section>
+
+<section id="thumbnails">
+  <h2>Thumbnails</h2>
+  <p class="sub">Upload all three to YouTube's Test &amp; Compare. Each is 1280×720 and under 2 MB. To save one, open it and long-press or right-click.</p>
+  <div class="thumbs" id="thumbList"></div>
+</section>
+
+<section id="description">
+  <h2>Description</h2>
+  <p class="sub">The first 150 characters show in search, so the keywords lead. The chapters give the video “key moments” in Google.</p>
+  <div class="card"><div class="row"><span class="count" id="descCount"></span><button class="btn" data-copy="descText">Copy description</button></div>
+  <pre id="descText" style="margin-top:14px">Two short sections buried in a 1,000+ page defense bill would have wired Israel directly into the Pentagon's most advanced weapons programs: AI, autonomous systems, quantum and cyber. Now Congress looks ready to throw them out. Here's what was in them, who stopped them, and why it matters.
+
+In this video:
+• What Section 219 (House NDAA) and Section 1217 (Senate NDAA) would have created: the U.S.–Israel Defense Technology Cooperation Initiative
+• Section 618 of the Senate intelligence bill, and its "shall not be suspended, reduced, or otherwise materially limited" language
+• Who backed it: Rep. Mike Rogers, Sen. Ted Budd and Rep. Ronny Jackson
+• Who fought it: 12 senators led by Chris Van Hollen, and 47 House members led by Ro Khanna
+• The unusual coalition: Bernie Sanders, Elizabeth Warren, Thomas Massie and even Steve Bannon
+• What survives in the final bill, and why this fight isn't over before the 2028 aid deal
+
+⏱️ CHAPTERS
+0:00 Congress almost wired Israel into the Pentagon
+0:30 What the NDAA is: Sections 219 &amp; 1217
+1:10 What the initiative would have done
+1:58 Who supported it, "from aid to partnership"
+2:23 The pushback: 12 senators &amp; 47 House members
+3:04 Supply chain, oversight, security, and a left-right coalition
+3:40 The outside campaign and "We won"
+4:04 Why it's not over yet
+4:47 What this means for U.S. foreign alliances
+
+📚 SOURCES
+• Sen. Van Hollen et al. letter to congressional leaders (Nov 10, 2026)
+• Rep. Khanna et al. letter (Nov 24, 2026)
+• Washington Post reporting, via CDM (Dec 8, 2026)
+• FY2027 NDAA: House §219, Senate Armed Services §1217; Senate Intelligence Authorization §618
+
+💬 Should U.S.–Israel defense cooperation move from aid to full partnership, or did Congress make the right call? Tell me in the comments.
+
+🔔 Subscribe for more political analysis through the lens: https://www.youtube.com/@POLITICALLENSBM?sub_confirmation=1
+
+Political Lens is an independent analysis channel. This video is for news commentary and educational purposes. Footage and quotations are used under fair use for commentary and criticism.
+
+#NDAA #Israel #Congress</pre></div>
+</section>
+
+<section id="tags">
+  <h2>Tags</h2>
+  <p class="sub">Paste as one line into the Tags field. Click a single tag to copy just that one.</p>
+  <div class="card"><div class="row"><span class="count" id="tagCount"></span><button class="btn" data-copy="tagText">Copy all tags</button></div>
+  <pre id="tagText" hidden>NDAA 2027, Section 219, NDAA Israel, US Israel defense cooperation, Israel Pentagon, US Israel Defense Technology Cooperation Initiative, Section 1217, Section 618, Congress Israel, Van Hollen letter, Ro Khanna letter, Thomas Massie Israel, Bernie Sanders Israel, Israel military aid, US Israel MOU 2028, Netanyahu aid to partnership, National Defense Authorization Act, defense bill explained, Israel news, political analysis, Political Lens</pre>
+  <div class="chips" id="tagChips"></div></div>
+</section>
+
+<section id="pinned">
+  <h2>Pinned comment</h2>
+  <p class="sub">Post it from your channel right after publishing, then pin it. Reply to the first 10–20 comments within the first hour.</p>
+  <div class="card"><div class="row"><span class="count">Sets the record straight and starts a vote</span><button class="btn" data-copy="pinText">Copy comment</button></div>
+  <pre id="pinText" style="margin-top:14px">📌 Quick clarification, since it'll come up: these provisions are EXPECTED to be cut based on reporting this week. The final bill isn't signed yet, and the existing U.S.–Israel programs (including up to $100M for counter-drone and tunnel cooperation) reportedly stay in.
+
+So here's the real question 👇
+Should U.S.–Israel defense ties move "from aid to partnership," or was Congress right to pump the brakes?
+🅰️ Right call   🅱️ Wrong call   🤷 It'll be back in another bill
+
+Sources are in the description. Subscribe so you don't miss the update when the final NDAA vote happens.</pre></div>
+</section>
+
+<section id="community">
+  <h2>Community post</h2>
+  <p class="sub">Publish one to two hours before the video goes live, with the “blocked.” thumbnail as the image, or as a three-option poll.</p>
+  <div class="two">
+    <div class="card"><div class="row"><span class="count">Post text</span><button class="btn" data-copy="commText">Copy post</button></div>
+    <pre id="commText" style="margin-top:14px">Congress almost wired Israel directly into the Pentagon's AI, quantum and weapons programs. Now it's reportedly being cut, and the people who stopped it are NOT who you'd expect. 👀
+
+New breakdown drops today. Before you watch: should U.S.–Israel defense cooperation become a full "partnership"?</pre></div>
+    <div class="card"><div class="row"><span class="count">Poll options</span><button class="btn ghost" data-copy="pollText">Copy options</button></div>
+    <pre id="pollText" style="margin-top:14px">✅ Yes
+❌ No
+🤔 Need more info</pre>
+    <img src="thumb_a.jpg" alt="Community post image" style="width:100%;border-radius:10px;margin-top:14px;display:block"></div>
+  </div>
+</section>
+
+<section id="captions">
+  <h2>Captions</h2>
+  <p class="sub">The video has no burned-in captions, so upload these: Subtitles → English → Upload file → With timing. Checked against the script for names and terms.</p>
+  <div class="card"><div class="row"><span class="count" id="srtCount">Loading captions…</span><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="captions_en.srt" target="_blank" rel="noopener" style="display:inline-grid;place-items:center;text-decoration:none">Open .srt</a><button class="btn" data-copy="srtText">Copy .srt text</button></div></div>
+  <pre id="srtText" class="mono" style="margin-top:14px;max-height:280px;overflow:auto"></pre></div>
+</section>
+
+<section id="settings">
+  <h2>Studio settings</h2>
+  <p class="sub">Set these on the Details and Visibility screens before you publish.</p>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Setting</th><th>Choose</th></tr></thead><tbody id="setRows"></tbody></table></div>
+  <div class="warn"><b>Altered or synthetic content → Yes.</b> The narration is a cloned voice and the on-camera host clip is AI-generated, and YouTube requires creators to disclose both.</div>
+</section>
+
+<section id="shorts">
+  <h2>Shorts to cut</h2>
+  <p class="sub">Three moments from this video that work as standalone Shorts. Link each one back to the full video as its Related Video.</p>
+  <div class="shorts" id="shortList"></div>
+</section>
+
+</main>
+<footer><div class="wrap">Channel: <a href="https://www.youtube.com/@POLITICALLENSBM" style="color:var(--g2)">youtube.com/@POLITICALLENSBM</a> · Prepared for the NDAA §219 / §1217 / §618 video</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const titles=[
+ ['Congress Almost Wired Israel Into the Pentagon. Who Stopped It?','Use this'],
+ ['The Israel Deal Congress Quietly Cut From the Defense Bill','Backup 1'],
+ ['Section 219: The Plan to Merge Israel Into the Pentagon','Backup 2'],
+ ['Why Congress Is Dropping the U.S.–Israel Pentagon Plan','Backup 3'],
+ ['Left AND Right Just Killed This Israel Provision. Here\'s Why.','Backup 4'],
+ ['The NDAA Fight Nobody Saw Coming: Sanders, Massie & Section 219','Backup 5']];
+const thumbs=[
+ ['thumb_a.jpg','A · “blocked.”','Primary. One word and one big face, so it reads at the smallest mobile size. Pair with the main title.','Netanyahu close-up, half blurred, with the word blocked.'],
+ ['thumb_b.jpg','B · “rebel.”','The Massie, left-and-right angle. A different face gives a real test against A. Pair with backup 4 or 5.','Thomas Massie, half blurred, with the word rebel.'],
+ ['thumb_c.jpg','C · Collage','The torn-strip collage from your reference. Tests whether a busier, high-energy look beats the minimal one.','Netanyahu collage with torn photo strips and the word BLOCKED.']];
+const settings=[
+ ['Category','News & Politics'],['Audience','No, it\'s not made for kids'],['Video and caption language','English / English'],
+ ['Subtitles','Upload captions_en.srt, with timing'],['Altered or synthetic content','Yes: cloned voice and AI host clip'],
+ ['Paid promotion','No'],['Recording date and location','Upload day · United States'],['License','Standard YouTube License'],
+ ['Comments','On · hold potentially inappropriate comments for review'],['Shorts remixing','Allow video and audio remixing'],
+ ['End screen','Last 20 s (from 4:47): Subscribe + “Best for viewer” video, over the end card'],
+ ['Cards','1:58 → your closest related video · 4:04 → a defense or foreign-policy playlist'],
+ ['Playlist','Defense & Foreign Policy'],['Visibility','Schedule for your audience\'s peak hour (Analytics → Audience); otherwise a weekday, 12–3 PM ET']];
+const shorts=[
+ ['0:00–0:03 + 4:04–4:12','The hook','The host: “Congress almost wired Israel into the Pentagon… Keyword: expected.”'],
+ ['3:04–3:40','Not along party lines','Sanders, Warren, Massie and Bannon end up on the same side.'],
+ ['3:40–4:04','“We won.”','The outside campaign and Josh Paul\'s two-word verdict.']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const toast=$('toast');let tt;
+function flash(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)}
+async function copy(text,btn,label){
+  try{await navigator.clipboard.writeText(text)}catch(e){
+    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();if(!ok){flash('Copy blocked here: select the text and copy it by hand');return}}
+  flash((label||'Text')+' copied');
+  if(btn){const o=btn.textContent;btn.textContent='Copied ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},1500)}
+}
+$('titleList').innerHTML=titles.map(([t,n],i)=>`<div class="card${i?'':' best'}"><span class="n">${esc(n)}</span><span class="t" data-i="${i}" style="cursor:pointer">${esc(t)}<br><span class="count">${t.length} characters</span></span><button class="btn${i?' ghost':''}" data-t="${i}">Copy</button></div>`).join('');
+$('thumbList').innerHTML=thumbs.map(([f,n,d,a])=>`<figure><img src="${f}" alt="${esc(a)}" data-f="${f}" style="cursor:pointer"><figcaption><b>${esc(n)}</b>${esc(d)}<br><a href="${f}" target="_blank" rel="noopener">Open full size</a></figcaption></figure>`).join('');
+$('setRows').innerHTML=settings.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+$('shortList').innerHTML=shorts.map(([t,h,d])=>`<div class="card"><span class="time">${esc(t)}</span><b>${esc(h)}</b><span style="color:var(--mute);font-size:15px">${esc(d)}</span></div>`).join('');
+const tags=$('tagText').textContent.split(', ');
+$('tagChips').innerHTML=tags.map(t=>`<span tabindex="0" role="button" data-tag="${esc(t)}">${esc(t)}</span>`).join('');
+$('tagCount').textContent=`${tags.length} tags · ${$('tagText').textContent.length} of 500 characters`;
+$('descCount').textContent=`${$('descText').textContent.length} of 5,000 characters`;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]');if(b){copy($(b.dataset.copy).textContent,b,b.textContent.replace('Copy ','').replace(/^./,c=>c.toUpperCase()));return}
+  const t=e.target.closest('[data-t]');if(t){copy(titles[+t.dataset.t][0],t,'Title');return}
+  const ti=e.target.closest('[data-i]');if(ti){$('pv-t').textContent=titles[+ti.dataset.i][0];flash('Previewing this title');return}
+  const g=e.target.closest('[data-tag]');if(g){copy(g.dataset.tag,null,'Tag');return}
+  const f=e.target.closest('[data-f]');if(f){$('pv-img').src=f.dataset.f;$('pv-img').alt=f.alt;window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});flash('Previewing this thumbnail')}
+});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-tag]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();copy(g.dataset.tag,null,'Tag')}});
+fetch('captions_en.srt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{$('srtText').textContent=t;$('srtCount').textContent=`${(t.match(/-->/g)||[]).length} caption lines · 5:07`}).catch(()=>{$('srtCount').textContent='Captions file could not load here; use the .srt file sent in chat'});
+}
+</script>
+</body></html>
