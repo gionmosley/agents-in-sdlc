@@ -1,1 +1,1 @@
--i audio/narration_el.wav -i host/ins_a.mov -i host/ins_b.mov -i host/ins_c.mov -i host/ins_d.mov
+-i audio/narration_el.wav -i host/dlg_a.wav -i host/dlg_b.wav -i host/dlg_c.wav -i host/dlg_d.wav

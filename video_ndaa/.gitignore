@@ -27,3 +27,4 @@ host/*.log
 host/list.txt
 host/*.wav
 host/*.ts
+host/sep/
