@@ -24,3 +24,4 @@ host/*.mp4
 host/*.png
 host/*.jpg
 host/*.log
+host/list.txt
