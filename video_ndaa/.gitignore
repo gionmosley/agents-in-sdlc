@@ -1,0 +1,14 @@
+# heavy / third-party media (not committed)
+footage/raw/*.mp4
+footage/news/*.mp4
+footage/news/urls*.txt
+footage/frames/
+audio/
+out/
+check/
+assets/cand/
+assets/img/
+*.mp4
+*.wav
+*.mp3
+stage/*_old.*

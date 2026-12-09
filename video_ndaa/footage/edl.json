@@ -1,0 +1,613 @@
+{
+"_doc": "[t0, src, in, opts]  src relative to footage/. opts: dim (0-1 brightness), v (vertical inset; value = x offset px), crop [x,y,w,h] fractions, fi (fade in from black secs), cr credit",
+"total": 266.5,
+"edl": [
+[
+0.0,
+"raw/p_cap_night.mp4",
+1.0,
+{
+"dim": 0.5,
+"fi": 0.6
+}
+],
+[
+2.2,
+"news/n_pbs.mp4",
+218.0,
+{
+"dim": 0.7,
+"cr": "Source: PBS NewsHour"
+}
+],
+[
+5.8,
+"raw/d_pentagon.mp4",
+60.0,
+{
+"dim": 0.7
+}
+],
+[
+10.8,
+"raw/p_code.mp4",
+2.0,
+{
+"dim": 0.55
+}
+],
+[
+12.6,
+"raw/d_mq9.mp4",
+6.0,
+{
+"dim": 0.7
+}
+],
+[
+14.2,
+"raw/p_chip1.mp4",
+3.0,
+{
+"dim": 0.55
+}
+],
+[
+15.5,
+"raw/p_code2.mp4",
+3.0,
+{
+"dim": 0.55
+}
+],
+[
+16.5,
+"raw/p_cap_sky.mp4",
+3.0,
+{
+"dim": 0.6
+}
+],
+[
+20.0,
+"raw/p_clouds2.mp4",
+2.0,
+{
+"dim": 0.4
+}
+],
+[
+24.0,
+"raw/p_cap_aerialnight.mp4",
+10.0,
+{
+"dim": 0.45
+}
+],
+[
+25.4,
+"raw/p_flag1.mp4",
+5.0,
+{
+"dim": 0.3,
+"fi": 0.5
+}
+],
+[
+26.9,
+"raw/d_patriot.mp4",
+50.0,
+{
+"dim": 0.6
+}
+],
+[
+30.8,
+"raw/d_pentagon.mp4",
+100.0,
+{
+"dim": 0.6
+}
+],
+[
+34.1,
+"news/n_trt.mp4",
+107.0,
+{
+"dim": 0.8,
+"v": 0,
+"cr": "Source: TRT World"
+}
+],
+[
+35.7,
+"raw/p_write.mp4",
+3.0,
+{
+"dim": 0.45
+}
+],
+[
+39.2,
+"news/n_dropsite.mp4",
+18.0,
+{
+"dim": 0.5,
+"crop": [
+0,
+0,
+1,
+0.44
+],
+"cr": "Source: Drop Site News"
+}
+],
+[
+42.5,
+"news/n_welch.mp4",
+20.0,
+{
+"dim": 0.6,
+"crop": [
+0,
+0,
+1,
+0.74
+],
+"cr": "Source: Forbes Breaking News / U.S. Senate"
+}
+],
+[
+46.8,
+"raw/p_cap_winter.mp4",
+4.0,
+{
+"dim": 0.35
+}
+],
+[
+53.0,
+"raw/p_clouds.mp4",
+5.0,
+{
+"dim": 0.3,
+"fi": 0.5
+}
+],
+[
+54.2,
+"raw/p_cables.mp4",
+3.0,
+{
+"dim": 0.5
+}
+],
+[
+57.5,
+"raw/d_jc18.mp4",
+96.0,
+{
+"dim": 0.5,
+"cr": "Footage: DVIDS / U.S. Army (Juniper Cobra 2018)"
+}
+],
+[
+64.0,
+"raw/p_cpu.mp4",
+1.0,
+{
+"dim": 0.4
+}
+],
+[
+70.2,
+"raw/d_pentagon.mp4",
+20.0,
+{
+"dim": 0.5
+}
+],
+[
+77.0,
+"raw/d_livefire_il.mp4",
+58.0,
+{
+"dim": 1.0,
+"cr": "Footage: DVIDS / U.S. Army 10th AAMDC",
+"crop": [
+0.2,
+0.08,
+0.55,
+0.55
+]
+}
+],
+[
+80.9,
+"raw/p_typedark.mp4",
+2.0,
+{
+"dim": 0.5
+}
+],
+[
+84.7,
+"raw/p_radar.mp4",
+1.0,
+{
+"dim": 0.55
+}
+],
+[
+89.8,
+"raw/p_sign2.mp4",
+1.0,
+{
+"dim": 0.4
+}
+],
+[
+94.4,
+"raw/p_cap_night.mp4",
+6.0,
+{
+"dim": 0.3,
+"fi": 0.5
+}
+],
+[
+95.6,
+"raw/p_corridor.mp4",
+2.0,
+{
+"dim": 0.4
+}
+],
+[
+100.8,
+"raw/d_jc18.mp4",
+12.0,
+{
+"dim": 0.55,
+"cr": "Footage: DVIDS / U.S. Army (Juniper Cobra 2018)"
+}
+],
+[
+106.0,
+"news/n_trt.mp4",
+53.5,
+{
+"dim": 0.85,
+"v": -440,
+"cr": "Source: TRT World"
+}
+],
+[
+110.9,
+"raw/p_flag2.mp4",
+1.0,
+{
+"dim": 0.35
+}
+],
+[
+113.3,
+"raw/p_sign1.mp4",
+1.0,
+{
+"dim": 0.5
+}
+],
+[
+116.3,
+"raw/p_clouds2.mp4",
+8.0,
+{
+"dim": 0.3,
+"fi": 0.5
+}
+],
+[
+119.0,
+"news/n_welch.mp4",
+60.0,
+{
+"dim": 0.45,
+"crop": [
+0,
+0,
+1,
+0.74
+],
+"cr": "Source: Forbes Breaking News / U.S. Senate"
+}
+],
+[
+124.6,
+"raw/p_cap_ewing.mp4",
+4.0,
+{
+"dim": 0.4
+}
+],
+[
+127.4,
+"news/n_dnow.mp4",
+42.0,
+{
+"dim": 0.85,
+"v": -440,
+"cr": "Source: Democracy Now!"
+}
+],
+[
+132.8,
+"raw/p_dc_traffic.mp4",
+10.0,
+{
+"dim": 0.35
+}
+],
+[
+135.1,
+"raw/p_chip2.mp4",
+2.0,
+{
+"dim": 0.3,
+"fi": 0.4
+}
+],
+[
+137.3,
+"raw/p_chip1.mp4",
+8.0,
+{
+"dim": 0.35
+}
+],
+[
+142.0,
+"raw/d_pac3.mp4",
+9.0,
+{
+"dim": 0.55,
+"cr": "Footage: DVIDS / White Sands Missile Range"
+}
+],
+[
+147.7,
+"raw/d_livefire_il.mp4",
+159.5,
+{
+"dim": 1.0,
+"cr": "Footage: DVIDS / U.S. Army 10th AAMDC",
+"crop": [
+0.2,
+0.08,
+0.55,
+0.55
+]
+}
+],
+[
+154.1,
+"raw/p_clouds.mp4",
+20.0,
+{
+"dim": 0.3,
+"fi": 0.4
+}
+],
+[
+156.2,
+"raw/d_jc18.mp4",
+30.0,
+{
+"dim": 0.4,
+"cr": "Footage: DVIDS / U.S. Army (Juniper Cobra 2018)"
+}
+],
+[
+162.5,
+"raw/p_corridor.mp4",
+9.0,
+{
+"dim": 0.4
+}
+],
+[
+166.9,
+"raw/p_cap_aerialnight.mp4",
+25.0,
+{
+"dim": 0.3,
+"fi": 0.4
+}
+],
+[
+169.1,
+"raw/d_drones.mp4",
+16.5,
+{
+"dim": 0.45,
+"cr": "Footage: DVIDS / U.S. Army"
+}
+],
+[
+175.0,
+"raw/p_flag1.mp4",
+20.0,
+{
+"dim": 0.25
+}
+],
+[
+176.2,
+"raw/p_cap_sky.mp4",
+9.0,
+{
+"dim": 0.4
+}
+],
+[
+179.2,
+"news/n_pbs.mp4",
+154.0,
+{
+"dim": 0.4,
+"cr": "Source: PBS NewsHour"
+}
+],
+[
+183.8,
+"raw/p_dc_traffic.mp4",
+40.0,
+{
+"dim": 0.4
+}
+],
+[
+188.2,
+"raw/p_protest2.mp4",
+3.0,
+{
+"dim": 0.3,
+"fi": 0.5
+}
+],
+[
+190.6,
+"raw/p_protest1.mp4",
+5.0,
+{
+"dim": 0.55
+}
+],
+[
+196.7,
+"raw/p_protest3.mp4",
+1.0,
+{
+"dim": 0.5
+}
+],
+[
+199.0,
+"raw/p_phone.mp4",
+1.0,
+{
+"dim": 0.5
+}
+],
+[
+201.6,
+"news/n_pbs.mp4",
+2.0,
+{
+"dim": 0.5,
+"cr": "Source: PBS NewsHour"
+}
+],
+[
+207.5,
+"news/n_pbs.mp4",
+258.0,
+{
+"dim": 0.55,
+"cr": "Source: PBS NewsHour"
+}
+],
+[
+212.7,
+"raw/p_clouds2.mp4",
+12.0,
+{
+"dim": 0.3,
+"fi": 0.5
+}
+],
+[
+214.2,
+"raw/p_cap_day.mp4",
+5.0,
+{
+"dim": 0.4
+}
+],
+[
+218.3,
+"raw/p_cap_winter.mp4",
+12.0,
+{
+"dim": 0.45
+}
+],
+[
+221.4,
+"raw/d_drones.mp4",
+11.0,
+{
+"dim": 0.5,
+"cr": "Footage: DVIDS / U.S. Army"
+}
+],
+[
+226.5,
+"raw/d_vshield.mp4",
+30.0,
+{
+"dim": 0.5,
+"cr": "Footage: DVIDS / U.S. Army"
+}
+],
+[
+231.4,
+"raw/d_pentagon.mp4",
+150.0,
+{
+"dim": 0.4
+}
+],
+[
+239.0,
+"raw/d_jc18.mp4",
+100.0,
+{
+"dim": 0.4,
+"cr": "Footage: DVIDS / U.S. Army (Juniper Cobra 2018)"
+}
+],
+[
+244.8,
+"raw/p_write.mp4",
+12.0,
+{
+"dim": 0.4
+}
+],
+[
+248.6,
+"raw/p_cap_sky.mp4",
+10.0,
+{
+"dim": 0.5
+}
+],
+[
+255.9,
+"raw/p_cap_aerialnight.mp4",
+30.0,
+{
+"dim": 0.45
+}
+],
+[
+258.7,
+"raw/p_cap_night.mp4",
+8.0,
+{
+"dim": 0.22
+}
+]
+]
+}
