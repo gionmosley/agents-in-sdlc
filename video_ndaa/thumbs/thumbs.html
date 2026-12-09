@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/brand/wordmark.css">
 <style>
 @font-face{font-family:Mont;src:url(../assets/fonts/Montserrat.ttf);font-weight:100 900}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -29,7 +30,7 @@ const warm = `<div class="shade" style="background:linear-gradient(120deg,rgba(2
 const leftdark = `<div class="shade" style="background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.6) 45%,transparent 75%)"></div>`;
 const rightdark = `<div class="shade" style="background:linear-gradient(270deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.6) 45%,transparent 75%)"></div>`;
 const cut = (k, css) => `<img class="cut" src="${C(k)}" style="${css}">`;
-const L = `<div class="logo">PL</div>`;
+const L = `<div style="position:absolute;left:30px;bottom:24px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.9))"><span class="lg" style="font-size:26px">POLITICAL<span class="l">LENS</span></span></div>`;
 const T = {
   1: bg('p_cap_winter_3') + warm + leftdark + vig() +
      cut('netanyahu', 'right:-40px;height:760px;bottom:-140px') +

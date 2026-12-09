@@ -481,7 +481,7 @@ window.SHOTLIST = [
     ], shake: [256.9] },
   { at: 258.7, tin: 'fade', nobug: true, cam: { from: { z: -120 }, to: { z: 80 }, drift: .5 },
     items: [
-      T(`<div style="display:flex;align-items:center;gap:18px;font-family:Mont;font-weight:800;letter-spacing:.16em;font-size:34px;white-space:nowrap"><span style="font-weight:900;font-size:38px;letter-spacing:0;background:var(--grad);padding:8px 12px 6px;line-height:1">PL</span>POLITICAL&nbsp;<span style="color:var(--y)">LENS</span><span style="width:3px;height:34px;background:rgba(255,255,255,.5)"></span>BRANDON&nbsp;<span style="color:var(--y)">MACE</span></div>`, { x: 0, y: -250, z: 0, at: 258.8, k: 'up' }),
+      T(`<span class="lg" style="font-size:44px">POLITICAL<span class="l">LENS</span></span>`, { x: 0, y: -250, z: 0, at: 258.8, k: 'up' }),
       big('WHAT DO YOU THINK?', { x: 0, y: -100, z: 40, fs: 150, at: 258.9, k: 'up' }),
       T(`<div class="anton" style="background:var(--grad);color:#fff;font-size:52px;padding:16px 46px 14px;text-shadow:none">SUBSCRIBE</div>`, { x: -240, y: 90, z: 60, at: 260.8, k: 'pop' }),
       T(`<div class="anton" style="border:4px solid #fff;font-size:52px;padding:12px 42px 10px">COMMENT</div>`, { x: 240, y: 90, z: 60, at: 259.85, k: 'pop' }),

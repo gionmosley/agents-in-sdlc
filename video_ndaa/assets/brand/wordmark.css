@@ -1,0 +1,8 @@
+.wm{display:inline-flex;align-items:center;font-family:Mont;color:#fff;white-space:nowrap;line-height:1;font-size:20px}
+.wm .p{font-weight:500;letter-spacing:.32em}
+.wm .l{font-weight:800;letter-spacing:.32em;background:linear-gradient(90deg,#F93F3D,#F2804A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.wm .bar{display:inline-block;width:.16em;height:1.05em;background:#fff;margin:0 .55em 0 .1em}
+.wm .b{font-weight:400;letter-spacing:.2em}
+.wm .m{font-weight:800;letter-spacing:.14em;border-left:.06em solid rgba(255,255,255,.85);border-bottom:.06em solid rgba(255,255,255,.85);padding:.12em .1em .16em .3em;margin-left:.1em;position:relative;top:.08em}
+.lg{display:inline-flex;align-items:baseline;font-family:Mont;font-weight:700;letter-spacing:.38em;white-space:nowrap;line-height:1;color:#fff}
+.lg .l{background:linear-gradient(90deg,#FF3A33,#FF8A4A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-left:.4em}
