@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../assets/fonts/Montserrat.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:#050505;font-family:Mont}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#050505}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.shade{position:absolute;inset:0}
+.cut{position:absolute;bottom:0;filter:drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 0 22px rgba(249,63,61,.75)) drop-shadow(0 20px 40px rgba(0,0,0,.8))}
+.h{position:absolute;font-weight:900;text-transform:uppercase;color:#fff;line-height:.92;letter-spacing:-.02em;text-shadow:0 6px 0 rgba(0,0,0,.35),0 10px 40px rgba(0,0,0,.8)}
+.g{background:linear-gradient(90deg,#F93F3D,#F2804A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.4)) drop-shadow(0 8px 30px rgba(0,0,0,.7))}
+.box{position:absolute;background:linear-gradient(90deg,#F93F3D,#F2804A);color:#fff;font-weight:900;text-transform:uppercase;padding:8px 22px 6px;line-height:1;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.wbox{position:absolute;background:#fff;color:#050505;font-weight:900;text-transform:uppercase;padding:8px 22px 6px;line-height:1;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.stamp{position:absolute;font-weight:900;color:#F93F3D;border:10px solid #F93F3D;padding:6px 26px 2px;text-transform:uppercase;line-height:1;transform:rotate(-10deg);background:rgba(5,5,5,.35);box-shadow:0 0 40px rgba(249,63,61,.45)}
+.logo{position:absolute;left:28px;top:24px;font-weight:900;font-size:26px;color:#fff;background:linear-gradient(90deg,#F93F3D,#F2804A);padding:6px 9px 5px;line-height:1}
+.x{position:absolute;width:300px;height:300px}
+.x:before,.x:after{content:'';position:absolute;left:50%;top:50%;width:120%;height:34px;background:#F93F3D;box-shadow:0 0 30px rgba(249,63,61,.8),0 8px 20px rgba(0,0,0,.6);transform:translate(-50%,-50%) rotate(45deg);border-radius:6px}
+.x:after{transform:translate(-50%,-50%) rotate(-45deg)}
+.arrow{position:absolute;color:#F2804A;font-weight:900}
+.strike{position:relative;display:inline-block}.strike:after{content:'';position:absolute;left:-4%;top:46%;width:108%;height:.13em;background:#F93F3D;transform:rotate(-6deg);box-shadow:0 4px 10px rgba(0,0,0,.6)}
+.vs{position:absolute;font-weight:900;color:#fff;font-size:90px}
+</style></head><body><div id="t"></div>
+<script>
+const C = k => `cut/${k}.png`, B = k => `bg/${k}.jpg`;
+const bg = (k, f = 'brightness(.45) saturate(.6) contrast(1.15)', pos = 'center') => `<div class="bg" style="background-image:url(${B(k)});filter:${f};background-position:${pos}"></div>`;
+const vig = (a = .85) => `<div class="shade" style="background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(0,0,0,${a}) 100%)"></div>`;
+const warm = `<div class="shade" style="background:linear-gradient(120deg,rgba(249,63,61,.28),transparent 55%);mix-blend-mode:screen"></div>`;
+const leftdark = `<div class="shade" style="background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.6) 45%,transparent 75%)"></div>`;
+const rightdark = `<div class="shade" style="background:linear-gradient(270deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.6) 45%,transparent 75%)"></div>`;
+const cut = (k, css) => `<img class="cut" src="${C(k)}" style="${css}">`;
+const L = `<div class="logo">PL</div>`;
+const T = {
+  1: bg('p_cap_winter_3') + warm + leftdark + vig() +
+     cut('netanyahu', 'right:-40px;height:760px;bottom:-140px') +
+     `<div class="h" style="left:56px;top:150px;font-size:118px">CONGRESS</div><div class="h g" style="left:56px;top:275px;font-size:170px">SAID NO</div>` +
+     `<div class="wbox" style="left:60px;top:470px;font-size:40px">U.S.–ISRAEL DEFENSE DEAL</div>` + L,
+  2: bg('d_pentagon_60', 'brightness(.75) saturate(.6) contrast(1.15)') + `<div class="shade" style="background:linear-gradient(180deg,rgba(5,5,5,.85),rgba(5,5,5,.2) 55%,rgba(5,5,5,.5))"></div>` + vig(.7) +
+     `<div class="h" style="left:0;right:0;text-align:center;top:40px;font-size:96px">ISRAEL INSIDE</div><div class="h g" style="left:0;right:0;text-align:center;top:140px;font-size:150px">THE PENTAGON?</div>` +
+     `<div class="stamp" style="left:430px;top:470px;font-size:100px">BLOCKED</div>` + L,
+  3: bg('p_cap_day_3', 'brightness(.35) saturate(.4) blur(3px)') + vig(.9) +
+     `<div class="shade" style="background:linear-gradient(90deg,rgba(40,80,200,.35),transparent 40%,transparent 60%,rgba(249,63,61,.35))"></div>` +
+     cut('sanders', 'left:-20px;height:560px') + cut('massie', 'right:-20px;height:560px') +
+     `<div class="h" style="left:0;right:0;text-align:center;top:40px;font-size:100px">THEY</div><div class="h g" style="left:0;right:0;text-align:center;top:135px;font-size:132px">AGREE?!</div>` +
+     `<div class="box" style="left:50%;transform:translateX(-50%);bottom:60px;font-size:40px">BERNIE + MASSIE</div>` + L,
+  4: bg('p_cap_night_2', 'brightness(.6) saturate(.6)') + vig(.9) +
+     cut('bannon', 'left:-30px;height:640px') + cut('sanders', 'right:-30px;height:600px') +
+     `<div class="h" style="left:0;right:0;text-align:center;top:60px;font-size:84px">BANNON &amp; BERNIE</div><div class="h g" style="left:0;right:0;text-align:center;top:150px;font-size:120px">UNITED?</div>` +
+     `<div class="wbox" style="left:50%;transform:translateX(-50%);bottom:56px;font-size:36px">AGAINST ONE BILL</div>` + L,
+  5: bg('d_jc18_100', 'brightness(.8) saturate(.85) contrast(1.1)', 'center') + leftdark + vig(.75) +
+     `<div class="h" style="left:56px;top:110px;font-size:110px">THE DEAL</div><div class="h g" style="left:56px;top:220px;font-size:170px">IS DEAD</div>` +
+     `<div class="stamp" style="left:90px;top:450px;font-size:84px">§219 KILLED</div>` + L,
+  6: bg('p_cap_winter_3', 'brightness(.4) saturate(.5)') + warm + rightdark + vig() +
+     cut('khanna', 'left:20px;height:680px') +
+     `<div class="h g" style="right:60px;top:30px;font-size:330px;text-align:right">47</div>` +
+     `<div class="h" style="right:60px;top:345px;font-size:92px;text-align:right">LAWMAKERS</div><div class="box" style="right:60px;top:460px;font-size:72px">REVOLT</div>` + L,
+  7: bg('d_livefire_il_62', 'brightness(1.1) contrast(1.2)', '70% 30%') + `<div class="shade" style="background:radial-gradient(circle at 80% 30%,rgba(242,128,74,.25),transparent 50%)"></div>` + vig(.7) +
+     cut('netanyahu', 'left:-60px;height:740px;bottom:-120px') +
+     `<div class="h" style="right:70px;top:300px;font-size:120px;text-align:right">IT'S NOT</div><div class="h g" style="right:70px;top:410px;font-size:170px;text-align:right">OVER</div>` + L,
+  8: bg('d_jc18_98', 'brightness(.5) saturate(.6)', 'center') + leftdark + vig() +
+     cut('netanyahu', 'right:-40px;height:760px;bottom:-130px') +
+     `<div class="h" style="left:56px;top:140px;font-size:120px"><span class="strike">AID</span></div>` +
+     `<div class="arrow" style="left:300px;top:118px;font-size:130px">→</div>` +
+     `<div class="h g" style="left:56px;top:280px;font-size:118px">PARTNER-<br>SHIP?</div>` +
+     `<div class="wbox" style="left:60px;top:540px;font-size:36px">CONGRESS PULLED THE PLUG</div>` + L,
+  9: bg('p_cap_night_2', 'brightness(.55) saturate(.5)') + vig(.95) +
+     cut('warren', 'left:-60px;height:470px') + cut('sanders', 'left:250px;height:450px') + cut('massie', 'right:250px;height:450px') + cut('bannon', 'right:-60px;height:490px') +
+     `<div class="h" style="left:0;right:0;text-align:center;top:40px;font-size:96px">LEFT + RIGHT</div><div class="h g" style="left:0;right:0;text-align:center;top:135px;font-size:120px">TEAMED UP</div>` + L,
+  10: bg('p_cap_winter_3', 'brightness(.75) saturate(.6) contrast(1.15)', '70% center') + warm + leftdark + vig(.7) +
+     `<div class="h" style="left:56px;top:110px;font-size:96px">HIDDEN IN</div><div class="h g" style="left:56px;top:205px;font-size:150px">1,000 PAGES</div>` +
+     `<div class="h" style="left:56px;top:360px;font-size:62px">TWO SECTIONS...</div>` +
+     `<div class="box" style="left:60px;top:470px;font-size:46px">CONGRESS JUST CUT THEM</div>` + L,
+};
+const n = +(new URLSearchParams(location.search).get('n') || 1);
+document.getElementById('t').innerHTML = T[n];
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => { window.READY = true; });
+</script></body></html>

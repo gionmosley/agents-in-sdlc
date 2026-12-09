@@ -185,7 +185,16 @@ function renderCaps(t) {
   for (let i = 0; i < spans.length; i++) spans[i].className = i === last ? 'on' : '';
 }
 
-function render(t) {
+function toOld(t) {
+  const W = window.TW; if (!W) return t;
+  const o = W.o, n = W.n;
+  let lo = 0, hi = n.length - 1;
+  if (t <= n[0]) return t; if (t >= n[hi]) return o[hi] + (t - n[hi]);
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (n[m] <= t) lo = m; else hi = m; }
+  return o[lo] + (t - n[lo]) * (o[hi] - o[lo]) / (n[hi] - n[lo]);
+}
+function render(tNew) {
+  const t = toOld(tNew);
   let i = 0;
   for (let k = 0; k < SHOTS.length; k++) if (t >= SHOTS[k].at) i = k;
   const s = SHOTS[i];
@@ -227,7 +236,7 @@ function render(t) {
   const lk = document.getElementById('leak');
   if (s.leak) { const lp = (t - s.at) / (s.end - s.at); lk.style.opacity = .5 * Math.sin(Math.PI * cl(lp)); lk.style.background = `radial-gradient(circle at ${lerp(-10, 110, lp)}% 30%,rgba(242,128,74,.5),rgba(249,63,61,.14) 30%,transparent 60%)`; }
   else lk.style.opacity = 0;
-  const fc = (window.FOOTCREDITS || []).find(([a, b]) => t >= a && t < b);
+  const fc = (window.FOOTCREDITS || []).find(([a, b]) => tNew >= a && tNew < b);
   const cr = [s.credit || '', fc ? fc[2] : ''].filter(Boolean);
   document.getElementById('credit').innerHTML = cr.join('<br>');
   document.getElementById('bug').style.opacity = s.nobug ? 0 : 1;
@@ -236,7 +245,7 @@ function render(t) {
 
 async function setFoot(t) {
   const im = document.getElementById('foot');
-  const f = Math.max(0, Math.min(7994, Math.round(t * FPS)));
+  const f = Math.max(0, Math.min(Math.round((window.TW ? window.TW.total : 266.5) * FPS) - 1, Math.round(t * FPS)));
   im.src = '../footage/frames/f_' + String(f).padStart(5, '0') + '.jpg';
   try { await im.decode(); } catch (e) { console.error('FOOT FAIL ' + f); }
 }

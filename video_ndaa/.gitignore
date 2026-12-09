@@ -12,3 +12,6 @@ assets/img/
 *.wav
 *.mp3
 stage/*_old.*
+thumbs/bg/
+thumbs/cut/
+thumbs/*.jpg
