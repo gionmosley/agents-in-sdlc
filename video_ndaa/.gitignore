@@ -15,3 +15,7 @@ stage/*_old.*
 thumbs/bg/
 thumbs/cut/
 thumbs/*.jpg
+
+thumbs/user/
+thumbs/v2/
+thumbs/v3/

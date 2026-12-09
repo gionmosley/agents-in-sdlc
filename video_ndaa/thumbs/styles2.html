@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/brand/wordmark.css">
+<style>
+@font-face{font-family:Mont;src:url(../assets/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../assets/fonts/Anton-Regular.ttf)}
+@font-face{font-family:Bebas;src:url(../assets/fonts/BebasNeue-Regular.ttf)}
+@font-face{font-family:Serif;src:url(../assets/fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Mono;src:url(../assets/fonts/IBMPlexMono-Medium.ttf)}
+@font-face{font-family:Oswald;src:url("../assets/fonts/Oswald%255Bwght%255D.ttf");font-weight:200 700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:#000}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0a0a0a;font-family:Mont;color:#fff}
+.a{position:absolute}
+.cov{position:absolute;inset:0;background-size:cover;background-position:center}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.half{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(0,0,0,.5) 1.1px,transparent 1.7px);background-size:5px 5px;mix-blend-mode:multiply}
+.nw{white-space:nowrap}
+.cond{font-family:Anton;text-transform:uppercase;line-height:.9}
+.beb{font-family:Bebas;letter-spacing:.04em;line-height:.9}
+.osw{font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:.9}
+.ser{font-family:Serif;font-style:italic}
+.mono{font-family:Mono}
+.grad{background:linear-gradient(90deg,#F93F3D,#F2804A)}
+.gtxt{background:linear-gradient(90deg,#F93F3D,#F2804A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cut{position:absolute;bottom:0}
+.dx{position:absolute;bottom:0;display:inline-block}
+.dx img{display:block;height:100%}
+.dx .in{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;background-size:cover;background-position:center}
+</style></head><body><div id="t"></div>
+<script>
+const BG = k => `user/${k}.jpg`, CUT = k => `user/cut/${k}.png`, PH = k => `user/${k}.jpg`;
+const logo = (css, fs = 20) => `<div class="a" style="${css}"><span class="lg" style="font-size:${fs}px">POLITICAL<span class="l">LENS</span></span></div>`;
+const grain = (o = .22) => `<div class="grain" style="opacity:${o}"></div>`;
+const cov = (src, f = '', pos = 'center', extra = '') => `<div class="cov" style="background-image:url(${src});filter:${f};background-position:${pos};${extra}"></div>`;
+const vig = (a = .8, at = '50% 50%') => `<div class="cov" style="background:radial-gradient(ellipse at ${at},transparent 35%,rgba(0,0,0,${a}) 100%)"></div>`;
+function rng(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+function torn(cx, amp, seed, side) { // polygon for a vertical torn edge at x=cx (px)
+  const r = rng(seed), pts = []; for (let y = -10; y <= 730; y += 9) pts.push([cx + (r() - .5) * amp + Math.sin(y / 60) * amp * .6, y]);
+  const p = side === 'L' ? [[-10, -10], ...pts, [-10, 730]] : [[1290, -10], ...pts, [1290, 730]];
+  return 'polygon(' + p.map(([x, y]) => `${x.toFixed(0)}px ${y}px`).join(',') + ')';
+}
+
+// ---------- S1 chart split ----------
+function S1(o) {
+  const r = rng(o.seed), pts = []; let y = o.y0;
+  for (let x = -20; x <= 1300; x += 40) { y += (o.y1 - o.y0) / 33 + (r() - .5) * 70; pts.push([x, Math.max(40, Math.min(700, y))]); }
+  const line = pts.map(p => p.join(',')).join(' ');
+  const poly = `polygon(${pts.map(([x, y]) => `${x}px ${y}px`).join(',')},1300px 730px,-20px 730px)`;
+  return cov(BG(o.bg), 'grayscale(1) brightness(1.15) contrast(.9)', o.pos) +
+    `<div class="cov" style="clip-path:${poly}">` + cov(BG(o.bg), 'grayscale(1) contrast(1.1) brightness(.9)', o.pos) + `<div class="cov" style="background:linear-gradient(90deg,#F93F3D,#F2804A);mix-blend-mode:multiply;opacity:.92"></div></div>` +
+    `<svg class="a" style="left:0;top:0" width="1280" height="720"><polyline points="${line}" fill="none" stroke="#F2804A" stroke-width="7" stroke-linejoin="round"/></svg>` +
+    `<div class="a osw nw" style="left:56px;top:${o.ty || 60}px;font-size:${o.fs || 120}px;color:#111;letter-spacing:-.01em;${o.box ? 'background:#fff;padding:8px 18px 2px;box-shadow:0 10px 40px rgba(0,0,0,.5)' : ''}">${o.t1}</div>` +
+    `<div class="a osw nw" style="left:60px;top:${(o.ty || 60) + (o.fs || 120) * .98 + (o.box ? 14 : 0)}px;font-size:${(o.fs || 120) * .4}px;color:#F2804A;background:#111;padding:6px 14px 4px">${o.t2}</div>` +
+    grain(.12) + logo('right:36px;bottom:30px', 20);
+}
+// ---------- S2 double exposure ----------
+function S2(o) {
+  return `<div class="cov" style="background:radial-gradient(ellipse at 70% 40%,#6e1a22,#3a0d13 60%,#1a0508)"></div>` +
+    `<div class="dx" style="right:${o.r ?? 60}px;height:${o.h}px;bottom:${o.b ?? 0}px"><img src="${CUT(o.p)}" style="filter:grayscale(1) contrast(1.15) brightness(.95) sepia(.25)">` +
+    `<div class="in" style="-webkit-mask-image:url(${CUT(o.p)});mask-image:url(${CUT(o.p)})"><div class="cov" style="background-image:url(${BG(o.scene)});background-position:${o.spos || 'center'};filter:grayscale(1) contrast(1.2) brightness(.9);-webkit-mask-image:linear-gradient(180deg,transparent ${o.fade || 38}%,#000 ${(o.fade || 38) + 18}%);mask-image:linear-gradient(180deg,transparent ${o.fade || 38}%,#000 ${(o.fade || 38) + 18}%)"></div></div></div>` +
+    `<div class="cov" style="background:rgba(110,26,34,.25);mix-blend-mode:multiply"></div>` +
+    `<div class="a beb" style="left:62px;top:${o.ty || 90}px;font-size:${o.fs || 150}px;color:#F3E9D6;line-height:.86">${o.t}</div>` +
+    (o.sub ? `<div class="a" style="left:66px;top:${o.sy}px;font-size:22px;font-weight:700;letter-spacing:.25em;color:#F2804A">${o.sub}</div>` : '') +
+    grain(.3) + logo('left:64px;bottom:34px', 18);
+}
+// ---------- S3 film poster ----------
+function S3(o) {
+  return `<div class="cov" style="background:radial-gradient(ellipse at 80% 85%,#ffb066 0%,#c2591f 25%,#5a2208 60%,#2a1004 100%)"></div>` +
+    cov(BG(o.bg), 'grayscale(1) blur(6px) brightness(.6)', 'center', 'mix-blend-mode:soft-light;opacity:.8') +
+    `<div class="a" style="left:0;right:0;top:66px;text-align:center;font-size:18px;font-weight:700;letter-spacing:1.4em;color:#FF9A55">${o.top}</div>` +
+    `<div class="a nw" style="left:150px;top:150px;font-size:13px;font-weight:700;letter-spacing:.15em;color:#FF9A55">${o.l1}</div><div class="a nw" style="left:0;right:0;text-align:center;top:150px;font-size:13px;font-weight:700;letter-spacing:.15em;color:#FF9A55">${o.m1}</div><div class="a nw" style="right:150px;top:150px;font-size:13px;font-weight:700;letter-spacing:.15em;color:#FF9A55">${o.r1}</div>` +
+    `<div class="a cond nw" style="left:0;right:0;text-align:center;top:175px;font-size:${o.fs || 250}px;color:#FF8A3D;letter-spacing:-.01em;text-shadow:0 0 60px rgba(255,120,40,.35)">${o.t}</div>` +
+    `<img class="cut" src="${CUT(o.p)}" style="left:${o.x}px;height:${o.h}px;bottom:${o.b || -40}px;filter:brightness(.08) contrast(1.4) blur(.6px)">` +
+    `<div class="a nw" style="left:150px;top:470px;font-size:12px;font-weight:600;letter-spacing:.1em;color:#FF9A55">${o.l2}</div><div class="a nw" style="right:150px;top:470px;font-size:12px;font-weight:600;letter-spacing:.1em;color:#FF9A55;text-align:right">${o.r2}</div>` +
+    `<div class="cov" style="background:radial-gradient(circle at 92% 95%,rgba(255,220,160,.5),transparent 30%);mix-blend-mode:screen"></div>` +
+    grain(.35) + logo('left:0;right:0;bottom:30px;text-align:center', 16);
+}
+// ---------- S4 big word behind head ----------
+function S4(o) {
+  return cov(BG(o.bg), 'blur(5px) brightness(.55) saturate(1.2)', o.pos) +
+    `<div class="cov" style="background:radial-gradient(circle at 50% 62%,rgba(249,63,61,.85),rgba(249,63,61,.25) 25%,transparent 45%)"></div>` +
+    `<div class="a nw" style="left:0;right:0;text-align:center;top:${o.ty || 10}px;font-size:${o.fs || 250}px;font-weight:900;letter-spacing:-.02em;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.5)">${o.t}</div>` +
+    `<img class="cut" src="${CUT(o.p)}" style="left:50%;transform:translateX(-50%);height:${o.h}px;bottom:${o.b || 0}px;filter:drop-shadow(0 0 30px rgba(0,0,0,.6)) contrast(1.05) saturate(1.1)">` +
+    (o.tag ? `<div class="a grad nw" style="left:50%;transform:translateX(-50%) rotate(-2deg);bottom:46px;font-size:40px;font-weight:900;padding:8px 22px 6px">${o.tag}</div>` : '') +
+    vig(.7) + logo('left:30px;bottom:26px', 18);
+}
+// ---------- S5 torn split ----------
+function S5(o) {
+  const edge = torn(o.cx || 620, 26, o.seed || 7, 'L');
+  const fig = f => `<img class="cut" src="${CUT(o.p)}" style="left:50%;transform:translateX(-50%);height:${o.h}px;bottom:${o.b || 0}px;filter:${f}">`;
+  const word = (col, stroke) => `<div class="a cond nw" style="left:0;right:0;text-align:center;top:${o.ty || 200}px;font-size:${o.fs || 300}px;letter-spacing:.02em;color:${col};-webkit-text-stroke:${stroke}">${o.t}</div>`;
+  return `<div class="cov" style="background:#0b0b0b"></div>` + word('rgba(255,255,255,.88)', '0') + fig('saturate(1.05) contrast(1.05)') +
+    `<div class="cov" style="clip-path:${edge}"><div class="cov" style="background:#f1f1f1"></div>` + word('#3a3a3a', '0') + fig('grayscale(1) contrast(1.5) brightness(1.05)') + `<div class="half"></div>` +
+    `<div class="cov" style="background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);mix-blend-mode:multiply"></div></div>` +
+    `<svg class="a" style="left:0;top:0" width="1280" height="720"><polygon points="${edge.slice(8, -1).split(',').filter(s => !s.startsWith('-10px')).map(s => s.replace(/px/g, '')).join(' ')}" fill="none" stroke="#f4f0e6" stroke-width="9"/></svg>` +
+    (o.sub ? `<div class="a grad nw" style="right:40px;top:40px;font-size:30px;font-weight:900;padding:8px 18px 6px">${o.sub}</div>` : '') +
+    grain(.15) + logo('right:36px;bottom:28px', 18);
+}
+// ---------- S6 cinematic film title ----------
+function S6(o) {
+  return cov(o.src, `blur(${o.blur || 1.5}px) brightness(.75) saturate(.9) contrast(1.1)`, o.pos, `background-size:${o.size || '260%'}`) +
+    `<div class="cov" style="background:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.65));"></div>` +
+    (o.ghost ? `<div class="a ser nw" style="right:-30px;top:90px;font-size:300px;color:rgba(255,255,255,.16);filter:blur(9px)">${o.ghost}</div>` : '') +
+    `<div class="a nw" style="left:${o.x || 210}px;top:${o.y || 300}px;font-family:Mont;font-weight:800;font-size:${o.fs || 104}px;letter-spacing:.22em;color:#F93F3D;opacity:.95">${o.t}<span class="ser" style="font-weight:400;font-size:.45em;letter-spacing:0;color:#fff;margin-left:.1em;vertical-align:.6em">${o.it}</span></div>` +
+    `<div class="a nw" style="left:${(o.x || 210) + (o.sx || 400)}px;top:${(o.y || 300) + (o.fs || 104) * .98}px;font-size:22px;font-weight:800;letter-spacing:.03em;color:#F93F3D;text-shadow:0 2px 10px rgba(0,0,0,.8)">${o.sub}</div>` +
+    `<div class="a nw" style="left:0;right:0;text-align:center;top:${(o.y || 300) + 150}px;font-size:22px;font-weight:500;letter-spacing:.06em;color:#fff">${o.line}</div>` +
+    `<div class="a" style="left:190px;right:190px;top:${(o.y || 300) + 196}px;display:flex;justify-content:space-between;font-size:16px;font-weight:600;color:#F93F3D;letter-spacing:.06em">${o.cr.map(([a, b]) => `<div style="text-align:center">${a}<div style="color:#fff;font-size:11px;margin-top:8px;font-weight:700">${b}</div></div>`).join('')}</div>` +
+    grain(.35) + vig(.6) + logo('left:0;right:0;top:30px;text-align:center', 15);
+}
+// ---------- S7 lower-third bar ----------
+function S7(o) {
+  return `<div class="cov" style="background:#120c08"></div>` + cov(PH(o.p), 'grayscale(1) contrast(1.4) brightness(.85)', o.pos, `background-size:${o.size || 'cover'};left:${o.ix || 0}px;mix-blend-mode:normal`) +
+    `<div class="cov" style="background:linear-gradient(90deg,#F2804A,#F93F3D);mix-blend-mode:multiply;opacity:.95"></div>` +
+    `<div class="cov" style="background:radial-gradient(ellipse at 30% 50%,transparent 30%,rgba(0,0,0,.7) 90%)"></div><div class="half" style="opacity:.5"></div>` +
+    `<div class="a" style="left:90px;top:${o.by || 265}px;width:870px;height:190px;background:linear-gradient(90deg,#F93F3D,#F2804A);box-shadow:0 20px 50px rgba(0,0,0,.5)"></div>` +
+    `<svg class="a" style="left:130px;top:${(o.by || 265) + 75}px" width="30" height="40"><polygon points="0,0 30,20 0,40" fill="#fff"/></svg>` +
+    `<div class="a osw" style="left:${o.nx || 560}px;top:${(o.by || 265) + 22}px;font-size:${o.fs || 62}px;color:#111;line-height:.92">${o.n1}<br><span style="color:#fff">${o.n2}</span></div>` +
+    `<div class="a nw" style="left:${o.nx || 560}px;top:${(o.by || 265) + 150}px;font-size:17px;font-weight:700;letter-spacing:.08em;color:#fff">${o.role}</div>` +
+    `<div class="a" style="left:980px;top:${o.by || 265}px;width:190px;height:190px;background:#eee;overflow:hidden"><img src="${CUT(o.inset)}" style="position:absolute;left:50%;transform:translateX(-50%);bottom:${o.ib || -60}px;height:${o.ih || 260}px;filter:grayscale(1) contrast(1.3)"></div>` +
+    grain(.3) + logo('left:90px;top:40px', 18);
+}
+// ---------- S8 documentary series ----------
+function S8(o) {
+  return cov(BG(o.bg), 'grayscale(1) brightness(.5) contrast(1.2)', o.pos) +
+    `<img class="cut" src="${CUT(o.p)}" style="left:-80px;height:${o.h * 1.05}px;bottom:-60px;opacity:.35;filter:grayscale(1) blur(2px)">` +
+    `<img class="cut" src="${CUT(o.p)}" style="left:640px;height:${o.h * .8}px;bottom:-20px;opacity:.28;filter:grayscale(1) blur(3px)">` +
+    `<div class="cov" style="background:linear-gradient(90deg,rgba(200,40,30,.75),rgba(120,20,15,.55) 50%,rgba(60,10,8,.7));mix-blend-mode:multiply"></div>` +
+    `<img class="cut" src="${CUT(o.p)}" style="left:${o.x}px;height:${o.h}px;bottom:${o.b || 0}px;filter:contrast(1.1) saturate(.9) drop-shadow(0 0 40px rgba(0,0,0,.7))">` +
+    `<div class="a nw" style="left:${o.tx || 700}px;top:${o.ty || 330}px;font-size:${o.fs || 100}px;font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 0 25px rgba(255,255,255,.35),0 6px 30px rgba(0,0,0,.6)">${o.t}</div>` +
+    `<div class="a nw" style="left:${(o.tx || 700) + 4}px;top:${(o.ty || 330) + (o.fs || 100) + 8}px;font-size:28px;font-weight:800;letter-spacing:.02em;color:#fff">${o.sub} <span style="color:#F2804A">|</span> EPISODE ${o.ep}</div>` +
+    grain(.25) + vig(.6) + logo('left:30px;top:26px', 18);
+}
+// ---------- S9 two-era torn ----------
+function S9(o) {
+  const edge = torn(640, 30, o.seed || 3, 'R');
+  const topo = `<svg width="1280" height="720" class="a" style="left:0;top:0;opacity:.25">${Array.from({ length: 14 }, (_, i) => `<path d="M${400} ${60 + i * 50} C ${700} ${i * 50 - 40}, ${900} ${120 + i * 55}, ${1300} ${40 + i * 48}" stroke="#bbb" fill="none" stroke-width="1.2"/>`).join('')}</svg>`;
+  return `<div class="cov" style="background:#e9dfc9"></div><div class="half" style="opacity:.12"></div>` +
+    `<img class="cut" src="${CUT(o.pl)}" style="left:${o.xl}px;height:${o.hl}px;bottom:${o.bl || 120}px;filter:grayscale(1) contrast(1.6) brightness(1.05);mix-blend-mode:multiply">` +
+    `<div class="a osw nw" style="left:${o.lx || 160}px;top:${o.ly || 460}px;font-size:40px;color:#111">${o.nl}</div><div class="a osw nw" style="left:${o.lx || 160}px;top:${(o.ly || 460) + 42}px;font-size:140px;color:#111;font-family:Bebas">${o.vl}</div>` +
+    `<div class="cov" style="clip-path:${edge}"><div class="cov" style="background:#0c0c0c"></div>${topo}` +
+    `<img class="cut" src="${CUT(o.pr)}" style="left:${o.xr}px;height:${o.hr}px;bottom:${o.br || 0}px;filter:grayscale(1) contrast(1.4) brightness(.95)">` +
+    `<div class="a osw nw" style="right:${o.rx || 70}px;top:${o.ry || 80}px;font-size:40px;color:#fff;text-align:right">${o.nr}</div><div class="a nw" style="right:${o.rx || 70}px;top:${(o.ry || 80) + 42}px;font-size:140px;color:#fff;font-family:Bebas;text-align:right">${o.vr}</div>` +
+    `</div>` +
+    `<svg class="a" style="left:0;top:0;filter:drop-shadow(0 0 8px rgba(242,128,74,.9))" width="1280" height="720"><polyline points="${edge.slice(8, -1).split(',').filter(s => !s.startsWith('1290px')).map(s => s.replace(/px/g, '')).join(' ')}" fill="none" stroke="#F2804A" stroke-width="3"/></svg>` +
+    grain(.3) + logo('left:40px;top:30px', 16).replace('color:#fff', '');
+}
+// ---------- S10 glitch doc ----------
+function S10(o) {
+  const r = rng(o.seed || 5);
+  let strips = '';
+  for (let i = 0; i < 16; i++) {
+    const y0 = (i / 16 * 100).toFixed(2), y1 = (100 - (i + 1) / 16 * 100).toFixed(2), dx = r() < .4 ? (r() - .5) * 120 : 0;
+    strips += `<div class="cov" style="clip-path:inset(${y0}% 0 ${y1}% 0);transform:translateX(${dx}px)">` + cov(o.src, 'grayscale(1) brightness(.6) contrast(1.25) sepia(.2)', o.pos, `background-size:${o.size || 'cover'}`) + `</div>`;
+  }
+  const snips = o.snips.map((s, i) => `<div class="a mono nw" style="left:${o.sx[i]}px;top:${o.sy[i]}px;font-size:${12 + (i % 2) * 3}px;padding:3px 8px;background:${i % 3 === 0 ? 'rgba(220,235,240,.85);color:#123' : 'transparent;color:rgba(230,240,245,.85)'};filter:blur(.3px)">${s}</div>`).join('');
+  const bars = Array.from({ length: 5 }, (_, i) => `<div class="a" style="left:${o.bx[i]}px;top:${o.by[i]}px;width:${80 + r() * 160}px;height:14px;background:#050505"></div>`).join('');
+  return `<div class="cov" style="background:#0b0c0c"></div>${strips}${snips}${bars}` +
+    `<div class="cov" style="background:linear-gradient(180deg,transparent 45%,rgba(5,5,5,.92) 80%)"></div>` +
+    `<div class="a nw" style="left:0;right:0;text-align:center;top:${o.ty - 52}px;font-size:22px;font-weight:700;letter-spacing:.12em;color:#fff">A POLITICAL <span style="color:#F2804A">LENS</span> INVESTIGATION</div>` +
+    `<div class="a nw" style="left:0;right:0;text-align:center;top:${o.ty}px;font-size:${o.fs || 78}px;font-weight:800;letter-spacing:.32em;color:#fff">${o.t}</div>` +
+    `<div class="a mono nw" style="left:0;right:0;text-align:center;top:${o.ty + (o.fs || 78) + 10}px;font-size:34px;color:#e8e8e8">${o.sub}</div>` +
+    grain(.25) + vig(.55);
+}
+
+
+// ---------- S11 torn strips collage (G.O.A.T. ref) ----------
+function S11(o) {
+  const L = o.L, T = o.T, Wd = o.W, src = PH(o.img);
+  const main = (f, clip) => `<div class="cov" style="clip-path:${clip}"><div class="a" style="left:${L}px;top:${T}px;width:${Wd}px;height:${Wd * o.ar}px;background:url(${src}) center/100% 100%;filter:${f}"></div></div>`;
+  const strip = (sx, sy, w, h, rot, dx) => `<div class="a" style="left:${sx}px;top:${sy}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg);border:7px solid #f2f2f2;box-shadow:0 14px 30px rgba(0,0,0,.6);background:url(${src}) ${L - sx - dx}px ${T - sy}px/${Wd}px ${Wd * o.ar}px no-repeat;filter:grayscale(1) contrast(1.35)"></div>` +
+    `<div class="a" style="left:${sx + w - 40}px;top:${sy + h / 2 - 14}px;width:70px;height:24px;background:#E0201C;transform:rotate(${rot - 8}deg);box-shadow:0 3px 8px rgba(0,0,0,.5)"></div>`;
+  return `<div class="cov" style="background:#0a0a0a"></div>` +
+    cov(PH(o.ghost || o.img), 'grayscale(1) brightness(.35) blur(1px)', o.gpos || 'left center', 'background-size:auto 130%;background-repeat:no-repeat;opacity:.8') +
+    `<div class="cov" style="background:linear-gradient(90deg,transparent 55%,rgba(200,20,20,.7));mix-blend-mode:screen"></div>` +
+    `<div class="cov" style="background:radial-gradient(ellipse at 88% 40%,rgba(230,30,30,.55),transparent 45%)"></div>` +
+    main('contrast(1.1) saturate(1.1)', `polygon(${o.cx}px 0,1280px 0,1280px 720px,${o.cx}px 720px)`) +
+    `<div class="cov" style="clip-path:polygon(${o.cx}px 0,1280px 0,1280px 720px,${o.cx}px 720px);background:linear-gradient(90deg,transparent 40%,rgba(220,25,25,.55));mix-blend-mode:multiply"></div>` +
+    main('grayscale(1) contrast(1.3) brightness(.95)', `polygon(${o.cx - 260}px 0,${o.cx}px 0,${o.cx}px 720px,${o.cx - 260}px 720px)`) +
+    o.strips.map(a => strip(...a)).join('') +
+    `<div class="a nw" style="right:${o.tr || 60}px;top:${o.ty || 300}px;font-family:Mont;font-weight:800;font-size:${o.fs || 96}px;letter-spacing:.06em;color:#fff;text-shadow:0 0 18px rgba(255,255,255,.55),0 0 40px rgba(255,60,60,.6),0 6px 20px rgba(0,0,0,.8)">${o.t}</div>` +
+    (o.sub ? `<div class="a nw" style="right:${(o.tr || 60) + 4}px;top:${(o.ty || 300) + (o.fs || 96) + 6}px;font-size:22px;font-weight:700;letter-spacing:.16em;color:#fff">${o.sub}</div>` : '') +
+    grain(.25) + vig(.55) + logo('left:30px;bottom:26px', 18);
+}
+const D = {
+  '1a': S1({ bg: 'flags', pos: 'center', seed: 11, y0: 650, y1: 140, box: 1, t1: '12 SENATORS.', t2: '47 HOUSE MEMBERS. ONE GOAL.', fs: 110 }),
+  '1b': S1({ bg: 'soldiers', pos: 'center', seed: 23, y0: 660, y1: 170, t1: '$100M', t2: 'STILL IN THE FINAL BILL', fs: 170 }),
+  '1c': S1({ bg: 'handshake', pos: 'center 30%', seed: 31, y0: 640, y1: 120, box: 1, t1: 'AFTER 2028?', t2: 'THE NEXT AID FIGHT', fs: 130 }),
+  '2a': S2({ p: 'bibi_close', h: 760, b: -40, r: 40, scene: 'flags', spos: 'center', fade: 40, t: 'FROM<br>AID TO<br>PARTNER<br>SHIP?', fs: 128, ty: 70 }),
+  '2b': S2({ p: 'massie1', h: 600, b: 0, r: 0, scene: 'soldiers', spos: 'center', fade: 45, t: 'MASSIE<br>SAID<br>NO', fs: 170, ty: 80, sub: 'REP. THOMAS MASSIE · R-KY', sy: 590 }),
+  '2c': S2({ p: 'bibi_bw', h: 760, b: -60, r: 20, scene: 'soldiers', spos: 'center', fade: 50, t: 'WIRED<br>INTO THE<br>PENTAGON', fs: 140, ty: 90, sub: 'HOUSE §219 · SENATE §1217', sy: 580 }),
+  '3a': S3({ bg: 'flags', top: 'A POLITICAL LENS BREAKDOWN', l1: 'H.R. 8800', m1: '§219 · §1217 · §618', r1: 'DEC 2026', t: '§219', fs: 300, p: 'bibi_bw', h: 600, x: 340, b: -60, l2: 'HOUSE ARMED SERVICES', r2: 'SENATE ARMED SERVICES' }),
+  '3b': S3({ bg: 'soldiers', top: 'A STORY OF TWO SECTIONS', l1: 'FY2027 NDAA', m1: '1,000+ PAGES', r1: 'WASHINGTON D.C.', t: 'DELETED', fs: 250, p: 'massie1', h: 430, x: 340, b: 0, l2: 'LEFT', r2: 'RIGHT' }),
+  '3c': S3({ bg: 'handshake', top: 'POLITICAL LENS PRESENTS', l1: 'THE PENTAGON', m1: 'A.I. · QUANTUM · CYBER', r1: 'ISRAEL', t: 'WIRED IN', fs: 240, p: 'trump_hs', h: 560, x: 470, b: -40, l2: 'CO-PRODUCTION', r2: 'INTEL SHARING' }),
+  '4a': S4({ bg: 'flags', pos: 'center', t: 'DROPPED', fs: 215, ty: 30, p: 'bibi_close', h: 620, b: -40 }),
+  '4b': S4({ bg: 'flags', pos: 'center', t: 'NO DEAL', fs: 250, p: 'massie2', h: 500, b: 0, tag: 'REP. THOMAS MASSIE' }),
+  '4c': S4({ bg: 'soldiers', pos: 'center', t: 'REVOLT', fs: 270, p: 'massie1', h: 520, b: 0, tag: 'REPUBLICANS TOO' }),
+  '5a': S5({ p: 'bibi_close', h: 680, b: -40, t: 'PARTNERSHIP', fs: 230, ty: 230, seed: 4, cx: 640, sub: 'BLOCKED' }),
+  '5b': S5({ p: 'massie2', h: 520, b: 0, t: 'BIPARTISAN', fs: 250, ty: 210, seed: 9, cx: 650 }),
+  '5c': S5({ p: 'massie1', h: 560, b: 0, t: 'REJECTED', fs: 270, ty: 200, seed: 13, cx: 640 }),
+  '6a': S6({ src: PH('bibi_close'), pos: '50% 32%', size: '150%', ghost: 'aid', t: 'TWO', it: 'sections', sub: 'THAT ALMOST REWIRED THE PENTAGON', sx: 330, line: 'A BILL ABOUT PARTNERSHIP. EVEN AFTER THE AID RUNS OUT.', cr: [['HOUSE', '§219'], ['SENATE', '§1217'], ['INTEL BILL', '§618']] }),
+  '6b': S6({ src: PH('massie3'), pos: '38% 30%', size: '200%', ghost: 'left', t: 'LEFT', it: 'meets', sub: 'RIGHT ON ONE BILL', sx: 470, line: 'PROGRESSIVES AND REPUBLICANS. SAME SIDE.', cr: [['SENATE LETTER', '12 SENATORS'], ['HOUSE LETTER', '47 MEMBERS'], ['OUTSIDE GROUPS', 'DOZENS']] }),
+  '6c': S6({ src: PH('flags'), pos: '50% 40%', size: '160%', blur: 4, ghost: 'again', t: 'NOT', it: 'over', sub: 'THE IDEAS COULD COME BACK', sx: 330, line: 'A NEW BILL. A NEW MOU. A NEW FIGHT.', cr: [['FUNDING DEADLINE', 'DEC 11'], ['MOU EXPIRES', '2028'], ['STILL FUNDED', '$100M']] }),
+  '7a': S7({ p: 'bibi_close', pos: '50% 35%', size: '100%', n1: 'BENJAMIN', n2: 'NETANYAHU', role: '"FROM AID TO PARTNERSHIP"', inset: 'bibi_bw', ih: 380, ib: -120 }),
+  '7b': S7({ p: 'massie1', pos: '40% 30%', size: 'cover', n1: 'THOMAS', n2: 'MASSIE', role: 'R-KENTUCKY · OPPOSED §219', inset: 'massie2', ih: 260, ib: -40 }),
+  '7c': S7({ p: 'handshake', pos: '85% 20%', size: 'cover', n1: 'DONALD', n2: 'TRUMP', role: 'THE NEXT AID DEAL: AFTER 2028', inset: 'trump_hs', ih: 300, ib: -60 }),
+  '8a': S8({ bg: 'flags', p: 'bibi_bw', h: 700, x: -20, b: -40, t: 'NETANYAHU', fs: 88, tx: 560, ty: 330, sub: 'THE PARTNERSHIP PLAN', ep: 1 }),
+  '8b': S8({ bg: 'soldiers', p: 'massie1', h: 560, x: -60, b: 0, t: 'MASSIE', fs: 130, tx: 640, ty: 320, sub: 'THE RIGHT PUSHES BACK', ep: 2 }),
+  '8c': S8({ bg: 'handshake', p: 'trump_hs', h: 640, x: 20, b: -60, t: 'TRUMP', fs: 140, tx: 640, ty: 310, sub: 'THE NEXT DEAL', ep: 3 }),
+  '9a': S9({ pl: 'bibi_bw', xl: 40, hl: 420, bl: 260, nl: 'BENJAMIN NETANYAHU', vl: 'FOR IT', lx: 70, ly: 470, pr: 'massie2', xr: 560, hr: 480, nr: 'THOMAS MASSIE', vr: 'AGAINST', ry: 70 }),
+  '9b': S9({ pl: 'bibi_hs', xl: 60, hl: 420, bl: 260, nl: 'MOU SIGNED', vl: '2016', lx: 90, ly: 470, pr: 'trump_hs', xr: 620, hr: 600, nr: 'MOU EXPIRES', vr: '2028', ry: 70 }),
+  '9c': S9({ pl: 'massie1', xl: -40, hl: 330, bl: 270, nl: 'HOUSE §219', vl: 'CUT', lx: 90, ly: 470, pr: 'bibi_close', xr: 640, hr: 560, br: -40, nr: 'SENATE §1217', vr: 'CUT', ry: 70 }),
+  '10a': S10({ src: PH('bibi_close'), pos: '50% 30%', size: '120%', seed: 3, t: 'SECTION 219', sub: 'The Deal Congress Dropped', ty: 560, snips: ['the initiative shall establish joint research', 'co-production of weapons systems', 'shall not be suspended, reduced, or otherwise', 'materially limited', 'Sec. 1217. United States–Israel Defense Technology', 'acquisition programs of the Department'], sx: [180, 640, 260, 720, 160, 690], sy: [120, 170, 250, 300, 360, 400], bx: [330, 760, 200, 600, 870], by: [210, 140, 330, 380, 260] }),
+  '10b': S10({ src: PH('handshake'), pos: 'center 25%', seed: 8, t: 'AID TO PARTNERSHIP', fs: 58, sub: 'The plan behind §219', ty: 560, snips: ['DEDICATED OFFICIAL · EXECUTIVE AGENT', 'artificial intelligence, autonomous systems', 'quantum, biotechnology, cyber', 'find Israeli technology to fold into', 'U.S.–Israel Defense Technology Cooperation Initiative', 'FY2027 NDAA'], sx: [150, 620, 300, 700, 180, 860], sy: [110, 160, 240, 290, 350, 410], bx: [420, 820, 230, 640, 980], by: [200, 130, 320, 370, 240] }),
+  '10c': S10({ src: PH('soldiers'), pos: 'center', seed: 12, t: 'THE FINAL BILL', fs: 70, sub: 'What survived. What didn\'t.', ty: 560, snips: ['negotiators poised to drop the provisions', 'counter-drone and tunnel-warfare cooperation', 'up to $100,000,000', 'government funding deadline: December 11', 'memorandum of understanding', 'after 2028'], sx: [170, 640, 300, 690, 150, 820], sy: [110, 160, 240, 290, 350, 410], bx: [400, 800, 240, 620, 960], by: [210, 140, 330, 380, 250] }),
+  '11a': S11({ img: 'bibi_close', ar: 684 / 550, W: 700, L: 290, T: -150, cx: 640, gpos: '-60px center', t: 'BLOCKED.', sub: 'CONGRESS SAID NO', tr: 50, ty: 300, fs: 92,
+    strips: [[60, 120, 300, 120, -6, -330], [40, 300, 290, 120, 4, -320], [70, 470, 290, 130, -3, -340]] }),
+  '11b': S11({ img: 'massie2', ar: 521 / 717, W: 1150, L: 80, T: -80, cx: 620, gpos: '-80px center', t: 'REBEL.', sub: 'THOMAS MASSIE VS §219', tr: 50, ty: 300, fs: 110,
+    strips: [[40, 110, 300, 120, -5, -300], [30, 290, 300, 120, 4, -300], [50, 460, 300, 130, -3, -310]] }),
+  '11c': S11({ img: 'handshake', ar: 1305 / 1920, W: 1700, L: -820, T: -60, cx: 700, ghost: 'bibi_bw', gpos: '-120px center', t: 'WHAT NOW?', sub: 'THE NEXT AID DEAL', tr: 40, ty: 470, fs: 84,
+    strips: [[40, 100, 320, 120, -5, -360], [30, 280, 320, 120, 4, -360], [50, 450, 320, 130, -3, -380]] }),
+};
+const n = new URLSearchParams(location.search).get('n') || '1a';
+document.getElementById('t').innerHTML = D[n];
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => setTimeout(() => window.READY = true, 300));
+</script></body></html>
