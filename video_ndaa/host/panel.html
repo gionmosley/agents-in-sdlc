@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/brand/wordmark.css">
+<style>
+@font-face{font-family:Mont;src:url(../assets/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Mono;src:url(../assets/fonts/IBMPlexMono-Medium.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Mont;color:#fff}
+.a{position:absolute}
+.bg{inset:0;background:radial-gradient(ellipse 55% 70% at 25% 50%,#2a1210 0%,#0d0807 55%,#050505 100%)}
+.noise{inset:0;opacity:.14;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>")}
+.lb{left:0;right:0;height:128px;background:#000}
+.kick{font-family:Mono;font-size:24px;letter-spacing:.22em;color:#FF7A45;text-transform:uppercase}
+.big{font-weight:800;font-size:76px;line-height:1.04;letter-spacing:-.015em;width:800px}
+.g{background:linear-gradient(90deg,#FF3A33,#FF8A4A);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.bar{width:90px;height:6px;background:linear-gradient(90deg,#FF3A33,#FF8A4A)}
+.chips{display:flex;gap:14px;flex-wrap:wrap;width:820px}
+.chips span{font-family:Mono;font-size:22px;letter-spacing:.12em;border:1.5px solid rgba(255,255,255,.35);padding:10px 16px}
+</style></head><body><div id="t"></div><script>
+const q=new URLSearchParams(location.search), mode=q.get('m'), id=q.get('n');
+const T={
+ a:{k:'The short version',b:'Congress almost wired Israel into <span class="g">the Pentagon.</span>'},
+ b:{k:'House §219',b:'A Pentagon post to fold in <span class="g">Israeli tech.</span>',c:['AI','Quantum','Autonomous systems','Biotech']},
+ c:{k:'The Senate provision',b:'Harder for presidents to scale back <span class="g">intel sharing.</span>'},
+ d:{k:'The Washington Post reports',b:'Both are expected to be <span class="g">cut.</span>'},
+ d2:{b2:'Keyword: <span class="g">expected.</span>'},
+};
+const d=T[id]||{};
+let h='';
+if(mode==='bg') h=`<div class="a bg"></div><div class="a noise"></div>
+ <div class="a" style="left:996px;top:128px;width:4px;height:824px;background:linear-gradient(180deg,#FF3A33,#FF8A4A)"></div>
+ <div class="a lb" style="top:0"></div><div class="a lb" style="bottom:0"></div>
+ <div class="a" style="left:54px;top:46px"><span class="lg" style="font-size:22px">POLITICAL<span class="l">LENS</span></span></div>`;
+else if(id==='d2') h=`<div class="a big" style="left:110px;top:690px;font-size:58px;font-weight:700">${d.b2}</div>`;
+else h=`<div class="a" style="left:110px;top:0;height:1080px;display:flex;flex-direction:column;justify-content:center;gap:34px">
+ <div class="bar"></div><div class="kick">${d.k}</div><div class="big">${d.b}</div>
+ ${d.c?`<div class="chips">${d.c.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div>`;
+document.getElementById('t').innerHTML=h;
+document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>

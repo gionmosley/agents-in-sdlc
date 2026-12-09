@@ -19,3 +19,7 @@ thumbs/*.jpg
 thumbs/user/
 thumbs/v2/
 thumbs/v3/
+host/*.mov
+host/*.mp4
+host/*.png
+host/*.jpg
