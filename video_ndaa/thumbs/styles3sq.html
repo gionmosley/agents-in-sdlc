@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/brand/wordmark.css">
+<style>
+@font-face{font-family:Mont;src:url(../assets/fonts/Montserrat.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1080px;overflow:hidden;background:#000}
+#t{position:relative;width:1080px;height:1080px;overflow:hidden;font-family:Mont;color:#fff;
+ background:radial-gradient(ellipse 60% 75% at 42% 38%,#3b3b3b 0%,#262626 45%,#121212 100%)}
+.a{position:absolute}
+.noise{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>")}
+.p img{position:absolute;left:0;top:0;width:100%;height:100%}
+.word{position:absolute;text-shadow:0 6px 40px rgba(0,0,0,.6);font-weight:500;letter-spacing:-.045em;line-height:.8;color:#e4e4e4;white-space:nowrap}
+.dot{display:inline-block;width:.15em;height:.15em;margin-left:.035em;background:linear-gradient(135deg,#FF3A33,#FF8A4A)}
+.kick{position:absolute;font-size:24px !important;text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9);font-weight:700;font-size:19px;letter-spacing:.32em;color:#d8d8d8;white-space:nowrap;text-transform:uppercase}
+.kick b{color:#FF6A3D}
+</style></head><body><div id="t"></div>
+<script>
+const CUT = k => `user/cut/${k}.png`;
+// img, ar=h/w, fx/fy = nose position as fraction, H = drawn height, nx = stage x of nose, top
+const D = {
+ a:{img:'bibi_bw',ar:1,fx:.49,H:900,nx:560,top:20,word:'denied',kick:'Congress just said <b>no</b> to Netanyahu'},
+ b:{img:'bibi_close',ar:684/550,fx:.43,H:1320,nx:440,top:-215,word:'blocked',kick:'The Pentagon plan Congress <b>killed</b>'},
+ c:{img:'massie1',ar:.75,fx:.47,H:820,nx:560,top:-40,word:'defiant',kick:'The Republican who <b>broke ranks</b>'},
+ d:{img:'massie2',ar:521/717,fx:.49,H:820,nx:560,top:-80,word:'rebel',kick:'Thomas Massie vs. <b>§219</b>'},
+ e:{img:'trump_hs',ar:1305/903,fx:.36,H:1250,nx:600,top:-60,word:'next',q:1,cl:90,kick:'When the aid deal <b>runs out</b>'},
+ f:{img:'massie3',ar:660/1174,fx:.40,H:740,nx:560,top:-10,word:'buried',kick:'What Congress quietly <b>cut</b> from the NDAA'},
+};
+const id = new URLSearchParams(location.search).get('n');
+const d = D[id];
+const W = d.H / d.ar, L = d.nx - d.fx * W, sp = d.fx * W; // split at nose, local px
+const img = CUT(d.img);
+const layer = (clip, filt) => `<div class="a p" style="left:${L}px;top:${d.top}px;width:${W}px;height:${d.H}px;clip-path:inset(${clip});${filt}"><img src="${img}"></div>`;
+const fs = 238;
+document.getElementById('t').innerHTML = `
+ <div class="a" style="left:800px;top:0;width:280px;height:1080px;background:linear-gradient(90deg,#0b0b0b,#151515);box-shadow:-30px 0 60px rgba(0,0,0,.55)"></div>
+ <div class="noise" style="opacity:.16;mix-blend-mode:screen"></div>
+ ${layer(`0 ${W - sp}px 0 ${d.cl||0}px`, 'filter:blur(6px) grayscale(.8) brightness(1.18) contrast(.78)')}
+ ${layer(`0 0 0 ${sp}px`, 'filter:grayscale(.35) contrast(1.12) brightness(.95)')}
+ <div class="a" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%),radial-gradient(ellipse 80% 90% at 45% 40%,transparent 55%,rgba(0,0,0,.55) 100%)"></div>
+ <div class="noise" style="opacity:.22;mix-blend-mode:overlay"></div>
+ <div class="a" style="left:0;right:0;top:44px;text-align:center"><span class="lg" style="font-size:22px">POLITICAL<span class="l">LENS</span></span></div>
+ <div id="w" class="word" style="font-size:${fs}px;bottom:60px">${d.word}${d.q ? '?' : '<span class="dot"></span>'}</div>
+ <div id="k" class="kick"></div>`;
+document.fonts.ready.then(() => {
+  const w = document.getElementById('w'), k = document.getElementById('k');
+  const x = Math.round(d.nx - w.offsetWidth * .48);
+  const lx = Math.max(40, Math.min(x, 1040 - w.offsetWidth));
+  w.style.left = lx + 'px';
+  k.innerHTML = d.kick; k.style.left = (lx + fs * .05) + 'px'; k.style.bottom = (60 + fs * .8 + 18) + 'px';
+  Promise.all([...document.images].map(i => i.decode())).then(() => window.READY = true);
+});
+</script></body></html>

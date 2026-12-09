@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/brand/wordmark.css">
+<style>
+@font-face{font-family:Mont;src:url(../assets/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Serif;src:url(../assets/fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Mono;src:url(../assets/fonts/IBMPlexMono-Medium.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;background:#050505;font-family:Mont;color:#fff}
+#t{position:relative;overflow:hidden}
+.a{position:absolute}
+.bg{inset:0;background:radial-gradient(ellipse 80% 60% at 30% 35%,#2b0f0c 0%,#0b0707 55%,#050505 100%)}
+.noise{inset:0;opacity:.16;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>")}
+.g{background:linear-gradient(90deg,#FF3A33,#FF8A4A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k{font-size:28px;font-weight:700;letter-spacing:.26em;color:#FF7A45}
+.n{font-weight:800;font-size:300px;line-height:.9;letter-spacing:-.03em}
+.h{font-weight:800;font-size:84px;line-height:1.05;letter-spacing:-.01em}
+.p{font-size:40px;line-height:1.4;color:#d6d6d6;font-weight:500}
+.q{font-family:Mono;font-size:38px;line-height:1.5;background:#efe7d6;color:#1a1a1a;padding:34px 38px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.q mark{background:#FF8A4A;color:#111;padding:0 4px}
+.pg{right:70px;bottom:60px;font-size:24px;font-weight:700;letter-spacing:.2em;color:#888}
+</style></head><body><div id="t"></div><script>
+const q=new URLSearchParams(location.search).get('n');
+const logo=(css,fs=24)=>`<div class="a" style="${css}"><span class="lg" style="font-size:${fs}px">POLITICAL<span class="l">LENS</span></span></div>`;
+const base=`<div class="a bg"></div><div class="a noise"></div>`;
+const S={
+ s2:`${base}${logo('left:70px;top:70px')}<div class="a" style="left:70px;right:70px;top:150px;bottom:120px;display:flex;flex-direction:column;justify-content:center"><div class="k">WHAT WAS IN THE BILL</div>
+   <div class="h" style="margin-top:30px">Two sections would have built a <span class="g">U.S.–Israel defense tech initiative</span> inside the Pentagon.</div>
+   <div class="p" style="margin-top:40px">House §219 and Senate §1217: joint research, tech sharing and co-production across AI, autonomous systems, quantum, biotech and cyber, plus a Pentagon official to fold Israeli tech into U.S. programs.</div></div><div class="a pg">2 / 5</div>`,
+ s3:`${base}${logo('left:70px;top:70px')}<div class="a" style="left:70px;right:70px;top:150px;bottom:120px;display:flex;flex-direction:column;justify-content:center"><div class="k">AND A THIRD: SENATE INTEL BILL §618</div>
+   <div class="q" style="margin-top:44px;transform:rotate(-1.2deg)">“…that sharing <mark>shall not be suspended, reduced,</mark> or otherwise <mark>materially limited.</mark>”</div>
+   <div class="p" style="margin-top:56px">Critics said it would tie a president’s hands on intelligence sharing with Israel.</div></div><div class="a pg">3 / 5</div>`,
+ s4:`${base}${logo('left:70px;top:70px')}<div class="a" style="left:70px;right:70px;top:150px;bottom:120px;display:flex;flex-direction:column;justify-content:center"><div class="k">WHO PUSHED BACK</div>
+   <div style="display:flex;gap:50px;margin-top:40px"><div><div class="n g">12</div><div class="p" style="color:#fff;font-weight:700">senators</div><div class="p" style="font-size:28px">letter led by Chris Van Hollen</div></div>
+   <div><div class="n g">47</div><div class="p" style="color:#fff;font-weight:700">House members</div><div class="p" style="font-size:28px">letter led by Ro Khanna</div></div></div>
+   <div class="h" style="margin-top:70px;font-size:60px">Sanders, Warren <span class="g">and Republican Thomas Massie</span> on the same side.</div></div><div class="a pg">4 / 5</div>`,
+ s5:`${base}${logo('left:70px;top:70px')}<div class="a" style="left:70px;right:70px;top:150px;bottom:120px;display:flex;flex-direction:column;justify-content:center"><div class="k">WHERE IT STANDS</div>
+   <div class="h" style="margin-top:30px">Reportedly <span class="g">expected</span> to be cut. Not final yet.</div>
+   <div class="p" style="margin-top:40px">Pieces can still move before the bill is signed, and the same ideas could come back in a future bill or the next aid deal after 2028.</div>
+   <div style="margin-top:70px;align-self:flex-start;border:3px solid #FF6A3D;padding:24px 34px;font-weight:800;font-size:34px">Full breakdown on YouTube · link in bio</div></div><div class="a pg">5 / 5</div>`,
+};
+const W=q==='cover'?1080:1080,H=q==='cover'?1920:1350;
+document.body.style.width=W+'px';document.body.style.height=H+'px';const t=document.getElementById('t');t.style.width=W+'px';t.style.height=H+'px';
+if(q==='cover'){t.innerHTML=`<div class="a" style="inset:0;background:url(../thumbs/ig/ig_revolt.jpg) center/cover;filter:blur(40px) brightness(.45);transform:scale(1.2)"></div><img class="a" src="../thumbs/ig/ig_revolt.jpg" style="left:0;top:285px;width:1080px;height:1350px;box-shadow:0 0 80px rgba(0,0,0,.6)">`;}
+else t.innerHTML=S[q];
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>window.READY=true);
+</script></body></html>

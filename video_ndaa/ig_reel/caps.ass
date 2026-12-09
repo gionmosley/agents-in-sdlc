@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Montserrat,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,2,8,80,80,1215,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.68,Cap,,0,0,0,,Congress almost wired Israel into the Pentagon.
+Dialogue: 0,0:00:03.62,0:00:04.66,Cap,,0,0,0,,Two short sections.
+Dialogue: 0,0:00:05.40,0:00:07.12,Cap,,0,0,0,,Buried inside a defense bill that runs
+Dialogue: 0,0:00:07.12,0:00:08.66,Cap,,0,0,0,,well over a thousand pages,
+Dialogue: 0,0:00:09.22,0:00:11.82,Cap,,0,0,0,,together they would have wired Israel directly
+Dialogue: 0,0:00:11.82,0:00:14.10,Cap,,0,0,0,,into the Pentagon's most advanced weapons
+Dialogue: 0,0:00:14.10,0:00:16.44,Cap,,0,0,0,,programs, artificial intelligence,
+Dialogue: 0,0:00:16.92,0:00:18.84,Cap,,0,0,0,,autonomous systems, quantum,
+Dialogue: 0,0:00:19.36,0:00:19.82,Cap,,0,0,0,,cyber.
+Dialogue: 0,0:00:20.70,0:00:23.08,Cap,,0,0,0,,And this week Congress looks ready to throw
+Dialogue: 0,0:00:23.08,0:00:23.56,Cap,,0,0,0,,them out.
+Dialogue: 0,0:00:24.23,0:00:26.33,Cap,,0,0,0,,And here's the thing, this did not break
+Dialogue: 0,0:00:26.33,0:00:27.89,Cap,,0,0,0,,neatly along party lines.
+Dialogue: 0,0:00:28.55,0:00:30.65,Cap,,0,0,0,,Bernie Sanders and Elizabeth Warren ended
+Dialogue: 0,0:00:30.65,0:00:32.83,Cap,,0,0,0,,up on the same side as Republican Thomas
+Dialogue: 0,0:00:32.83,0:00:33.31,Cap,,0,0,0,,Massie.
+Dialogue: 0,0:00:33.89,0:00:37.37,Cap,,0,0,0,,Even Steve Bannon called Section 219 absolutely
+Dialogue: 0,0:00:37.37,0:00:38.47,Cap,,0,0,0,,an abomination.
+Dialogue: 0,0:00:39.14,0:00:41.88,Cap,,0,0,0,,Josh Paul of the group A New Policy put
+Dialogue: 0,0:00:41.88,0:00:43.34,Cap,,0,0,0,,it bluntly, we won.
+Dialogue: 0,0:00:44.60,0:00:47.04,Cap,,0,0,0,,The Washington Post reports both are expected
+Dialogue: 0,0:00:47.04,0:00:47.70,Cap,,0,0,0,,to be cut.
+Dialogue: 0,0:00:48.94,0:00:50.88,Cap,,0,0,0,,Keyword, expected.
+Dialogue: 0,0:00:52.32,0:00:53.48,Cap,,0,0,0,,But it's not over yet.
+Dialogue: 0,0:00:54.00,0:00:56.44,Cap,,0,0,0,,Until the final bill passes and is signed,
+Dialogue: 0,0:00:56.92,0:00:59.12,Cap,,0,0,0,,pieces can still move, especially with
+Dialogue: 0,0:00:59.12,0:01:01.00,Cap,,0,0,0,,a government funding deadline on December
+Dialogue: 0,0:01:01.00,0:01:01.52,Cap,,0,0,0,,11.

@@ -33,3 +33,11 @@ upload_package/*.jpg
 host/*.sh.log
 upload_package/page/*.jpg
 thumbs/ig/
+ig_reel/*.mov
+ig_reel/*.mp4
+ig_reel/*.png
+ig_reel/*.jpg
+ig_reel/list.txt
+upload_package/ig_page/*.jpg
+upload_package/ig_page/*.mp4
+upload_package/*.jpg

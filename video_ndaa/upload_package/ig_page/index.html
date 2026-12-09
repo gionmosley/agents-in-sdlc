@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Political Lens Instagram Kit</title>
+<meta name="claude:search" content="An Instagram upload kit for a political analysis video about NDAA Section 219 and U.S.–Israel defense integration. It has a vertical Reel with captions, a Reel cover, a five-slide carousel, feed covers, captions, hashtags, alt text, a first comment and story frames, each with a Copy button. Dark broadcast-style page in red-orange brand colours, like a social media publishing checklist.">
+<link rel="artifact-thumbnail" href="carousel_s1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a social producer's posting sheet — quick to scan, every field ready to paste
+   IDEA: the Instagram composer, laid out post by post
+   PICTURE: the Reel playing in a phone frame beside its cover and the carousel strip
+   COLOUR and TYPE: Political Lens black, white, red→orange gradient; Montserrat + Inter
+   LAYOUT: phone preview band, then one section per post type, each field with its own Copy */
+:root{color-scheme:dark;--bg:#070707;--panel:#121212;--line:#262626;--ink:#f3f3f3;--mute:#a3a3a3;--g1:#FF3A33;--g2:#FF8A4A;--ok:#4ade80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.btn{font-family:Montserrat,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.38em;font-size:15px;white-space:nowrap}
+.brand b{margin-left:.4em;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.hero{padding:clamp(28px,4vw,56px) 0;background:radial-gradient(ellipse 70% 90% at 75% 30%,rgba(255,58,51,.16),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:800}
+.lead{color:var(--mute);margin:0 0 22px;max-width:52ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+.phone{width:min(300px,80vw);aspect-ratio:9/16;border-radius:34px;border:10px solid #1d1d1d;background:#000;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);justify-self:center}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,7,7,.92);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{color:#fff;background:var(--panel)}
+section{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800}
+h3{font-size:18px;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card+.card{margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.btn{flex:none;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(90deg,var(--g1),var(--g2));display:inline-grid;place-items:center;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid #3a3a3a;color:var(--ink)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn.done{background:var(--ok);color:#06210f}
+pre{margin:14px 0 0;white-space:pre-wrap;word-break:break-word;font:15px/1.6 Inter,system-ui,sans-serif;color:#e8e8e8}
+.count{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip figure{flex:0 0 min(240px,70vw);margin:0;scroll-snap-align:start}
+.strip img{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+.strip figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.strip a{color:var(--g2)}
+.cover{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start}
+.cover img{width:100%;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td:first-child{font-weight:600;white-space:nowrap}
+.warn{border-left:4px solid var(--g1);background:rgba(255,58,51,.08);padding:14px 16px;border-radius:0 10px 10px 0;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-size:14px;border:1px solid #333;border-radius:99px;padding:5px 12px;cursor:pointer}
+.chips span:hover{border-color:var(--g2)}
+footer{padding:32px 0 56px;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#fff;color:#000;font:700 14px Montserrat;padding:12px 18px;border-radius:10px;transition:.2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:1fr}}
+@media(max-width:600px){.row{flex-direction:column}.btn{width:100%}td:first-child{white-space:normal}.cover{grid-template-columns:1fr}.cover img{max-width:220px}}
+</style></head><body>
+
+<header><div class="wrap"><span class="brand">POLITICAL<b>LENS</b></span><span class="pill">Instagram kit · Reel 1:05 · Carousel 5 slides</span></div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Everything to post the Section 219 story on Instagram</h1>
+    <p class="lead">Post the Reel first, then the carousel one or two days later. Press Copy on any block and paste it straight into Instagram.</p>
+    <ul class="facts">
+      <li><b>Reel:</b> 1080×1920 · 1:05 · captions burned in</li>
+      <li><b>Carousel:</b> 5 slides · 1080×1350</li>
+      <li><b>Link in bio:</b> the YouTube video</li>
+    </ul>
+    <p style="margin-top:20px"><a class="btn" href="PoliticalLens_NDAA_Reel.mp4" target="_blank" rel="noopener">Open the Reel video</a></p>
+  </div>
+  <div class="phone"><video src="PoliticalLens_NDAA_Reel.mp4" poster="reel_cover_1080x1920.jpg" controls playsinline preload="metadata"></video></div>
+</div></div>
+
+<nav><div class="wrap">
+  <a href="#reel">Reel</a><a href="#carousel">Carousel</a><a href="#hashtags">Hashtags</a><a href="#comment">First comment</a><a href="#stories">Stories</a><a href="#covers">Extra covers</a><a href="#settings">Settings</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="reel">
+  <h2>Post 1 · The Reel</h2>
+  <p class="sub">Upload the Reel video, choose the cover, paste the caption and add the hashtags at the end. To save any image or the video, open it and long-press or right-click.</p>
+  <div class="card cover"><img src="reel_cover_1080x1920.jpg" alt="Reel cover: Thomas Massie under the word REVOLT with a Republicans Too tag">
+    <div><h3>Reel cover · 1080×1920</h3><p class="count" style="margin:0 0 12px">On the profile grid Instagram shows the middle 3:4 of the cover, so the full REVOLT design stays visible.</p><a class="btn ghost" href="reel_cover_1080x1920.jpg" target="_blank" rel="noopener">Open cover</a></div></div>
+  <div class="card"><div class="row"><span class="count" id="c-reel"></span><button class="btn" data-copy="reelCap">Copy Reel caption</button></div>
+<pre id="reelCap">Congress almost wired Israel directly into the Pentagon. 🇺🇸🇮🇱
+
+Two sections buried in a 1,000+ page defense bill would have tied Israel into America's most advanced weapons programs: AI, autonomous systems, quantum, cyber.
+
+Now they're reportedly expected to be cut. And the people who pushed back weren't who you'd expect: Bernie Sanders and Elizabeth Warren ended up on the same side as Republican Thomas Massie. 👀
+
+Keyword: expected. It's not final yet.
+
+Full breakdown on YouTube. Link in bio. 🔗
+
+Should U.S.–Israel defense ties move "from aid to partnership"? Tell me below 👇</pre></div>
+</section>
+
+<section id="carousel">
+  <h2>Post 2 · The carousel</h2>
+  <p class="sub">Five slides in this order. Carousels get saved and shared, so post this one or two days after the Reel to bring people back.</p>
+  <div class="strip" id="slides"></div>
+  <div class="card" style="margin-top:16px"><div class="row"><span class="count" id="c-car"></span><button class="btn" data-copy="carCap">Copy carousel caption</button></div>
+<pre id="carCap">The Pentagon plan Congress is dropping, in 5 slides. ➡️
+
+1️⃣ House §219 + Senate §1217 would have created a U.S.–Israel Defense Technology Cooperation Initiative inside the Pentagon.
+2️⃣ Senate intel bill §618: intel sharing with Israel "shall not be suspended, reduced, or otherwise materially limited."
+3️⃣ 12 senators and 47 House members wrote letters demanding the provisions be stripped.
+4️⃣ Left and right on the same side: Sanders, Warren and Massie.
+5️⃣ Reportedly expected to be cut, but not final until the bill is signed.
+
+Save this for when the final NDAA vote lands. 📌
+Full video on YouTube, link in bio.
+
+Sources: Van Hollen et al. letter (Nov 10, 2026) · Khanna et al. letter (Nov 24, 2026) · Washington Post reporting (Dec 8, 2026)</pre></div>
+  <div class="card"><div class="row"><span class="count">Alt text for each slide (Advanced settings → Accessibility)</span><button class="btn ghost" data-copy="altText">Copy alt text</button></div>
+<pre id="altText">Slide 1: Netanyahu's face behind shredded strips of bill text, titled Section 219, The Deal Congress Dropped.
+Slide 2: Text slide. Two sections would have built a U.S.–Israel defense tech initiative inside the Pentagon.
+Slide 3: A quote from Senate intel bill Section 618 saying intelligence sharing shall not be suspended, reduced, or otherwise materially limited.
+Slide 4: Large numbers: 12 senators and 47 House members pushed back. Sanders, Warren and Thomas Massie on the same side.
+Slide 5: Reportedly expected to be cut, not final yet. Full breakdown on YouTube, link in bio.</pre></div>
+</section>
+
+<section id="hashtags">
+  <h2>Hashtags</h2>
+  <p class="sub">Use 3 to 5 specific tags. Instagram now favours a few relevant tags over long lists. Put them at the end of the caption.</p>
+  <div class="card"><div class="row"><span class="count">Recommended set</span><button class="btn" data-copy="tagsMain">Copy hashtags</button></div>
+  <pre id="tagsMain">#NDAA #Israel #Congress #Pentagon #PoliticalNews</pre>
+  <p class="count" style="margin:16px 0 4px">Swap-ins, tap to copy one:</p><div class="chips" id="chips"></div></div>
+</section>
+
+<section id="comment">
+  <h2>First comment</h2>
+  <p class="sub">Post it from your account right after publishing, then pin it. Reply to every comment in the first hour.</p>
+  <div class="card"><div class="row"><span class="count">Sets the record straight and starts a vote</span><button class="btn" data-copy="firstC">Copy comment</button></div>
+<pre id="firstC">📌 Quick note: these provisions are EXPECTED to be cut based on reporting this week. The bill isn't signed yet, and existing U.S.–Israel programs (up to $100M for counter-drone and tunnel cooperation) reportedly stay in.
+
+Your take 👇
+🅰️ Congress made the right call
+🅱️ Wrong call
+🔁 It'll be back in another bill</pre></div>
+</section>
+
+<section id="stories">
+  <h2>Stories</h2>
+  <p class="sub">Two frames on the day the Reel goes live. Use the Reel cover or the "LEFT meets RIGHT" cover as the background.</p>
+  <div class="two">
+    <div class="card"><div class="row"><h3>Frame 1 · Share the Reel</h3><button class="btn ghost" data-copy="st1">Copy text</button></div>
+<pre id="st1">Congress almost wired Israel into the Pentagon. 👀
+New breakdown ⬇️ (tap the post)</pre><p class="count" style="margin-top:10px">Add: share the Reel to your story, and add a Link sticker to the YouTube video labelled “Full video”.</p></div>
+    <div class="card"><div class="row"><h3>Frame 2 · Poll</h3><button class="btn ghost" data-copy="st2">Copy poll</button></div>
+<pre id="st2">Should U.S.–Israel defense ties move from aid to full partnership?
+YES ✅
+NO ❌</pre><p class="count" style="margin-top:10px">Add: a Poll sticker with these two options. Share the results the next day to bring people back to the post.</p></div>
+  </div>
+</section>
+
+<section id="covers">
+  <h2>Extra 4:5 covers</h2>
+  <p class="sub">Use them as stand-alone feed posts, story backgrounds, or to replace carousel slide 1.</p>
+  <div class="strip" id="extra"></div>
+</section>
+
+<section id="settings">
+  <h2>Settings before you share</h2>
+  <div class="card scroll"><table><thead><tr><th>Setting</th><th>Choose</th></tr></thead><tbody id="setRows"></tbody></table></div>
+  <div class="warn"><b>Turn on the “AI info” label for the Reel.</b> The narration is a cloned voice and the on-camera host is AI-generated. Instagram asks creators to label realistic AI-made content.</div>
+</section>
+
+</main>
+<footer><div class="wrap">Instagram kit for the NDAA §219 / §1217 / §618 video · <a href="https://www.youtube.com/@POLITICALLENSBM" style="color:var(--g2)">youtube.com/@POLITICALLENSBM</a> goes in your bio link</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const slides=[['carousel_s1.jpg','1 · Section 219 cover','Netanyahu behind shredded bill text, titled Section 219'],['carousel_s2.jpg','2 · What was in the bill','Text slide about the U.S.–Israel defense tech initiative'],['carousel_s3.jpg','3 · Section 618 quote','Quote from Senate intel bill Section 618'],['carousel_s4.jpg','4 · Who pushed back','12 senators and 47 House members'],['carousel_s5.jpg','5 · Where it stands','Expected to be cut, not final, link in bio']];
+const extra=[['ig_revolt.jpg','REVOLT · Republicans too','Thomas Massie under the word REVOLT'],['ig_leftright.jpg','LEFT meets RIGHT','Massie close-up with LEFT meets RIGHT on one bill']];
+const settings=[['Share to Facebook','On, if your page covers politics'],['Audio','Keep the original audio; don\'t add a music track over the narration'],['Tag people','Skip: don\'t tag lawmakers'],['Topics','Politics · News'],['Location','Washington, D.C. (optional)'],['Comments','On · Hidden words filter on (Settings → Privacy → Hidden words)'],['AI info label','On, for the Reel'],['Best time','Weekdays 11 AM–1 PM or 7–9 PM ET. Check Insights → Most active times for your audience'],['Link in bio','The YouTube video link']];
+const swaps=['#USPolitics','#ForeignPolicy','#DefenseBill','#BernieSanders','#ThomasMassie','#Section219','#PoliticsExplained','#News'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const fig=([f,n,a])=>`<figure><img src="${f}" alt="${esc(a)}" loading="lazy"><figcaption>${esc(n)} · <a href="${f}" target="_blank" rel="noopener">open</a></figcaption></figure>`;
+$('slides').innerHTML=slides.map(fig).join('');$('extra').innerHTML=extra.map(fig).join('');
+$('setRows').innerHTML=settings.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+$('chips').innerHTML=swaps.map(t=>`<span tabindex="0" role="button" data-tag="${esc(t)}">${esc(t)}</span>`).join('');
+$('c-reel').textContent=`${$('reelCap').textContent.length} of 2,200 characters`;
+$('c-car').textContent=`${$('carCap').textContent.length} of 2,200 characters`;
+const toast=$('toast');let tt;
+function flash(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)}
+async function copy(text,btn,label){
+  try{await navigator.clipboard.writeText(text)}catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();if(!ok){flash('Copy blocked here: select the text and copy it by hand');return}}
+  flash((label||'Text')+' copied');
+  if(btn){const o=btn.textContent;btn.textContent='Copied ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},1500)}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]');if(b){copy($(b.dataset.copy).textContent,b,b.textContent.replace('Copy ','').replace(/^./,c=>c.toUpperCase()));return}
+  const g=e.target.closest('[data-tag]');if(g)copy(g.dataset.tag,null,'Hashtag');
+});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-tag]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();copy(g.dataset.tag,null,'Hashtag')}});
+}
+</script>
+</body></html>
