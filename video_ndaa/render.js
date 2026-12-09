@@ -8,7 +8,7 @@ const FPS = 30;
 (async () => {
   const mode = process.argv[2];
   const browser = await chromium.launch({ args: ['--disable-web-security', '--allow-file-access-from-files', '--disable-gpu-vsync'] });
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: +(process.env.SCALE || 1) });
   page.on('console', m => { if (m.type() === 'error') console.error('PAGE:', m.text()); });
   page.on('pageerror', e => console.error('PAGEERR:', e.message));
   await page.goto('file://' + path.resolve(__dirname, 'stage/index.html'));
@@ -23,7 +23,7 @@ const FPS = 30;
   } else {
     const start = +process.argv[3], end = +process.argv[4], out = process.argv[5];
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-      '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FPS), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+      '-c:v', 'libx264', '-preset', process.env.SCALE > 1 ? 'fast' : 'medium', '-crf', process.env.SCALE > 1 ? '16' : '17', '-threads', '2', '-pix_fmt', 'yuv420p', '-r', String(FPS), out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const f0 = Math.round(start * FPS), f1 = Math.round(end * FPS);
     const t0 = Date.now();
     for (let f = f0; f < f1; f++) {

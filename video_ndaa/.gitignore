@@ -28,3 +28,6 @@ host/list.txt
 host/*.wav
 host/*.ts
 host/sep/
+out4k/
+upload_package/*.jpg
+host/*.sh.log
