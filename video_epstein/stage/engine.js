@@ -193,6 +193,8 @@ function render(tNew) {
   // footage push-in (current footage) and the frozen previous frame for dissolves
   const ft = footTf(A, t);
   const fw = $('fwrap'); fw.style.transform = ft.tf; fw.style.transformOrigin = ft.or;
+  const fgw = $('fgw'); fgw.style.display = (A.host && !dis && FGON) ? 'block' : 'none';
+  $('fgwrap').style.transform = ft.tf; $('fgwrap').style.transformOrigin = ft.or;
   const fp = $('footp');
   if (dis && s.foot) { const pt = footTf(prev, s.at); fp.style.transform = pt.tf; fp.style.transformOrigin = pt.or; fp.style.opacity = (1 - E.inOut(p)).toFixed(3); }
   else fp.style.opacity = 0;
@@ -257,7 +259,21 @@ async function setFoot(tNew) {
   if (im._src !== a) { im._src = a; im.src = a; w.push(im.decode().catch(() => console.error('FOOT FAIL ' + f))); }
   if (fp >= 0) { const b = fsrc(fp); if (ip._src !== b) { ip._src = b; ip.src = b; w.push(ip.decode().catch(() => console.error('FOOT FAIL ' + fp))); } }
   await Promise.all(w);
+  // foreground: the host cut out by his matte, drawn above the graphics so text sits behind him
+  const owner = inTrans && !DISSOLVE(kind) && p < .5 ? SHOTS[SHOTS.indexOf(s) - 1] : s;
+  FGON = false;
+  if (owner && owner.host && !(inTrans && DISSOLVE(kind))) {
+    const ms = '../footage/mattes/m_' + String(f).padStart(5, '0') + '.png';
+    const mk = new Image(); mk.src = ms;
+    try { await mk.decode(); } catch (e) { console.error('MATTE FAIL ' + f); return; }
+    const c = $('fg'), x = c.getContext('2d');
+    x.globalCompositeOperation = 'copy'; x.drawImage(mk, 0, 0, 3840, 2160);
+    x.globalCompositeOperation = 'source-in'; x.drawImage(im, 0, 0, 3840, 2160);
+    x.globalCompositeOperation = 'source-over';
+    FGON = true;
+  }
 }
+let FGON = false;
 async function boot() {
   SHOTS = window.SHOTLIST;
   SHOTS.sort((a, b) => a.at - b.at);

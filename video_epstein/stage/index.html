@@ -18,6 +18,9 @@ html,body{width:1920px;height:1080px;background:#000;overflow:hidden}
 .fovl{position:absolute;inset:0;display:none}
 #scrim{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,5,5,.05) 30%,rgba(5,5,5,.55) 100%)}
 #shots{position:absolute;inset:0}
+#fgw{position:absolute;inset:0;overflow:hidden;display:none;z-index:5}
+#fgwrap{position:absolute;inset:0;transform-origin:50% 50%}
+#fg{position:absolute;left:0;top:0;width:1920px;height:1080px}
 .shot{position:absolute;inset:0;display:none;overflow:hidden;perspective:1400px;perspective-origin:50% 50%}
 .world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .L{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform,filter,opacity;text-shadow:0 6px 30px rgba(0,0,0,.55)}
@@ -90,6 +93,7 @@ svg{position:absolute;overflow:visible}
 <div id="stage">
   <div id="bg"><div id="fwrap"><img id="foot"><div id="fov"></div></div><img id="footp"><div id="scrim"></div></div>
   <div id="shots"></div>
+  <div id="fgw"><div id="fgwrap"><canvas id="fg" width="3840" height="2160"></canvas></div></div>
 </div>
 <div id="fx"><canvas id="grain" width="960" height="540"></canvas><div id="leak"></div><div id="vig"></div><div id="bars"></div><div id="flash"></div></div>
 <div id="bug"><span class="lg" style="font-size:22px">POLITICAL<span class="l">LENS</span></span></div>
