@@ -114,7 +114,7 @@
   ],
   [
    31.8,
-   "host/4k/h1_4k.mp4",
+   "host/angles/h1_b4k.mp4",
    0,
    {
     "hseg": "h1"
@@ -561,7 +561,7 @@
   ],
   [
    194.15,
-   "host/4k/h3_4k.mp4",
+   "host/angles/h3_b4k.mp4",
    0,
    {
     "hseg": "h3"
@@ -713,16 +713,10 @@
   ],
   [
    251.45,
-   "host/4k/h4_4k.mp4",
+   "host/angles/h4_b4k.mp4",
    0,
    {
-    "hseg": "h4",
-    "crop": [
-     0.3,
-     0,
-     0.56,
-     0.56
-    ]
+    "hseg": "h4"
    }
   ],
   [

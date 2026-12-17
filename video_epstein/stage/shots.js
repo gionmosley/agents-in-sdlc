@@ -163,7 +163,7 @@ window.SHOTLIST = [
   hostCut('h1', 28.62, 'C', 'L', [
     ['THIS CONGRESS AGREES ON', 29.05], ['ALMOST', 30.33, 'big', { fs: 130 }], ['nothing.', 30.71, 'ser', { fs: 120 }],
   ]),
-  hostCut('h1', 31.8, 'A', 'R', [
+  hostCut('h1', 31.8, 'B', 'L', [
     ['ON THIS, IT WAS', 32.2], ['CLOSE TO', 33.43, 'big', { fs: 120 }], ['<span class="y">UNANIMOUS</span>', 33.89, 'big', { fs: 110, k: 'pop' }],
   ]),
   hostCut('h1', 35.1, 'C', 'R', [
@@ -436,7 +436,7 @@ window.SHOTLIST = [
   hostCut('h3', 191.3, 'C', 'R', [
     ['BUT', 191.54], ['SURVIVOR ADVOCATES', 192.0, 'big', { fs: 84 }], ['<span class="y">BACKED THIS BILL</span>', 192.96, 'big', { fs: 84 }],
   ]),
-  hostCut('h3', 194.15, 'A', 'R', [
+  hostCut('h3', 194.15, 'B', 'L', [
     ['SUPPORTERS SAY IT KEPT', 194.4], ['PROTECTIONS', 196.04, 'big', { fs: 104 }], ["FOR VICTIMS' NAMES", 196.48, 'big', { fs: 78, c: 'y' }],
   ]),
   hostCut('h3', 198.4, 'C', 'L', [
@@ -532,8 +532,8 @@ window.SHOTLIST = [
   hostCut('h4', 247.83, 'A', 'L', [
     ['<span data-count="419" data-at="248.25" data-dur=".6">0</span> VOTES', 248.23, 'big', { fs: 150 }], ['SAID', 249.35], ['<span class="y">RELEASE THE FILES</span>', 250.01, 'big', { fs: 88 }],
   ], { tin: 'flash' }),
-  hostCut('h4', 251.45, 'C', 'R', [
-    ['ONE SIGNATURE', 251.69, 'big', { fs: 100 }], ['SAID', 252.33], ['<span class="r">NO.</span>', 253.0, 'big', { fs: 260, k: 'slam' }],
+  hostCut('h4', 251.45, 'B', 'L', [
+    ['ONE SIGNATURE', 251.69, 'big', { fs: 100 }], ['SAID', 252.33], ['<span class="r">NO.</span>', 253.0, 'big', { fs: 260, k: 'slam', dy: 70 }],
   ]),
   hostCut('h4', 254.2, 'A', 'L', [
     ['WHATEVER HAPPENS NEXT,', 254.47], ['THE FIGHT', 256.11, 'big', { fs: 140 }], ['OVER THOSE PAGES', 256.49, 'big', { fs: 88 }], ['is far from over.', 257.29, 'ser', { fs: 100 }],
