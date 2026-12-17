@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/brand/wordmark.css">
+<style>
+@font-face{font-family:Mont;src:url(../assets/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../assets/fonts/Anton-Regular.ttf)}
+@font-face{font-family:Bebas;src:url(../assets/fonts/BebasNeue-Regular.ttf)}
+@font-face{font-family:Serif;src:url(../assets/fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Mono;src:url(../assets/fonts/IBMPlexMono-Medium.ttf)}
+@font-face{font-family:Oswald;src:url("../assets/fonts/Oswald%255Bwght%255D.ttf");font-weight:200 700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;background:#000}
+#t{position:relative;overflow:hidden;background:#0a0a0a;font-family:Mont;color:#fff}
+.a{position:absolute}
+.cov{position:absolute;inset:0;background-size:cover;background-position:center}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.half{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(0,0,0,.5) 1.1px,transparent 1.7px);background-size:5px 5px;mix-blend-mode:multiply}
+.nw{white-space:nowrap}
+.cond{font-family:Anton;text-transform:uppercase;line-height:.9}
+.beb{font-family:Bebas;letter-spacing:.04em;line-height:.9}
+.osw{font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:.9}
+.ser{font-family:Serif;font-style:italic}
+.mono{font-family:Mono}
+.grad{background:linear-gradient(90deg,#F93F3D,#F2804A)}
+.gtxt{background:linear-gradient(90deg,#F93F3D,#F2804A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cut{position:absolute;bottom:0}
+.dx{position:absolute;bottom:0;display:inline-block}
+.dx img{display:block;height:100%}
+.dx .in{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;background-size:cover;background-position:center}
+</style></head><body><div id="t"></div>
+<script>
+const Q = new URLSearchParams(location.search), V = Q.get('v') === '1', W = V ? 1080 : 1280, H = V ? 1920 : 720;
+document.body.style.cssText = `width:${W}px;height:${H}px`; Object.assign(document.getElementById('t').style, { width: W + 'px', height: H + 'px' });
+const NEW = ['trump_portrait', 'trump_speak', 'epstein_dinner', 'epstein_profile', 'massie_portrait', 'host_18.6', 'host_3', 'host_25.5', 'host_11.2'];
+const CUT = k => NEW.includes(k) ? `user2/cut/${k}.png` : `user/cut/${k}.png`, PH = k => NEW.includes(k) ? `user2/${k}.jpg` : `user/${k}.jpg`;
+const logo = (css, fs = 18, dark) => `<div class="a" style="${css}"><span class="lg" style="font-size:${fs}px${dark ? ';color:#111' : ''}">POLITICAL<span class="l">LENS</span></span></div>`;
+const grain = (o = .22) => `<div class="grain" style="opacity:${o}"></div>`;
+function rng(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+// face metrics of each cut-out: image size, face centre x, eye line y, hair-to-chin height (fractions)
+const F = { 'host_11.2': [1080, 1891, .48, .23, .43], trump_portrait: [719, 848, .45, .49, .66], trump_speak: [789, 603, .54, .26, .48], epstein_dinner: [620, 755, .45, .27, .48], epstein_profile: [1024, 756, .50, .43, .78], massie_portrait: [705, 982, .45, .30, .51], 'host_18.6': [1080, 1920, .50, .37, .78], 'host_25.5': [1080, 1920, .50, .37, .60], 'host_3': [1080, 1899, .48, .32, .53], trump_oval: [966, 1007, .40, .26, .46], epstein: [1207, 1080, .52, .40, .77], trump_walk: [683, 1000, .20, .12, .26], massie_pod: [697, 1074, .55, .10, .18], johnson: [990, 995, .70, .22, .40] };
+// place a cut-out so its face is fh px tall, centred at x, with the eye line at y
+function face(p, fh, x, y, css = '', f = '') { const [w, h, fx, ey, ff] = F[p], ih = fh / ff, iw = ih * w / h;
+  return `<img class="a" src="${CUT(p)}" style="width:${iw}px;height:${ih}px;left:${x - fx * iw}px;top:${y - ey * ih}px;filter:${f};${css}">`; }
+const box = (x, y, w, h, css = '', inner = '') => `<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}">${inner}</div>`;
+// crop of a cut-out region (fractions) into a box
+const crop = (p, x0, y0, x1, y1, w, h, f = 'grayscale(1) contrast(1.4)') => { const [iw, ih] = F[p], sw = w / ((x1 - x0) * iw), sh = h / ((y1 - y0) * ih), s = Math.max(sw, sh);
+  return `<div class="cov" style="background:#bdbab3;overflow:hidden"><img src="${CUT(p)}" style="position:absolute;width:${iw * s}px;height:${ih * s}px;left:${-x0 * iw * s}px;top:${-y0 * ih * s}px;filter:${f}"></div>`; };
+
+
+const TW = "'Courier 10 Pitch','Courier New','Liberation Mono',monospace";
+const SNIP = ['Passed the House 419–4 on December 1.', 'Senate: passed by unanimous consent, December 2.', 'barred from invoking deliberative process or attorney–client privilege',
+  'a written justification for every single redaction', 'survivors, members of Congress and state prosecutors could sue', 'vetoed with less than 20 minutes left before it became law',
+  'about 3 million pages reportedly still withheld', 'override vote scheduled after one hour of debate', 'records hidden, destroyed or falsified', 'EPSTEIN FILES TRANSPARENCY ACT II'];
+// glitch documentary key art (House of Secrets style)
+function glitch(o) {
+  const r = rng(o.seed), L = {};
+  const [iw0, ih0, fx0] = F[o.p], IH = o.area / o.cb, IW = IH * iw0 / ih0;
+  const img = (f, css = '') => `<img class="a" src="${CUT(o.p)}" style="width:${IW}px;height:${IH}px;left:${(o.cx || 640) - fx0 * IW}px;top:${o.top || 6}px;filter:${f};${css}">`;
+  Object.assign(L, { fh: o.area, y: o.area * .5 });
+  const base = 'grayscale(1) contrast(1.3) brightness(.92)';
+  // horizontal slices of the face, pushed sideways
+  let bands = '', y = L.y - L.fh * .55; const yEnd = L.y + L.fh * .6;
+  while (y < yEnd) { const h = 6 + r() * (V ? 40 : 30), dx = (r() - .5) * (r() < .3 ? 140 : 40), b = .85 + r() * .5;
+    if (r() < .42) bands += `<div class="cov" style="clip-path:polygon(0 ${y}px,${W}px ${y}px,${W}px ${y + h}px,0 ${y + h}px);transform:translateX(${dx}px)">${img(`grayscale(1) contrast(1.35) brightness(${b})`)}</div>`;
+    y += h + r() * 26; }
+  // typewriter snippets threaded through the face
+  let txt = ''; const n = 2;
+  for (let i = 0; i < n; i++) { const t = SNIP[(o.seed + i * 3) % SNIP.length], ty = L.y - L.fh * .42 + i * L.fh * .9 / n + r() * 16, tx = (V ? 60 : 180) + r() * (V ? 300 : 420), hi = i % 3 === 1;
+    txt += `<div class="a nw" style="left:${tx}px;top:${ty}px;font:${V ? 26 : 19}px/1.2 ${TW};color:${hi ? '#111' : 'rgba(235,235,235,.85)'};background:${hi ? 'rgba(225,225,225,.88)' : 'rgba(0,0,0,.35)'};padding:3px 10px;box-shadow:${hi ? '0 0 0 2px rgba(255,255,255,.2)' : 'none'}">${t}</div>`; }
+  // dark bars
+  let bars = ''; for (let i = 0; i < 10; i++) bars += `<div class="a" style="left:${r() * W * .8}px;top:${L.y - L.fh * .5 + r() * L.fh}px;width:${40 + r() * 260}px;height:${3 + r() * 12}px;background:rgba(0,0,0,.85)"></div>`;
+  const title = (fs, ls) => o.t.map(line => `<div class="nw tl" style="display:inline-block;font:800 ${fs}px/1.12 Mont;letter-spacing:${ls}em">${line.replace(/\{(.+?)\}/g, `<span style="font-family:Serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:1.12em;text-transform:none">$1</span>`)}</div>`).join('');
+  const T = { kt: 492, tt: 532, fs: 80, ls: .22, sf: 34, kf: 22 };
+  const tblock = (cls, style) => `<div class="a ${cls}" style="left:0;right:0;text-align:center;top:${T.tt}px;color:#f2f2f2;${style}">${title(T.fs, T.ls)}</div>`;
+  const nl = V ? o.t.length : 1, sy = T.tt + nl * T.fs * 1.12 + (V ? 22 : 8);
+  return `<div class="cov" style="background:#0b0c0d"></div><div class="a" style="left:-40px;right:-40px;top:-40px;height:600px;background:url(${PH(o.p)}) center ${o.bgy || '25%'}/cover;filter:grayscale(1) blur(16px) brightness(.5) contrast(1.1)"></div>` + img(base) + bands + bars + txt +
+    `<div class="cov" style="background:radial-gradient(ellipse 60% 75% at 50% 34%,transparent 55%,rgba(5,6,7,.75) 100%)"></div>` +
+    `<div class="cov" style="background:linear-gradient(180deg,transparent 56%,rgba(5,6,7,.95) 70%)"></div>` +
+    `<div class="a nw" style="left:0;right:0;text-align:center;top:${T.kt}px;font:700 ${T.kf}px Mont;letter-spacing:.06em;color:#eee">A POLITICAL <span style="background:linear-gradient(90deg,#F93F3D,#F2804A);-webkit-background-clip:text;-webkit-text-fill-color:transparent">LENS</span> INVESTIGATION</div>` +
+    tblock('', '') +
+    `<div class="a" style="left:0;right:0;top:${T.tt + T.fs * .42}px;height:${T.fs * .16}px;overflow:hidden;opacity:.9">${tblock('', 'top:' + (-T.fs * .42) + 'px;transform:translateX(' + (V ? 14 : 10) + 'px);color:#fff')}</div>` +
+    `<div class="a nw" style="left:0;right:0;text-align:center;top:${sy}px;font:${T.sf}px ${TW};color:#ddd">${o.sub}</div>` + grain(.3);
+}
+const DES = {
+  1: () => glitch({ p: 'trump_portrait', seed: 23, area: 480, cb: .60, cx: 640, t: ['{one} SIGNATURE'], sub: '419 votes. One veto.' }),
+  2: () => glitch({ p: 'epstein_profile', seed: 29, area: 520, cb: .88, cx: 640, t: ['{the} WITHHELD PAGES'], sub: 'What the Justice Department kept back' }),
+  3: () => glitch({ p: 'host_3', seed: 31, area: 480, cb: .40, cx: 640, t: ['{the} LAST 20 MINUTES'], sub: 'How the veto beat the clock' }),
+  4: () => glitch({ p: 'epstein_dinner', seed: 37, area: 480, cb: .52, cx: 700, t: ['SEALED {for} NOW'], sub: 'The override vote decides what\'s next' }),
+  5: () => glitch({ p: 'massie_portrait', seed: 41, area: 480, cb: .55, cx: 640, t: ['{the} SEQUEL BILL'], sub: 'Act II: written to close the gaps' }),
+  6: () => glitch({ p: 'host_11.2', seed: 43, area: 480, cb: .37, cx: 640, t: ['WHAT {the} VETO STOPPED'], sub: 'Privilege, redactions and the courts' }),
+};
+document.getElementById('t').innerHTML = DES[Q.get('n') || 1]();
+document.fonts.ready.then(() => document.querySelectorAll('#t .tl').forEach(e => { let f = parseFloat(e.style.fontSize); while (e.offsetWidth > 1210 && f > 30) { f -= 2; e.style.fontSize = f + 'px'; } }));
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => setTimeout(() => window.READY = true, 300));
+</script></body></html>
