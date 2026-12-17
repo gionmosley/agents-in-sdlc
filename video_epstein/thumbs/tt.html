@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/brand/wordmark.css">
+<style>
+@font-face{font-family:Mont;src:url(../assets/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../assets/fonts/Anton-Regular.ttf)}
+@font-face{font-family:Bebas;src:url(../assets/fonts/BebasNeue-Regular.ttf)}
+@font-face{font-family:Serif;src:url(../assets/fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Mono;src:url(../assets/fonts/IBMPlexMono-Medium.ttf)}
+@font-face{font-family:Oswald;src:url("../assets/fonts/Oswald%255Bwght%255D.ttf");font-weight:200 700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0a0a0a;font-family:Mont;color:#fff}
+.a{position:absolute}
+.cov{position:absolute;inset:0;background-size:cover;background-position:center}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.half{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(0,0,0,.5) 1.1px,transparent 1.7px);background-size:5px 5px;mix-blend-mode:multiply}
+.nw{white-space:nowrap}
+.cond{font-family:Anton;text-transform:uppercase;line-height:.9}
+.beb{font-family:Bebas;letter-spacing:.04em;line-height:.9}
+.osw{font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:.9}
+.ser{font-family:Serif;font-style:italic}
+.mono{font-family:Mono}
+.grad{background:linear-gradient(90deg,#F93F3D,#F2804A)}
+.gtxt{background:linear-gradient(90deg,#F93F3D,#F2804A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cut{position:absolute;bottom:0}
+.dx{position:absolute;bottom:0;display:inline-block}
+.dx img{display:block;height:100%}
+.dx .in{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;background-size:cover;background-position:center}
+</style></head><body><div id="t"></div>
+<script>
+const BG = k => `user/${k}.jpg`, CUT = k => `user/cut/${k}.png`;
+const logo = (css, fs = 30) => `<div class="a" style="${css}"><span class="lg" style="font-size:${fs}px">POLITICAL<span class="l">LENS</span></span></div>`;
+const grain = (o = .22) => `<div class="grain" style="opacity:${o}"></div>`;
+const cov = (src, f = '', pos = 'center', extra = '') => `<div class="cov" style="background-image:url(${src});filter:${f};background-position:${pos};${extra}"></div>`;
+function rng(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+const W = 1080, H = 1920;
+const tag = (t, css, fs = 44) => `<div class="a grad nw" style="${css};font-size:${fs}px;font-weight:900;padding:12px 26px 10px;box-shadow:0 14px 40px rgba(0,0,0,.5)">${t}</div>`;
+const fig = (p, h, css, f = '') => `<img class="cut" src="${CUT(p)}" style="height:${h}px;${css};filter:${f}">`;
+const shade = (a = .9) => `<div class="cov" style="background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.2) 55%,rgba(0,0,0,${a}) 80%)"></div>`;
+const center = 'left:50%;transform:translateX(-50%)';
+
+// A: cinematic photo + giant word + redaction strips (S11 family)
+function A(o) {
+  const strips = (o.strips || []).map(([x, y, w, h, r]) => `<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:#050505;box-shadow:0 6px 20px rgba(0,0,0,.6)"></div>`).join('');
+  return cov(BG(o.bg), 'grayscale(.35) contrast(1.15) brightness(.85)', o.pos, `background-size:auto 100%`) +
+    `<div class="cov" style="background:linear-gradient(180deg,rgba(249,63,61,.0),rgba(249,63,61,.25));mix-blend-mode:multiply"></div>` + strips + shade(.95) +
+    `<div class="a osw nw" style="left:0;right:0;text-align:center;top:${o.ty}px;font-size:${o.fs}px;letter-spacing:-.01em;text-shadow:0 10px 50px rgba(0,0,0,.7)">${o.t}<span style="color:#F93F3D">.</span></div>` +
+    tag(o.sub, `left:50%;transform:translateX(-50%);top:${o.ty + o.fs * .98}px`) + grain(.2) + logo('left:0;right:0;text-align:center;top:110px');
+}
+// B: big word / number behind a cut-out (S4 family)
+function B(o) {
+  return cov(BG(o.bg), 'grayscale(1) contrast(1.1) brightness(.45) blur(3px)', o.pos, 'background-size:auto 100%') +
+    `<div class="cov" style="background:radial-gradient(ellipse at 50% 60%,rgba(249,63,61,.35),transparent 60%)"></div>` +
+    `<div class="a cond nw" style="left:0;right:0;text-align:center;top:${o.ty}px;font-size:${o.fs}px;line-height:.86;${o.font ? 'font-family:' + o.font + ';font-weight:700;line-height:1.2' : ''};background:linear-gradient(180deg,#fff,#9a9a9a);-webkit-background-clip:text;-webkit-text-fill-color:transparent">${o.t}</div>` +
+    fig(o.p, o.h, center + ';bottom:' + (o.b || 380) + 'px', 'contrast(1.05) drop-shadow(0 0 40px rgba(0,0,0,.8))') +
+    `<div class="cov" style="background:linear-gradient(180deg,transparent 68%,#050505 80%)"></div>` +
+    tag(o.tag, `left:50%;transform:translateX(-50%);top:${o.tagy || 1400}px`, 50) + grain(.22) + logo('left:0;right:0;text-align:center;top:90px');
+}
+// C: torn split (S5 family), horizontal tear
+function C(o) {
+  const r = rng(o.seed || 3), pts = []; for (let x = -10; x <= W + 10; x += 12) pts.push(`${x}px ${o.cy + (r() - .5) * 60 + Math.sin(x / 70) * 30}px`);
+  const top = `polygon(-10px -10px,${W + 10}px -10px,${pts.slice().reverse().join(',')})`;
+  const word = (col) => `<div class="a cond nw" style="left:0;right:0;text-align:center;top:${o.ty}px;font-size:${o.fs}px;color:${col};line-height:.86">${o.t}</div>`;
+  return `<div class="cov" style="background:#0c0c0c"></div>` + word('#f1f1f1') +
+    fig(o.p, o.h, center + ';bottom:' + (o.b || 0) + 'px', 'grayscale(1) contrast(1.35) brightness(1.05)') +
+    `<div class="cov" style="clip-path:${top}"><div class="cov" style="background:#efefef"></div>${word('#1a1a1a')}<div class="half"></div></div>` +
+    `<svg class="a" style="left:0;top:0" width="${W}" height="${H}"><polyline points="${pts.map(p => p.replace(/px/g, '')).join(' ')}" fill="none" stroke="#f4f0e6" stroke-width="12"/></svg>` +
+    tag(o.sub, `left:50%;transform:translateX(-50%);top:${o.suby || 1330}px`, 48) + grain(.18) + logo('left:0;right:0;text-align:center;top:90px');
+}
+// D: double exposure, documents inside the figure (S2 family)
+function D(o) {
+  const m = `${center};bottom:${o.b}px;width:${o.w}px;height:${o.h}px;-webkit-mask:url(${CUT(o.p)}) center/100% 100% no-repeat;`;
+  return `<div class="cov" style="background:#e9e6df"></div><div class="half" style="opacity:.4"></div>` +
+    fig(o.p, o.h, center + ';bottom:' + o.b + 'px', 'grayscale(1) contrast(1.35) brightness(1.1)') +
+    `<div class="a" style="${m}background:url(${BG(o.scene)}) center/cover;filter:grayscale(1) contrast(1.4);mix-blend-mode:multiply;opacity:.75"></div>` +
+    `<div class="a" style="${m}background:linear-gradient(180deg,#F93F3D,#F2804A);mix-blend-mode:multiply;opacity:.6"></div>` +
+    `<div class="a osw" style="left:0;right:0;text-align:center;top:${o.ty}px;font-size:${o.fs}px;color:#111;line-height:.92">${o.t}</div>` +
+    grain(.18) + logo('left:0;right:0;text-align:center;top:90px').replace('<span class="lg"', '<span class="lg" style="color:#111"');
+}
+// E: rising/falling line chart over photo (S1 family)
+function E(o) {
+  const r = rng(o.seed), pts = []; let y = o.y0;
+  for (let x = -20; x <= W + 20; x += 40) { y += (o.y1 - o.y0) / 28 + (r() - .5) * 90; pts.push([x, Math.max(60, Math.min(H - 60, y))]); }
+  const line = pts.map(p => p.join(',')).join(' '), poly = `polygon(${pts.map(p => p[0] + 'px ' + p[1] + 'px').join(',')},${W + 20}px ${H + 10}px,-20px ${H + 10}px)`;
+  return cov(BG(o.bg), 'grayscale(1) contrast(1.15) brightness(.9)', o.pos, 'background-size:auto 100%') +
+    `<div class="cov" style="clip-path:${poly}">` + cov(BG(o.bg), 'grayscale(1) contrast(1.1) brightness(.9)', o.pos, 'background-size:auto 100%') + `<div class="cov" style="background:linear-gradient(90deg,#F93F3D,#F2804A);mix-blend-mode:multiply;opacity:.92"></div></div>` +
+    `<svg class="a" style="left:0;top:0" width="${W}" height="${H}"><polyline points="${line}" fill="none" stroke="#F2804A" stroke-width="10" stroke-linejoin="round"/></svg>` +
+    `<div class="a osw nw" style="left:50%;transform:translateX(-50%);top:${o.ty}px;font-size:${o.fs}px;color:#111;background:#fff;padding:14px 30px 4px;box-shadow:0 14px 50px rgba(0,0,0,.5)">${o.t1}</div>` +
+    `<div class="a osw nw" style="left:50%;transform:translateX(-50%);top:${o.ty + o.fs * 1.02 + 24}px;font-size:${o.fs * .36}px;color:#F2804A;background:#111;padding:10px 22px 6px">${o.t2}</div>` +
+    grain(.12) + logo('left:0;right:0;text-align:center;top:90px');
+}
+// F: versus split (S9 family), top vs bottom
+function F(o) {
+  const r = rng(7), pts = []; for (let x = -10; x <= W + 10; x += 14) pts.push(`${x}px ${960 + (r() - .5) * 50}px`);
+  const bot = `polygon(${pts.join(',')},${W + 10}px ${H + 10}px,-10px ${H + 10}px)`;
+  return `<div class="cov" style="background:#ece6d8"></div>` +
+    fig(o.pt, 640, 'right:30px;bottom:960px', 'grayscale(1) contrast(1.6) brightness(1.05);mix-blend-mode:multiply') +
+    `<div class="a osw nw" style="left:70px;top:520px;font-size:60px;color:#111">${o.nt}</div><div class="a nw" style="left:70px;top:580px;font-size:250px;color:#111;font-family:Bebas;line-height:.9">${o.vt}</div>` +
+    `<div class="cov" style="clip-path:${bot}"><div class="cov" style="background:#0c0c0c"></div>` +
+    fig(o.pb, 820, 'left:-40px;bottom:0', 'grayscale(1) contrast(1.4) brightness(.95)') +
+    `<div class="a osw nw" style="right:70px;top:1040px;font-size:60px;color:#fff;text-align:right">${o.nb}</div><div class="a nw" style="right:70px;top:1100px;font-size:250px;line-height:.9;font-family:Bebas" ><span class="gtxt">${o.vb}</span></div></div>` +
+    `<svg class="a" style="left:0;top:0;filter:drop-shadow(0 0 10px rgba(242,128,74,.9))" width="${W}" height="${H}"><polyline points="${pts.map(p => p.replace(/px/g, '')).join(' ')}" fill="none" stroke="#F2804A" stroke-width="5"/></svg>` +
+    grain(.3) + logo('left:0;right:0;text-align:center;top:90px').replace('<span class="lg"', '<span class="lg" style="color:#111"');
+}
+// G: glitch documentary title (S10 family)
+function G(o) {
+  const r = rng(o.seed); let bars = '';
+  for (let i = 0; i < 16; i++) bars += `<div class="a" style="left:${r() * 900}px;top:${200 + r() * 1100}px;width:${80 + r() * 300}px;height:${8 + r() * 28}px;background:#050505"></div>`;
+  const sn = o.snips.map((t, i) => `<div class="a mono nw" style="left:${o.sx[i]}px;top:${o.sy[i]}px;font-size:24px;color:#ddd;background:rgba(0,0,0,.55);padding:4px 10px;${i % 2 ? 'border:1px solid #999' : ''}">${t}</div>`).join('');
+  return cov(BG('docs'), 'grayscale(1) contrast(1.2) brightness(.55)', '40% center', 'background-size:auto 100%') + bars + sn +
+    `<div class="cov" style="background:linear-gradient(180deg,transparent 45%,#050505 75%)"></div>` +
+    `<div class="a nw" style="left:0;right:0;text-align:center;top:1180px;font-size:34px;font-weight:800;letter-spacing:.12em">A POLITICAL <span style="color:#F2804A">LENS</span> INVESTIGATION</div>` +
+    `<div class="a" style="left:0;right:0;text-align:center;top:1250px;font-size:132px;font-weight:900;letter-spacing:.1em;line-height:1">THE<br>EPSTEIN<br>VETO</div>` +
+    `<div class="a mono" style="left:0;right:0;text-align:center;top:1660px;font-size:40px;color:#ddd">3 million pages. One signature.</div>` + grain(.25);
+}
+// H: minimal focus (styles3 family) — sharp half / blurred half portrait + lowercase word
+function Hh(o) {
+  const img = (f, clip) => `<div class="a" style="${center};top:${o.top}px;height:${o.h}px;width:${o.w}px;clip-path:${clip}"><img src="${CUT(o.p)}" style="height:100%;width:100%;filter:${f}"></div>`;
+  return `<div class="cov" style="background:radial-gradient(ellipse at 50% 35%,#3a3a3a,#0c0c0c 70%)"></div>` +
+    img('grayscale(1) blur(14px) brightness(.8)', `inset(0 ${100 - o.fx * 100}% 0 0)`) + img('contrast(1.05)', `inset(0 0 0 ${o.fx * 100}%)`) +
+    `<div class="cov" style="background:linear-gradient(180deg,transparent 50%,#0c0c0c 72%)"></div>` +
+    `<div class="a nw" style="left:0;right:0;text-align:center;top:1240px;font-size:34px;font-weight:800;letter-spacing:.14em">${o.kick}</div>` +
+    `<div class="a nw" style="left:0;right:0;text-align:center;top:1290px;font-size:${o.fs}px;font-weight:500;letter-spacing:-.04em;line-height:1">${o.t}<span style="color:#F93F3D">${o.p2 || '.'}</span></div>` +
+    grain(.15) + logo('left:0;right:0;text-align:center;top:90px');
+}
+const D_ = {
+  '01': A({ bg: 'trump_oval', pos: '62% center', t: 'VETOED', fs: 230, ty: 1120, sub: 'THE EPSTEIN FILES BILL', strips: [] }),
+  '02': A({ bg: 'epstein', pos: '36% center', t: 'SEALED', fs: 230, ty: 1120, sub: '3 MILLION PAGES STILL LOCKED', strips: [[120, 560, 380, 64, -4], [600, 900, 320, 60, 3]] }),
+  '03': B({ bg: 'chamber', pos: 'center', t: 'VETOED', fs: 300, ty: 230, p: 'trump_oval', h: 820, b: 520, tag: '419–4. HE STILL SAID NO.', tagy: 1440 }),
+  '04': B({ bg: 'docs', pos: '30% center', t: '3,000,000', font: 'Oswald', fs: 190, ty: 250, p: 'epstein', h: 700, b: 520, tag: 'PAGES STILL UNRELEASED', tagy: 1440 }),
+  '05': C({ p: 'trump_walk', h: 1100, b: 0, t: 'VETOED', fs: 300, ty: 360, cy: 900, seed: 4, sub: 'WITH 20 MINUTES LEFT', suby: 1380 }),
+  '06': C({ p: 'epstein', h: 950, b: 0, t: 'REDACTED', fs: 240, ty: 400, cy: 980, seed: 11, sub: '3M PAGES STILL HIDDEN', suby: 1380 }),
+  '07': D({ p: 'trump_oval', scene: 'docs', w: 1060, h: 1105, b: 0, t: "WHAT'S IN<br>THE FILES?", fs: 170, ty: 260 }),
+  '08': E({ bg: 'chamber', pos: 'center', seed: 4, y0: 1500, y1: 700, t1: '419–4', t2: 'THEN ONE MAN SAID NO', fs: 270, ty: 380 }),
+  '09': E({ bg: 'trump_oval', pos: '70% center', seed: 9, y0: 1100, y1: 1650, t1: '20 MINUTES', t2: 'BEFORE IT BECAME LAW', fs: 175, ty: 300 }),
+  '10': F({ pt: 'massie_pod', nt: 'CONGRESS VOTED', vt: '419–4', pb: 'trump_oval', nb: 'ONE SIGNATURE', vb: 'VETO' }),
+  '11': G({ seed: 6, snips: ['EPSTEIN FILES TRANSPARENCY ACT II', 'deliberative process', 'attorney–client privilege', 'written justification for every redaction', 'unlawful withholding', 'HOUSE 419–4 · SENATE: UNANIMOUS'], sx: [90, 520, 160, 120, 560, 200], sy: [260, 390, 520, 690, 830, 980] }),
+  '12': C({ p: 'massie_pod', h: 1050, b: 0, t: 'OVERRIDE', fs: 240, ty: 400, cy: 960, seed: 5, sub: 'CAN CONGRESS BEAT THE VETO?', suby: 1380 }),
+  '13': Hh({ p: 'trump_oval', w: 1040, h: 1084, top: 180, fx: .45, t: 'vetoed', fs: 250, kick: '20 MINUTES FROM <span style="color:#F2804A">LAW</span>' }),
+  '14': Hh({ p: 'epstein', w: 1080, h: 966, top: 300, fx: .47, t: 'sealed', fs: 250, kick: '<span style="color:#F2804A">3 MILLION</span> PAGES UNRELEASED' }),
+  '15': Hh({ p: 'massie_pod', w: 760, h: 1171, top: 140, fx: .42, t: 'override', fs: 210, p2: '?', kick: 'CONGRESS VOTED <span style="color:#F2804A">419–4</span>' }),
+};
+const n = new URLSearchParams(location.search).get('n') || '01';
+document.getElementById('t').innerHTML = D_[n];
+Promise.all([...document.images].map(i => i.decode().catch(() => 0))).then(() => document.fonts.ready).then(() => setTimeout(() => window.READY = 1, 300));
+</script></body></html>
