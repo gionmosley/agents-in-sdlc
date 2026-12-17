@@ -1,0 +1,757 @@
+{
+ "edl": [
+  [
+   0,
+   "footage/news/n_forbes_house.mp4",
+   300,
+   {
+    "cr": "Source: Forbes Breaking News",
+    "crop": [
+     0.104,
+     0,
+     0.782,
+     0.782
+    ],
+    "pan": false,
+    "dim": 0.42
+   }
+  ],
+  [
+   2.62,
+   "footage/news/n_reuters_senate.mp4",
+   7.4,
+   {
+    "cr": "Source: Reuters",
+    "dim": 0.5
+   }
+  ],
+  [
+   5.2,
+   "../video_ndaa/footage/raw/p_cap_night.mp4",
+   2,
+   {
+    "cr": "Footage: Pexels",
+    "dim": 0.5
+   }
+  ],
+  [
+   10.3,
+   "footage/news/n_reuters_trump.mp4",
+   25.4,
+   {
+    "cr": "Source: Reuters",
+    "dim": 0.55
+   }
+  ],
+  [
+   12.25,
+   "footage/news/n_reuters_trump.mp4",
+   30,
+   {
+    "cr": "Source: Reuters",
+    "dim": 0.6
+   }
+  ],
+  [
+   15.25,
+   "footage/news/n_spectrum_massie.mp4",
+   42.2,
+   {
+    "cr": "Source: Spectrum News",
+    "crop": [
+     0.2,
+     0,
+     0.8,
+     0.8
+    ],
+    "dim": 0.2,
+    "g": "cold",
+    "spd": 0.52
+   }
+  ],
+  [
+   20.7,
+   "footage/news/n_spectrum_massie.mp4",
+   12.6,
+   {
+    "cr": "Source: Spectrum News",
+    "crop": [
+     0.2,
+     0,
+     0.8,
+     0.8
+    ],
+    "dim": 0.36
+   }
+  ],
+  [
+   24.95,
+   "black",
+   0,
+   {}
+  ],
+  [
+   26.47,
+   "host/4k/h1_4k.mp4",
+   0,
+   {
+    "hseg": "h1"
+   }
+  ],
+  [
+   28.62,
+   "host/4k/h1_4k.mp4",
+   0,
+   {
+    "hseg": "h1",
+    "crop": [
+     0.3,
+     0,
+     0.56,
+     0.56
+    ]
+   }
+  ],
+  [
+   31.8,
+   "host/4k/h1_4k.mp4",
+   0,
+   {
+    "hseg": "h1"
+   }
+  ],
+  [
+   35.1,
+   "host/4k/h1_4k.mp4",
+   0,
+   {
+    "hseg": "h1",
+    "crop": [
+     0.3,
+     0,
+     0.56,
+     0.56
+    ]
+   }
+  ],
+  [
+   38.25,
+   "host/4k/h1_4k.mp4",
+   0,
+   {
+    "hseg": "h1"
+   }
+  ],
+  [
+   41.15,
+   "black",
+   0,
+   {}
+  ],
+  [
+   43.5,
+   "footage/news/n_wthr_survivors.mp4",
+   24.5,
+   {
+    "cr": "Source: WTHR",
+    "dim": 0.55
+   }
+  ],
+  [
+   46.95,
+   "footage/news/n_wthr_survivors.mp4",
+   87.6,
+   {
+    "cr": "Source: WTHR",
+    "dim": 0.45
+   }
+  ],
+  [
+   50.6,
+   "footage/news/n_spectrum_massie.mp4",
+   54.7,
+   {
+    "cr": "Source: Spectrum News",
+    "crop": [
+     0.2,
+     0,
+     0.8,
+     0.8
+    ],
+    "dim": 0.5
+   }
+  ],
+  [
+   54.25,
+   "footage/news/n_nbc_blanche.mp4",
+   74,
+   {
+    "cr": "Source: NBC News",
+    "pan": false,
+    "dim": 0.85
+   }
+  ],
+  [
+   57.15,
+   "black",
+   0,
+   {}
+  ],
+  [
+   61.15,
+   "footage/news/n_spectrum_massie.mp4",
+   66,
+   {
+    "cr": "Source: Spectrum News",
+    "crop": [
+     0.2,
+     0,
+     0.8,
+     0.8
+    ],
+    "dim": 0.62
+   }
+  ],
+  [
+   64.2,
+   "footage/news/n_spectrum_massie.mp4",
+   59.3,
+   {
+    "cr": "Source: Spectrum News",
+    "crop": [
+     0.2,
+     0,
+     0.8,
+     0.8
+    ],
+    "dim": 0.3,
+    "g": "cold"
+   }
+  ],
+  [
+   68.55,
+   "../video_ndaa/footage/raw/p_typedark.mp4",
+   1,
+   {
+    "cr": "Footage: Pexels",
+    "dim": 0.3,
+    "g": "cold"
+   }
+  ],
+  [
+   72.65,
+   "footage/news/n_nbc_senate.mp4",
+   35,
+   {
+    "cr": "Source: NBC News",
+    "crop": [
+     0.12,
+     0.02,
+     0.8,
+     0.8
+    ],
+    "dim": 0.55
+   }
+  ],
+  [
+   74.45,
+   "black",
+   0,
+   {}
+  ],
+  [
+   77.05,
+   "black",
+   0,
+   {}
+  ],
+  [
+   79.75,
+   "../video_ndaa/footage/raw/p_corridor.mp4",
+   2,
+   {
+    "cr": "Footage: Pexels",
+    "dim": 0.28,
+    "g": "cold"
+   }
+  ],
+  [
+   88.15,
+   "footage/news/n_nbc_senate.mp4",
+   90,
+   {
+    "cr": "Source: NBC News",
+    "crop": [
+     0.15,
+     0,
+     0.85,
+     0.85
+    ],
+    "pan": false,
+    "dim": 0.9
+   }
+  ],
+  [
+   92.65,
+   "black",
+   0,
+   {}
+  ],
+  [
+   95.35,
+   "black",
+   0,
+   {}
+  ],
+  [
+   98.05,
+   "footage/news/n_nbc_senate.mp4",
+   96,
+   {
+    "cr": "Source: NBC News",
+    "crop": [
+     0.15,
+     0,
+     0.85,
+     0.85
+    ],
+    "pan": false,
+    "dim": 0.9
+   }
+  ],
+  [
+   100.85,
+   "footage/news/n_nbc_senate.mp4",
+   44,
+   {
+    "cr": "Source: NBC News",
+    "crop": [
+     0.12,
+     0.02,
+     0.8,
+     0.8
+    ],
+    "dim": 0.32
+   }
+  ],
+  [
+   104.55,
+   "footage/news/n_spectrum_massie.mp4",
+   59.25,
+   {
+    "cr": "Source: Spectrum News",
+    "crop": [
+     0.2,
+     0,
+     0.8,
+     0.8
+    ],
+    "dim": 0.26,
+    "g": "cold",
+    "spd": 0.85
+   }
+  ],
+  [
+   110.76,
+   "host/4k/h2_4k.mp4",
+   0,
+   {
+    "hseg": "h2"
+   }
+  ],
+  [
+   112.75,
+   "host/4k/h2_4k.mp4",
+   0,
+   {
+    "hseg": "h2",
+    "crop": [
+     0.3,
+     0,
+     0.56,
+     0.56
+    ]
+   }
+  ],
+  [
+   117.85,
+   "host/angles/h2_b4k.mp4",
+   0,
+   {
+    "hseg": "h2"
+   }
+  ],
+  [
+   121.5,
+   "host/4k/h2_4k.mp4",
+   0,
+   {
+    "hseg": "h2",
+    "crop": [
+     0.3,
+     0,
+     0.56,
+     0.56
+    ]
+   }
+  ],
+  [
+   124.55,
+   "black",
+   0,
+   {}
+  ],
+  [
+   126.75,
+   "footage/news/n_forbes_house.mp4",
+   300,
+   {
+    "cr": "Source: Forbes Breaking News",
+    "crop": [
+     0.104,
+     0,
+     0.782,
+     0.782
+    ],
+    "pan": false,
+    "dim": 0.85
+   }
+  ],
+  [
+   130.85,
+   "footage/news/n_reuters_senate.mp4",
+   2,
+   {
+    "cr": "Source: Reuters",
+    "pan": false,
+    "dim": 0.85
+   }
+  ],
+  [
+   134.35,
+   "footage/news/n_reuters_trump.mp4",
+   1,
+   {
+    "cr": "Source: Reuters",
+    "dim": 0.5
+   }
+  ],
+  [
+   136.05,
+   "black",
+   0,
+   {}
+  ],
+  [
+   140.95,
+   "black",
+   0,
+   {}
+  ],
+  [
+   144.45,
+   "../video_ndaa/footage/raw/p_cap_night.mp4",
+   9,
+   {
+    "cr": "Footage: Pexels",
+    "dim": 0.5
+   }
+  ],
+  [
+   146.85,
+   "../video_ndaa/footage/raw/p_cap_aerialnight.mp4",
+   3,
+   {
+    "cr": "Footage: Pexels",
+    "dim": 0.45
+   }
+  ],
+  [
+   150.3,
+   "footage/news/n_bloomberg.mp4",
+   40,
+   {
+    "cr": "Source: Bloomberg",
+    "pan": false,
+    "dim": 0.72
+   }
+  ],
+  [
+   151.6,
+   "black",
+   0,
+   {}
+  ],
+  [
+   153.25,
+   "footage/news/n_cspan_veto.mp4",
+   330,
+   {
+    "cr": "Source: C-SPAN",
+    "pan": false,
+    "dim": 0.78
+   }
+  ],
+  [
+   157.05,
+   "black",
+   0,
+   {}
+  ],
+  [
+   161.25,
+   "footage/news/n_reuters_trump.mp4",
+   40,
+   {
+    "cr": "Source: Reuters",
+    "dim": 0.5
+   }
+  ],
+  [
+   168.75,
+   "footage/news/n_nbc_blanche.mp4",
+   100,
+   {
+    "cr": "Source: NBC News",
+    "crop": [
+     0.1,
+     0,
+     0.74,
+     0.74
+    ],
+    "dim": 0.45
+   }
+  ],
+  [
+   171.65,
+   "black",
+   0,
+   {}
+  ],
+  [
+   182,
+   "footage/news/n_reuters_trump.mp4",
+   55,
+   {
+    "cr": "Source: Reuters",
+    "dim": 0.48
+   }
+  ],
+  [
+   188.05,
+   "host/4k/h3_4k.mp4",
+   0,
+   {
+    "hseg": "h3"
+   }
+  ],
+  [
+   191.3,
+   "host/4k/h3_4k.mp4",
+   0,
+   {
+    "hseg": "h3",
+    "crop": [
+     0.3,
+     0,
+     0.56,
+     0.56
+    ]
+   }
+  ],
+  [
+   194.15,
+   "host/4k/h3_4k.mp4",
+   0,
+   {
+    "hseg": "h3"
+   }
+  ],
+  [
+   198.4,
+   "host/4k/h3_4k.mp4",
+   0,
+   {
+    "hseg": "h3",
+    "crop": [
+     0.3,
+     0,
+     0.56,
+     0.56
+    ]
+   }
+  ],
+  [
+   201.05,
+   "host/4k/h3_4k.mp4",
+   0,
+   {
+    "hseg": "h3"
+   }
+  ],
+  [
+   203.45,
+   "black",
+   0,
+   {}
+  ],
+  [
+   204.65,
+   "footage/news/n_newsnation.mp4",
+   50,
+   {
+    "cr": "Source: NewsNation",
+    "pan": false,
+    "dim": 0.9
+   }
+  ],
+  [
+   206.1,
+   "footage/news/n_forbes_schumer.mp4",
+   20,
+   {
+    "cr": "Source: Forbes Breaking News",
+    "crop": [
+     0.14,
+     0,
+     0.72,
+     0.72
+    ],
+    "dim": 0.62
+   }
+  ],
+  [
+   208.35,
+   "footage/news/n_newsnation.mp4",
+   58,
+   {
+    "cr": "Source: NewsNation",
+    "pan": false,
+    "dim": 0.9
+   }
+  ],
+  [
+   211.95,
+   "footage/news/n_spectrum_massie.mp4",
+   82,
+   {
+    "cr": "Source: Spectrum News",
+    "crop": [
+     0.2,
+     0,
+     0.8,
+     0.8
+    ],
+    "dim": 0.6
+   }
+  ],
+  [
+   214.15,
+   "black",
+   0,
+   {}
+  ],
+  [
+   216.25,
+   "black",
+   0,
+   {}
+  ],
+  [
+   220.65,
+   "footage/news/n_reuters_trump.mp4",
+   9,
+   {
+    "cr": "Source: Reuters",
+    "dim": 0.45
+   }
+  ],
+  [
+   224.35,
+   "black",
+   0,
+   {}
+  ],
+  [
+   226.85,
+   "footage/news/n_pbs_johnson.mp4",
+   88,
+   {
+    "cr": "Source: PBS NewsHour",
+    "crop": [
+     0.13,
+     0,
+     0.87,
+     0.87
+    ],
+    "dim": 0.6
+   }
+  ],
+  [
+   234.15,
+   "black",
+   0,
+   {}
+  ],
+  [
+   241.95,
+   "footage/news/n_fox5_floor.mp4",
+   610.1,
+   {
+    "cr": "Source: FOX 5 DC",
+    "dim": 0.42,
+    "spd": 0.82
+   }
+  ],
+  [
+   247.83,
+   "host/4k/h4_4k.mp4",
+   0,
+   {
+    "hseg": "h4"
+   }
+  ],
+  [
+   251.45,
+   "host/4k/h4_4k.mp4",
+   0,
+   {
+    "hseg": "h4",
+    "crop": [
+     0.3,
+     0,
+     0.56,
+     0.56
+    ]
+   }
+  ],
+  [
+   254.2,
+   "host/4k/h4_4k.mp4",
+   0,
+   {
+    "hseg": "h4"
+   }
+  ],
+  [
+   259,
+   "host/4k/h4_4k.mp4",
+   0,
+   {
+    "hseg": "h4",
+    "crop": [
+     0.3,
+     0,
+     0.56,
+     0.56
+    ]
+   }
+  ],
+  [
+   261.65,
+   "black",
+   0,
+   {}
+  ]
+ ]
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/brand/wordmark.css">
+<style>
+@font-face{font-family:Mont;src:url(../assets/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Serif;src:url(../assets/fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Mono;src:url(../assets/fonts/IBMPlexMono-Medium.ttf)}
+:root{--y:#F2804A;--o1:#F93F3D;--o2:#F2804A;--grad:linear-gradient(90deg,#F93F3D,#F2804A);--w:#FFFFFF;--bg:#050505;--red:#F93F3D;--mute:#8C96A8;--paper:#ECE5D4;--ink:#0b0b0c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;background:#000;overflow:hidden}
+#frame{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Mont,sans-serif;color:var(--w)}
+#stage{position:absolute;inset:0;transform-origin:50% 50%}
+#bg{position:absolute;inset:0;overflow:hidden}
+#fwrap{position:absolute;inset:0;transform-origin:50% 50%}
+#foot,#footp{position:absolute;inset:0;width:1920px;height:1080px}
+#footp{opacity:0;transform-origin:50% 50%}
+#fov{position:absolute;inset:0}
+.fovl{position:absolute;inset:0;display:none}
+#scrim{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,5,5,.05) 30%,rgba(5,5,5,.55) 100%)}
+#shots{position:absolute;inset:0}
+.shot{position:absolute;inset:0;display:none;overflow:hidden;perspective:1400px;perspective-origin:50% 50%}
+.world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.L{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform,filter,opacity;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.hostshot .L{text-shadow:none}
+.anton{font-family:Mont;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01em}
+.bebas{font-family:Mont;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.serif{font-family:Serif;font-style:italic}
+.mono{font-family:Mono}
+.y{color:var(--y);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none} .r{color:var(--red)} .m{color:var(--mute)}
+.dk{color:var(--ink)} .dkm{color:#6b6f78}
+.nowrap{white-space:nowrap}
+.tag{position:absolute;white-space:nowrap}
+.tag .t1{display:inline-block;background:var(--grad);color:#fff;font-family:Mont;font-weight:900;text-transform:uppercase;font-size:34px;text-shadow:none;padding:6px 18px 4px;line-height:1}
+.tag .t2{display:block;margin-top:8px;font-family:Mont;font-weight:600;letter-spacing:.12em;font-size:19px;color:var(--w);background:rgba(5,5,5,.85);padding:6px 14px 3px;width:max-content;text-transform:uppercase}
+.paper{position:absolute;background:var(--paper);color:#16181d;box-shadow:0 50px 100px rgba(0,0,0,.7);padding:70px 80px;font-family:Mono}
+.paper .hd{font-size:20px;letter-spacing:2px;color:#555;border-bottom:2px solid #222;padding-bottom:14px;margin-bottom:30px}
+.paper .ti{font-family:Mono;font-size:34px;line-height:1.35;font-weight:600}
+.bar{height:16px;background:#c9c1ae;margin:20px 0;border-radius:2px}
+.bar.k{background:#0d0d0d;height:22px}
+.hl{background:linear-gradient(90deg,rgba(242,128,74,.9) var(--p,0%),transparent var(--p,0%));padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hlk{background:linear-gradient(90deg,#0b0b0c var(--p,0%),transparent var(--p,0%));padding:0 8px;color:#fff;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.stamp{position:absolute;white-space:nowrap;font-family:Mont;font-weight:900;color:var(--red);border:8px solid var(--red);padding:6px 26px 2px;font-size:96px;letter-spacing:4px;text-transform:uppercase;opacity:.95}
+.pill{display:inline-block;border:2px solid rgba(242,128,74,.8);color:#fff;font-family:Mont;font-weight:700;letter-spacing:.2em;font-size:22px;padding:10px 24px 8px;background:rgba(5,5,5,.55)}
+.card{position:absolute;background:rgba(8,8,8,.88);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.mk{position:absolute;border:6px solid #F2804A;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 40px rgba(249,63,61,.55);border-radius:4px}
+.mkf{position:absolute;background:rgba(242,128,74,.38);mix-blend-mode:multiply;border-radius:3px}
+.quote{font-family:Serif;font-style:italic;line-height:1.08;text-align:center}
+.qmark{font-family:Serif;font-size:260px;line-height:.6;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.attr{font-family:Mont;font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:20px;color:var(--mute)}
+.tile{display:inline-flex;align-items:center;justify-content:center;width:118px;height:150px;margin:0 7px;border:2px solid rgba(255,255,255,.25);background:rgba(10,10,10,.9);font-family:Mont;font-weight:900;font-size:64px;flex-direction:column}
+.tile small{font-family:Mono;font-size:16px;font-weight:500;color:var(--mute);margin-top:6px;letter-spacing:.1em}
+.tile.on{border-color:#F2804A;box-shadow:0 0 30px rgba(242,128,74,.35)}
+.tile.off{opacity:.28;text-decoration:line-through}
+.vb{position:relative;height:74px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.vb .f{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#F93F3D var(--p,0%),transparent var(--p,0%));opacity:.95}
+.vb .f.g{background:linear-gradient(90deg,#F93F3D,#F2804A);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.vb .th{position:absolute;top:-26px;bottom:-26px;width:4px;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.6)}
+.node{font-family:Mont;font-weight:800;letter-spacing:.12em;font-size:26px;padding:16px 30px 14px;border:2px solid var(--y);color:#fff;background:rgba(5,5,5,.9);white-space:nowrap;text-transform:uppercase}
+.lt{display:flex;align-items:center;gap:18px;font-family:Mont;white-space:nowrap}
+.lt .b{width:8px;height:64px;background:var(--grad)}
+.lt .n{font-weight:900;font-size:30px;letter-spacing:.04em;text-transform:uppercase;line-height:1.05}
+.lt .s{font-weight:600;font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:#6b6f78;margin-top:6px}
+.hostshot .lt .n{color:var(--ink)}
+svg{position:absolute;overflow:visible}
+[data-strike]{position:relative;display:inline-block}[data-strike]::after{content:'';position:absolute;left:-3%;top:52%;height:.12em;width:calc(var(--sp,0%) * 1.06);background:var(--red);transform:rotate(-3deg);box-shadow:0 0 12px rgba(0,0,0,.6)}
+#fx{position:absolute;inset:0;pointer-events:none}
+#grain{position:absolute;inset:0;width:100%;height:100%;opacity:.11;mix-blend-mode:overlay}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.6) 100%)}
+#leak{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#bars{position:absolute;inset:0;opacity:0;mix-blend-mode:screen}
+#bug{position:absolute;left:56px;top:46px;display:flex;align-items:center}
+#bug.dk .lg{color:var(--ink)}
+#credit{position:absolute;right:56px;top:50px;font-family:Mont;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:rgba(255,255,255,.62);text-align:right}
+#credit.dk{color:#6b6f78}
+</style></head>
+<body><div id="frame">
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rgb" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feOffset id="rgbR" in="r" dx="0" dy="0" result="ro"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feOffset id="rgbB" in="b" dx="0" dy="0" result="bo"/>
+    <feBlend in="ro" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="bo" mode="screen"/>
+  </filter>
+  <filter id="mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="mbB" in="SourceGraphic" stdDeviation="0 0"/></filter>
+</svg>
+<div id="stage">
+  <div id="bg"><div id="fwrap"><img id="foot"><div id="fov"></div></div><img id="footp"><div id="scrim"></div></div>
+  <div id="shots"></div>
+</div>
+<div id="fx"><canvas id="grain" width="960" height="540"></canvas><div id="leak"></div><div id="vig"></div><div id="bars"></div><div id="flash"></div></div>
+<div id="bug"><span class="lg" style="font-size:22px">POLITICAL<span class="l">LENS</span></span></div>
+<div id="credit"></div>
+</div>
+<script>window.FOOTAGE=true</script>
+<script src="engine.js"></script>
+<script src="shots.js"></script>
+<script src="footcredits.js"></script>
+<script>boot()</script>
+</body></html>

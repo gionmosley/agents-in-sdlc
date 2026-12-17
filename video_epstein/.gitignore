@@ -1,0 +1,20 @@
+# heavy / third-party / user media (not committed)
+footage/news/
+footage/frames/
+footage/host/
+audio/
+out/
+check/
+host/
+assets/img/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.png
+*.jpg
+*.f32
+*.ts
+logs/
+assets/brand/
+assets/fonts/
