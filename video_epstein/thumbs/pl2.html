@@ -152,7 +152,7 @@ function checker() {
 
 // 6 — figures across the eyes (¥1 MISTAKE style)
 function icons() {
-  const L = V ? { fh: 1000, x: 560, y: 760 } : { fh: 700, x: 640, y: 300 };
+  const L = V ? { fh: 820, x: 560, y: 860 } : { fh: 700, x: 640, y: 300 };
   const man = (x, y, s, col) => `<g transform="translate(${x},${y}) scale(${s})" fill="${col}"><circle cx="10" cy="6" r="6"/><path d="M2 14 h16 v16 h-3 v18 h-4 v-14 h-2 v14 h-4 v-18 h-3z"/></g>`;
   const n = V ? 16 : 18, sp = V ? 52 : 44, s = V ? 1.7 : 1.45, w = n * sp, x0 = L.x - w / 2 + 4, y0 = L.y - (V ? 89 : 75);
   let ic = ''; for (let row = 0; row < 2; row++) for (let i = 0; i < n; i++) { const one = row === 1 && i === (n / 2 | 0); ic += man(x0 + i * sp + (row ? sp / 2 : 0), y0 + row * (V ? 96 : 80), s, one ? '#fff' : '#e3191f'); }
@@ -160,7 +160,7 @@ function icons() {
     face('trump_portrait', L.fh, L.x, L.y, '-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(180deg,#000 75%,transparent);-webkit-mask-composite:source-in', 'grayscale(1) contrast(1.4) brightness(1.1)') +
     `<div class="cov" style="background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(233,229,222,.9) 80%)"></div>` +
     `<svg class="a" style="left:0;top:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))" width="${W}" height="${H}">${ic}</svg>` +
-    (V ? `<div class="a osw nw" style="left:0;right:0;text-align:center;top:280px;font-size:44px;color:#111">HOUSE VOTE · <span style="color:#e3191f">419–4</span></div>` +
+    (V ? `<div class="a osw nw" style="left:0;right:0;text-align:center;top:190px;font-size:50px;color:#111">HOUSE VOTE · <span style="color:#e3191f">419–4</span></div>` +
       `<div class="a osw nw" style="left:0;right:0;text-align:center;top:1450px;font-size:190px;color:#111;background:#e9e5de;padding-top:20px"><span style="color:#e3191f">1</span> VETO</div>` + logo('left:0;right:0;text-align:center;top:90px', 30, 1)
     : `<div class="a osw nw" style="left:60px;top:470px;font-size:34px;color:#111;line-height:1.1">HOUSE VOTE<br><span style="font-size:76px"><span style="color:#e3191f">419</span>–4</span></div>` +
       `<div class="a osw nw" style="right:60px;top:500px;font-size:90px;color:#111"><span style="color:#e3191f">1</span> VETO</div>` + logo('left:0;right:0;text-align:center;bottom:22px', 16, 1)) + grain(.25);
