@@ -170,7 +170,7 @@ window.SHOTLIST = [
     ['AND THE PRESIDENT', 35.5], ['STILL SAID', 35.97, 'big', { fs: 120 }], ['<span class="r">NO.</span>', 36.95, 'big', { fs: 260, k: 'slam' }],
   ]),
   hostCut('h1', 38.25, 'A', 'L', [
-    ["SO LET'S LOOK AT", 38.5], ['WHAT HE', 39.33, 'big', { fs: 140 }], ['actually stopped.', 39.65, 'ser', { fs: 110 }],
+    ["SO LET'S LOOK AT", 38.5], ['WHAT HE', 39.33, 'big', { fs: 140 }], ['actually stopped.', 39.65, 'ser', { fs: 82 }],
   ]),
 
   // ================= 03 THE FIRST LAW =================
@@ -316,7 +316,7 @@ window.SHOTLIST = [
     ['THIS BILL WOULD HAVE LET', 118.13], ['SURVIVORS', 119.07, 'big', { fs: 100 }], ['PROSECUTORS', 120.25, 'big', { fs: 100 }], ['LAWMAKERS', 121.11, 'big', { fs: 100 }],
   ]),
   hostCut('h2', 121.5, 'C', 'R', [
-    ['MAKE', 121.63], ['A <span class="y">FEDERAL</span>', 122.53, 'big', { fs: 120 }], ['<span class="y">JUDGE</span>', 122.75, 'big', { fs: 120 }], ['decide instead.', 123.17, 'ser', { fs: 96, c: 'dk' }],
+    ['MAKE', 121.63], ['A <span class="y">FEDERAL</span>', 122.53, 'big', { fs: 100 }], ['<span class="y">JUDGE</span>', 122.75, 'big', { fs: 100 }], ['decide instead.', 123.17, 'ser', { fs: 66, c: 'dk' }],
   ]),
 
   // ================= 06 THE CLOCK =================
@@ -434,7 +434,7 @@ window.SHOTLIST = [
     ['PROTECTING SURVIVORS', 188.45, 'big', { fs: 92 }], ['is a serious argument.', 189.94, 'ser', { fs: 84 }],
   ], { tin: 'flash' }),
   hostCut('h3', 191.3, 'C', 'R', [
-    ['BUT', 191.54], ['SURVIVOR ADVOCATES', 192.0, 'big', { fs: 84 }], ['<span class="y">BACKED THIS BILL</span>', 192.96, 'big', { fs: 84 }],
+    ['BUT', 191.54], ['SURVIVOR', 192.0, 'big', { fs: 92 }], ['ADVOCATES', 192.3, 'big', { fs: 92 }], ['<span class="y">BACKED</span>', 192.96, 'big', { fs: 92 }], ['<span class="y">THIS BILL</span>', 193.2, 'big', { fs: 92 }],
   ]),
   hostCut('h3', 194.15, 'B', 'L', [
     ['SUPPORTERS SAY IT KEPT', 194.4], ['PROTECTIONS', 196.04, 'big', { fs: 104 }], ["FOR VICTIMS' NAMES", 196.48, 'big', { fs: 78, c: 'y' }],
@@ -530,13 +530,13 @@ window.SHOTLIST = [
 
   // ================= 11 HOST 4 =================
   hostCut('h4', 247.83, 'A', 'L', [
-    ['<span data-count="419" data-at="248.25" data-dur=".6">0</span> VOTES', 248.23, 'big', { fs: 150 }], ['SAID', 249.35], ['<span class="y">RELEASE THE FILES</span>', 250.01, 'big', { fs: 88 }],
+    ['<span data-count="419" data-at="248.25" data-dur=".6">0</span> VOTES', 248.23, 'big', { fs: 150 }], ['SAID', 249.35], ['<span class="y">RELEASE THE FILES</span>', 250.01, 'big', { fs: 74 }],
   ], { tin: 'flash' }),
   hostCut('h4', 251.45, 'B', 'L', [
     ['ONE SIGNATURE', 251.69, 'big', { fs: 100 }], ['SAID', 252.33], ['<span class="r">NO.</span>', 253.0, 'big', { fs: 260, k: 'slam', dy: 70 }],
   ]),
   hostCut('h4', 254.2, 'A', 'L', [
-    ['WHATEVER HAPPENS NEXT,', 254.47], ['THE FIGHT', 256.11, 'big', { fs: 140 }], ['OVER THOSE PAGES', 256.49, 'big', { fs: 88 }], ['is far from over.', 257.29, 'ser', { fs: 100 }],
+    ['WHATEVER HAPPENS NEXT,', 254.47], ['THE FIGHT', 256.11, 'big', { fs: 140 }], ['OVER THOSE PAGES', 256.49, 'big', { fs: 88 }], ['is far from over.', 257.29, 'ser', { fs: 72 }],
   ]),
   hostCut('h4', 259.0, 'C', 'L', [
     ['<span class="y">SUBSCRIBE</span>', 259.33, 'big', { fs: 130, k: 'pop' }], ["AND I'LL KEEP", 260.49], ['BREAKING IT DOWN', 260.77, 'big', { fs: 92 }],
