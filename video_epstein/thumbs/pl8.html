@@ -48,19 +48,22 @@ const D = {
   20: ['NEXT?', 'host_down', 45, 33, 1.0, 'trump_red', '50% 35%', 'The override vote <span style="color:#fff">decides the files.</span>'],
 };
 const [w, fill, fx, fy, z, bgp, bgpos, sub] = D[N];
+const QS = new URLSearchParams(location.search), TW = +QS.get('w') || 1280, TH = +QS.get('h') || 720, VERT = TW !== 1280;
+document.body.style.cssText = `width:${TW}px;height:${TH}px`; Object.assign(document.getElementById('t').style, { width: TW + 'px', height: TH + 'px' });
 document.getElementById('t').innerHTML = `
   <div class="cov" style="background:url(user3/${bgp}.jpg) ${bgpos}/cover;filter:grayscale(1) brightness(.33) contrast(1.15)"></div>
   <div class="cov" style="background:radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(5,5,5,.9) 100%)"></div>
-  <div class="a" style="left:0;right:0;top:160px;text-align:center">${logo()}</div>
+  <div class="a" id="lg" style="left:0;right:0;top:160px;text-align:center">${logo(VERT ? 34 : 28)}</div>
   <div class="a" id="row" style="left:0;right:0;top:214px;text-align:center"><span id="ko" class="ko" style="font-size:300px;background-image:url(user3/${fill}_fill.jpg)">${w}</span></div>
   <div id="dot" class="a" style="width:50px;height:50px;border-radius:50%;background:linear-gradient(90deg,#F93F3D,#F2804A)"></div>
-  <div class="a mono" id="sub" style="left:0;right:0;text-align:center;font-size:30px;color:#bbb">${sub}</div>
+  <div class="a mono" id="sub" style="left:60px;right:60px;text-align:center;font-size:${VERT ? 44 : 30}px;line-height:1.35;color:#bbb">${sub}</div>
   <div class="grain" style="opacity:.25"></div>`;
 document.fonts.ready.then(() => { const k = document.getElementById('ko'); let fs = 300;
-  while (k.offsetWidth > 1120 && fs > 60) { fs -= 4; k.style.fontSize = fs + 'px'; }
+  while (k.offsetWidth > TW - (VERT ? 190 : 160) && fs > 60) { fs -= 4; k.style.fontSize = fs + 'px'; }
+  if (VERT) { document.querySelectorAll('#sub span').forEach(e => e.style.display = 'block'); const r = document.getElementById('row'); r.style.top = TH * .62 - k.offsetHeight / 2 + 'px'; document.getElementById('lg').style.top = TH * .62 - k.offsetHeight / 2 - 60 + 'px'; }
   const b = k.getBoundingClientRect(), img = new Image(); img.src = `user3/${fill}_fill.jpg`;
   img.decode().then(() => { // cover the word box, keeping the face focus point in view
-    const s = Math.max(b.width / img.width, b.height / img.height) * z * 1.15, iw = img.width * s, ih = img.height * s;
+    const s = Math.max(b.width / img.width, b.height / img.height) * z * (VERT ? 1.3 : 1.15), iw = img.width * s, ih = img.height * s;
     k.style.backgroundSize = `${iw}px ${ih}px`;
     k.style.backgroundPosition = `${Math.min(0, Math.max(b.width - iw, b.width / 2 - fx / 100 * iw))}px ${Math.min(0, Math.max(b.height - ih, b.height / 2 - fy / 100 * ih))}px`;
     const d = document.getElementById('dot'); if (!/[.?]$/.test(D[N][0])) { d.style.left = b.right + 10 + 'px'; d.style.top = b.bottom - b.height * .28 + 'px'; } else d.remove();
